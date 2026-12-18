@@ -1,4 +1,4 @@
-name: Build IPA
+name: Build HELLS IPA
 
 on:
   workflow_dispatch:
@@ -7,13 +7,14 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_15.4.app
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
 
       - name: Build archive (unsigned)
         run: |
@@ -21,7 +22,7 @@ jobs:
             -project ThreeOneOSFive.xcodeproj \
             -scheme 3105 \
             -configuration Release \
-            -archivePath "$PWD/build/3105.xcarchive" \
+            -archivePath "$PWD/build/HELLS.xcarchive" \
             -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -32,13 +33,13 @@ jobs:
       - name: Create unsigned IPA
         run: |
           mkdir -p build/Payload
-          cp -R build/3105.xcarchive/Products/Applications/3105.app build/Payload/
+          cp -R build/HELLS.xcarchive/Products/Applications/3105.app build/Payload/HELLS.app
           cd build
-          zip -qr 3105.ipa Payload
+          zip -qr HELLS.ipa Payload
 
-      - name: Upload IPA artifact
+      - name: Upload HELLS IPA
         uses: actions/upload-artifact@v4
         with:
-          name: 3105-unsigned.ipa
-          path: build/3105.ipa
+          name: HELLS-unsigned
+          path: build/HELLS.ipa
           if-no-files-found: error
