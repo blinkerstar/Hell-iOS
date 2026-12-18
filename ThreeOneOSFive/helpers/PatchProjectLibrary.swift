@@ -183,18 +183,23 @@ enum PatchProjectLibrary {
             fileManager: fileManager
         )
         let original = try readPackage(at: item.packageURL)
-        let updated = try PatchPackageCodec.update(
-            original,
-            project: project,
-            contentKey: contentKey,
-            schemaVersion: PatchPackageCodec.latestSchemaVersion
-        )
-        _ = try save(
-            data: updated,
-            projectName: project.name,
-            existingURL: item.packageURL,
-            fileManager: fileManager
-        )
+        // Schema 9 exports carry fields that the current HELLS editor does not
+        // model. Keep their imported package byte-for-byte unchanged rather than
+        // silently downgrading/re-encoding it as schema 2 during synchronization.
+        if item.summary.schemaVersion != 9 {
+            let updated = try PatchPackageCodec.update(
+                original,
+                project: project,
+                contentKey: contentKey,
+                schemaVersion: PatchPackageCodec.latestSchemaVersion
+            )
+            _ = try save(
+                data: updated,
+                projectName: project.name,
+                existingURL: item.packageURL,
+                fileManager: fileManager
+            )
+        }
         return project
     }
 

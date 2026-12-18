@@ -7,6 +7,8 @@ enum PatchPackageCodec {
     private static let magic = Data("3105PATCH\0".utf8)
     static let latestSchemaVersion = 2
     private static let minimumSchemaVersion = 1
+    // Schema 9 is accepted for the verified 3105 export dialect; new HELLS packages remain schema 2.
+    private static let readableSchemaVersions: Set<Int> = [1, 2, 9]
 
     private struct Envelope: Codable {
         let schemaVersion: Int
@@ -186,8 +188,14 @@ enum PatchPackageCodec {
         else {
             throw PatchPackageError.invalidPasswordOrCorruptedPackage
         }
+        // Schema 9 contains metadata not represented by HELLS' editable model.
+        // Refuse lossy re-serialization: importing/applying is supported, editing
+        // and rewriting the original package is not. The original bytes stay intact.
+        guard oldEnvelope.schemaVersion != 9 else {
+            throw PatchPackageError.invalidProject
+        }
         try validate(project)
-        let schemaVersion = requestedSchemaVersion ?? oldEnvelope.schemaVersion
+        let schemaVersion = requestedSchemaVersion ?? (readableSchemaVersions.contains(oldEnvelope.schemaVersion) && oldEnvelope.schemaVersion <= latestSchemaVersion ? oldEnvelope.schemaVersion : latestSchemaVersion)
         guard (minimumSchemaVersion...latestSchemaVersion).contains(schemaVersion) else {
             throw PatchPackageError.unsupportedVersion
         }
@@ -256,6 +264,9 @@ enum PatchPackageCodec {
             key: contentKey,
             aad: payloadAAD(for: envelope.packageID, version: envelope.schemaVersion)
         )
+        if envelope.schemaVersion == 9 {
+            try validateSchema9Compatibility(payloadData)
+        }
         let decoder = PropertyListDecoder()
         let payload = try decoder.decode(Payload.self, from: payloadData)
         guard payload.project.id == envelope.packageID else {
@@ -333,6 +344,28 @@ enum PatchPackageCodec {
         }
     }
 
+    /// Schema 9 carries additional routing metadata. This HELLS build only supports
+    /// the application-container replacement subset represented by its existing models.
+    /// Reject other operations/containers rather than silently applying them incorrectly.
+    private static func validateSchema9Compatibility(_ payloadData: Data) throws {
+        guard let root = try PropertyListSerialization.propertyList(
+            from: payloadData, options: [], format: nil
+        ) as? [String: Any],
+        let project = root["project"] as? [String: Any],
+        let directories = project["directories"] as? [[String: Any]],
+        let rules = project["rules"] as? [[String: Any]],
+        (project["appGroupIdentifiers"] as? [String] ?? []).isEmpty,
+        (project["systemAppGroupIdentifiers"] as? [String] ?? []).isEmpty,
+        (project["settings"] as? [Any] ?? []).isEmpty,
+        directories.allSatisfy({ $0["containerKind"] as? String == "application" }),
+        rules.allSatisfy({
+            $0["containerKind"] as? String == "application" &&
+            $0["operation"] as? String == "replace"
+        }) else {
+            throw PatchPackageError.invalidProject
+        }
+    }
+
     private static func parseEnvelope(_ data: Data) throws -> Envelope {
         guard data.count > magic.count,
               data.prefix(magic.count) == magic
@@ -346,7 +379,7 @@ enum PatchPackageCodec {
         } catch {
             throw PatchPackageError.invalidPasswordOrCorruptedPackage
         }
-        guard (minimumSchemaVersion...latestSchemaVersion).contains(envelope.schemaVersion) else {
+        guard readableSchemaVersions.contains(envelope.schemaVersion) else {
             throw PatchPackageError.unsupportedVersion
         }
         guard envelope.keyFingerprint.count == 32,
@@ -356,7 +389,7 @@ enum PatchPackageCodec {
         }
         if envelope.isPasswordProtected {
             guard envelope.publicContentKey == nil,
-                  (minimumSchemaVersion...latestSchemaVersion).contains(
+                  readableSchemaVersions.contains(
                     envelope.keyAADVersion ?? envelope.schemaVersion
                   ),
                   envelope.kdfSalt?.count == 16,
