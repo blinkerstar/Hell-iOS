@@ -4,7 +4,7 @@ import UIKit
 @main
 struct ThreeOneOSFiveApp: App {
     @StateObject private var appState = AppState()
-    @StateObject private var licenseManager = CARTIERLicenseManager()
+    @StateObject private var licenseManager = HellsLicenseManager()
     @StateObject private var patchDraftCoordinator = PatchDraftCoordinator()
     @StateObject private var fileOperationCoordinator = FileOperationCoordinator()
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.english.rawValue
@@ -34,9 +34,9 @@ struct ThreeOneOSFiveApp: App {
         WindowGroup {
             Group {
                 if licenseManager.isChecking {
-                    CARTIERLicenseCheckingView()
+                    HellsLicenseCheckingView()
                 } else if !licenseManager.isLicensed {
-                    CARTIERLicenseGateView()
+                    HellsLicenseGateView()
                         .environmentObject(licenseManager)
                 } else {
                     ZStack {
@@ -97,12 +97,13 @@ struct ThreeOneOSFiveApp: App {
                 appState.detectSupport()
                 checkForUpdate()
             }
-            .onChange(of: scenePhase) { phase in
+            .onChange(of: scenePhase, perform: { phase in
+                // Returning from the background preserves the current in-memory session.
+                // Stored-license validation runs on a fresh app launch in the .task above.
                 guard phase == .active else { return }
-                Task { await licenseManager.validateOnForeground() }
                 guard licenseManager.isLicensed, !showOnboarding else { return }
                 appState.detectSupport()
-            }
+            })
             .onOpenURL { url in
                 patchDraftCoordinator.presentImport(url)
             }
