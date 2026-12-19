@@ -4,11 +4,11 @@ import UIKit
 @main
 struct ThreeOneOSFiveApp: App {
     @StateObject private var appState = AppState()
-    @StateObject private var licenseManager = HellsLicenseManager()
+    @StateObject private var licenseManager = CARTIERLicenseManager()
     @StateObject private var patchDraftCoordinator = PatchDraftCoordinator()
     @StateObject private var fileOperationCoordinator = FileOperationCoordinator()
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.english.rawValue
-    @AppStorage("hells.appearance.dark") private var isDarkAppearance = true
+    @AppStorage("CARTIER.appearance.dark") private var isDarkAppearance = true
     @State private var showOnboarding = OnboardingStore.shouldShow()
     @State private var showAttribution = false
     @State private var updateOffer: AppUpdateChecker.Offer?
@@ -16,7 +16,7 @@ struct ThreeOneOSFiveApp: App {
 
     init() {
         setupLogCapture()
-        log("app: HELLS launching — iOS \(AppInfo.osVersion) (\(AppInfo.osBuild)) \(AppInfo.machineName)")
+        log("app: CARTIER launching — iOS \(AppInfo.osVersion) (\(AppInfo.osBuild)) \(AppInfo.machineName)")
     }
 
     private var language: AppLanguage {
@@ -34,9 +34,9 @@ struct ThreeOneOSFiveApp: App {
         WindowGroup {
             Group {
                 if licenseManager.isChecking {
-                    HellsLicenseCheckingView()
+                    CARTIERLicenseCheckingView()
                 } else if !licenseManager.isLicensed {
-                    HellsLicenseGateView()
+                    CARTIERLicenseGateView()
                         .environmentObject(licenseManager)
                 } else {
                     ZStack {

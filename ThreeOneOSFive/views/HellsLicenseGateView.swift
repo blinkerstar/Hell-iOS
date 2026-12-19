@@ -29,13 +29,13 @@ struct HellsLicenseGateView: View {
                         RoundedRectangle(cornerRadius: 23, style: .continuous)
                             .stroke(Color.white.opacity(0.2), lineWidth: 1)
                             .frame(width: 76, height: 76)
-                        Text("H")
+                        Text("C")
                             .font(.system(size: 43, weight: .black, design: .rounded))
                             .foregroundStyle(.white)
                     }
                     .padding(.bottom, 24)
 
-                    Text("HELLS")
+                    Text("CARTIER")
                         .font(.system(size: 31, weight: .black, design: .rounded))
                         .tracking(5)
                         .foregroundStyle(.white)
@@ -51,7 +51,7 @@ struct HellsLicenseGateView: View {
                                 .font(.system(size: 12, weight: .bold, design: .rounded))
                                 .tracking(1.3)
                                 .foregroundStyle(.white)
-                            Text("Introduce tu key HELLS para desbloquear la aplicación.")
+                            Text("Introduce tu key CARTIER para desbloquear la aplicación.")
                                 .font(.system(size: 13))
                                 .foregroundStyle(.white.opacity(0.55))
                                 .fixedSize(horizontal: false, vertical: true)
@@ -66,7 +66,7 @@ struct HellsLicenseGateView: View {
                                 Image(systemName: "key.horizontal.fill")
                                     .font(.system(size: 14, weight: .medium))
                                     .foregroundStyle(.white.opacity(0.48))
-                                TextField("Hells-xxxxxxxxxxxxxxxx-lic", text: $licenseKey)
+                                TextField("Cartier-xxxxxxxxxxxxxxxx-lic", text: $licenseKey)
                                     .font(.system(size: 13, weight: .medium, design: .monospaced))
                                     .textInputAutocapitalization(.never)
                                     .autocorrectionDisabled()
@@ -110,7 +110,7 @@ struct HellsLicenseGateView: View {
 
                         HStack(spacing: 7) {
                             Image(systemName: "lock.shield.fill")
-                            Text("Conexión segura · Licencia verificada por HELLS")
+                            Text("Conexión segura · Licencia verificada por CARTIER")
                         }
                         .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(.white.opacity(0.38))
@@ -123,7 +123,7 @@ struct HellsLicenseGateView: View {
                     .padding(.top, 34)
                     .padding(.horizontal, 22)
 
-                    Text("HELLS  •  PRIVATE LICENSE SYSTEM")
+                    Text("CARTIER  •  PRIVATE LICENSE SYSTEM")
                         .font(.system(size: 9, weight: .semibold, design: .rounded))
                         .tracking(1.6)
                         .foregroundStyle(.white.opacity(0.25))

@@ -1,4 +1,4 @@
-﻿name: Build HELLS IPA
+name: Build CARTIER IPA
 
 on:
   workflow_dispatch:
@@ -7,16 +7,15 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
-
+    runs-on: macos-14
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Xcode
-        run: xcodebuild -version
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app
 
-      - name: Build archive
+      - name: Build archive (unsigned)
         run: |
           xcodebuild archive \
             -project ThreeOneOSFive.xcodeproj \
@@ -26,7 +25,9 @@ jobs:
             -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE="" \
+            -allowProvisioningUpdates
 
       - name: Create unsigned IPA
         run: |
@@ -35,9 +36,9 @@ jobs:
           cd build
           zip -qr 3105.ipa Payload
 
-      - name: Upload IPA
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HELLS-unsigned-ipa
+          name: CARTIER-unsigned.ipa
           path: build/3105.ipa
           if-no-files-found: error

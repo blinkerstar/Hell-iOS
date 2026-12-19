@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AppTheme {
-    // HELLS monochrome identity: only black, white and neutral grays.
+    // CARTIER monochrome identity: only black, white and neutral grays.
     static let accent = Color.primary
     static let pageBackground = Color(uiColor: .systemBackground)
     static let consoleBackground = Color(uiColor: .secondarySystemBackground)

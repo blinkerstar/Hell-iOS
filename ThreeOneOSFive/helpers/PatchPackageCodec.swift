@@ -7,7 +7,7 @@ enum PatchPackageCodec {
     private static let magic = Data("3105PATCH\0".utf8)
     static let latestSchemaVersion = 2
     private static let minimumSchemaVersion = 1
-    // Schema 9 is accepted for the verified 3105 export dialect; new HELLS packages remain schema 2.
+    // Schema 9 is accepted for the verified 3105 export dialect; new CARTIER packages remain schema 2.
     private static let readableSchemaVersions: Set<Int> = [1, 2, 9]
 
     private struct Envelope: Codable {
@@ -188,7 +188,7 @@ enum PatchPackageCodec {
         else {
             throw PatchPackageError.invalidPasswordOrCorruptedPackage
         }
-        // Schema 9 contains metadata not represented by HELLS' editable model.
+        // Schema 9 contains metadata not represented by CARTIER' editable model.
         // Refuse lossy re-serialization: importing/applying is supported, editing
         // and rewriting the original package is not. The original bytes stay intact.
         guard oldEnvelope.schemaVersion != 9 else {
@@ -344,7 +344,7 @@ enum PatchPackageCodec {
         }
     }
 
-    /// Schema 9 carries additional routing metadata. This HELLS build only supports
+    /// Schema 9 carries additional routing metadata. This CARTIER build only supports
     /// the application-container replacement subset represented by its existing models.
     /// Reject other operations/containers rather than silently applying them incorrectly.
     private static func validateSchema9Compatibility(_ payloadData: Data) throws {
