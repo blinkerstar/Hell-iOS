@@ -103,27 +103,27 @@ struct OnboardingView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(option.displayName)
                                     .font(.body.weight(.semibold))
-                                    .foregroundStyle(.primary)
+                                    .foregroundStyle(Color.black)
                                 Text(option.rawValue == "en" ? "English" : option.rawValue == "vi" ? "Tiếng Việt" : "简体中文")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.black.opacity(0.68))
                             }
                             Spacer()
                             if languageCode == option.rawValue {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(AppTheme.accent)
+                                    .foregroundStyle(Color.black)
                                     .font(.title3)
                                     .transition(.scale.combined(with: .opacity))
                             } else {
                                 Image(systemName: "circle")
-                                    .foregroundStyle(.secondary.opacity(0.5))
+                                    .foregroundStyle(Color.black.opacity(0.45))
                             }
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 14)
                         .background(
                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .fill(Color(uiColor: .secondarySystemBackground))
+                                .fill(Color.white)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                                         .stroke(languageCode == option.rawValue ? AppTheme.accent : Color.clear, lineWidth: 1)
@@ -309,7 +309,9 @@ struct OnboardingView: View {
                         Label(language.text("common.back"), systemImage: "chevron.left")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.white)
+                    .foregroundStyle(Color.black)
                     .controlSize(.large)
                 }
 
@@ -333,6 +335,8 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(.white)
+                .foregroundStyle(Color.black)
                 .controlSize(.large)
             }
             .padding(.horizontal, 20)
