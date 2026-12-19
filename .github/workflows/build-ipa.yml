@@ -1,19 +1,55 @@
-$file = ".github/workflows/build-ipa.yml"
+name: Build CARTIER IPA
 
-$content = Get-Content $file -Raw
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
-$content = $content.Replace("runs-on: macos-14", "runs-on: macos-15")
+permissions:
+  contents: read
 
-$content = $content -replace '(?m)^\s*-\s*name: Select Xcode\r?\n\s*run: sudo xcode-select -s /Applications/Xcode_15\.4\.app\r?\n', ''
+jobs:
+  build:
+    name: Build IPA
+    runs-on: macos-15
 
-[System.IO.File]::WriteAllText(
-    (Resolve-Path $file),
-    $content,
-    [System.Text.UTF8Encoding]::new($false)
-)
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-git add .github/workflows/build-ipa.yml
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
 
-git commit -m "Fix macOS runner for IPA build"
+      - name: Find project
+        run: |
+          find . -name "*.xcodeproj" -maxdepth 4
 
-git push origin main
+      - name: Build archive
+        run: |
+          PROJECT=$(find . -name "*.xcodeproj" -maxdepth 4 | head -1)
+          SCHEME=$(xcodebuild -list -project "$PROJECT" | grep -A 20 "Schemes:" | tail -n +2 | head -1 | xargs)
+          xcodebuild archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/CARTIER.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Export IPA
+        run: |
+          mkdir -p build
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/CARTIER.xcarchive" \
+            -exportPath build \
+            -exportOptionsPlist ExportOptions.plist
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CARTIER-IPA
+          path: build/*.ipa
+          if-no-files-found: error
