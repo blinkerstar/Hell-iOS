@@ -1,44 +1,19 @@
-name: Build CARTIER IPA
+$file = ".github/workflows/build-ipa.yml"
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [main, master]
+$content = Get-Content $file -Raw
 
-jobs:
-  build:
-    runs-on: macos-14
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+$content = $content.Replace("runs-on: macos-14", "runs-on: macos-15")
 
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_15.4.app
+$content = $content -replace '(?m)^\s*-\s*name: Select Xcode\r?\n\s*run: sudo xcode-select -s /Applications/Xcode_15\.4\.app\r?\n', ''
 
-      - name: Build archive (unsigned)
-        run: |
-          xcodebuild archive \
-            -project ThreeOneOSFive.xcodeproj \
-            -scheme 3105 \
-            -configuration Release \
-            -archivePath "$PWD/build/3105.xcarchive" \
-            -destination "generic/platform=iOS" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            PROVISIONING_PROFILE="" \
-            -allowProvisioningUpdates
+[System.IO.File]::WriteAllText(
+    (Resolve-Path $file),
+    $content,
+    [System.Text.UTF8Encoding]::new($false)
+)
 
-      - name: Create unsigned IPA
-        run: |
-          mkdir -p build/Payload
-          cp -R build/3105.xcarchive/Products/Applications/3105.app build/Payload/
-          cd build
-          zip -qr 3105.ipa Payload
+git add .github/workflows/build-ipa.yml
 
-      - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: CARTIER-unsigned.ipa
-          path: build/3105.ipa
-          if-no-files-found: error
+git commit -m "Fix macOS runner for IPA build"
+
+git push origin main
