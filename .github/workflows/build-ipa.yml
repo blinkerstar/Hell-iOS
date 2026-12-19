@@ -5,43 +5,43 @@ on:
   push:
     branches:
       - main
-      - master
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Select Xcode
+      - name: Check Xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode_15.4.app
+          xcodebuild -version
+          xcode-select -p
 
-      - name: Build archive
+      - name: Build CARTIER archive
         run: |
-          mkdir -p build
+          set -e
 
           xcodebuild archive \
             -project ThreeOneOSFive.xcodeproj \
             -scheme 3105 \
             -configuration Release \
-            -archivePath "$PWD/build/3105.xcarchive" \
+            -archivePath "$PWD/build/ThreeOneOSFive.xcarchive" \
             -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
 
-      - name: Create CARTIER IPA
+      - name: Create IPA
         run: |
           set -e
 
-          APP_PATH=$(find build/3105.xcarchive/Products/Applications \
+          APP_PATH=$(find build/ThreeOneOSFive.xcarchive/Products/Applications \
             -maxdepth 1 -type d -name "*.app" -print -quit)
 
           if [ -z "$APP_PATH" ]; then
-            echo "ERROR: No se encontró la aplicación .app"
+            echo "ERROR: No se encontró la aplicación."
             exit 1
           fi
 
@@ -53,7 +53,7 @@ jobs:
 
           test -f CARTIER.ipa
 
-      - name: Upload CARTIER IPA
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: CARTIER-IPA
