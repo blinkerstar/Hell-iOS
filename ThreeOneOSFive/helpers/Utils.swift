@@ -131,7 +131,7 @@ enum AppPaths {
 enum AppUpdateChecker {
     static let dismissedVersionKey = "update.dismissedVersion"
     static let apiURL = URL(string: "https://api.github.com/repos/YangJiiii/3105/releases/latest")!
-    static let discordURL = URL(string: "https://discord.gg/h3lls")!
+    static let discordURL = URL(string: "https://discord.gg/c4rtier")!
 
     struct Offer: Identifiable {
         let id = UUID()
