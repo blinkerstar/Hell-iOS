@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var selectedProfilePhoto: PhotosPickerItem?
     @State private var profileImage: UIImage?
     @State private var showLicenseKey = false
+    @State private var hologramToast: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -120,7 +121,7 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 18)
 
-                Text("HOLOGRAMAS")
+                Text("HOLOGRAMAS FFTH")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .tracking(3)
                     .foregroundStyle(.secondary)
@@ -128,10 +129,20 @@ struct ContentView: View {
                     .padding(.top, 2)
 
                 VStack(spacing: 14) {
-                    BundledHologramRow(filename: "Holograma-Armas.3105", detail: "Armas/Amarillo")
-                    BundledHologramRow(filename: "Holograma-Armas -R-.3105", detail: "Armas/Rosado")
+                    BundledHologramRow(filename: "Holograma-Armas.3105", detail: "Armas/Amarillo", notify: showHologramToast)
+                    BundledHologramRow(filename: "Holograma-Armas -R-.3105", detail: "Armas/Rosado", notify: showHologramToast)
                 }
                 .padding(.horizontal, 18)
+
+                Text("HOLOGRAMAS FFMAX")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .tracking(3)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 2)
+
+                BundledHologramRow(filename: "Holograma Venom.3105", detail: "Armas/Rojo", notify: showHologramToast)
+                    .padding(.horizontal, 18)
 
                 Text("TEXTURAS")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
@@ -151,6 +162,32 @@ struct ContentView: View {
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .overlay(alignment: .top) {
+            if let hologramToast {
+                Text(hologramToast)
+                    .font(.subheadline.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.black.opacity(0.90), in: Capsule())
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
+    private func showHologramToast(_ message: String) {
+        withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+            hologramToast = message
+        }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_800_000_000)
+            guard hologramToast == message else { return }
+            withAnimation(.easeOut(duration: 0.22)) { hologramToast = nil }
+        }
     }
 
     private func visualOption(_ title: String, detail: String) -> some View {
@@ -357,6 +394,7 @@ struct ContentView: View {
 private struct BundledHologramRow: View {
     let filename: String
     let detail: String
+    let notify: (String) -> Void
     @State private var active = false
     @State private var busy = false
     @State private var item: PatchLibraryItem?
@@ -428,6 +466,13 @@ private struct BundledHologramRow: View {
                 errorMessage = "No se pudo cambiar el estado del holograma"
             }
             active = DevicePatchService.latestReceipt(projectID: item.id) != nil
+            if let errorMessage {
+                notify(errorMessage)
+            } else if active == value {
+                notify(value ? "El patch ha sido activado correctamente" : "El patch ha sido desactivado correctamente")
+            } else {
+                notify("No se pudo cambiar el estado del holograma")
+            }
             busy = false
         }
     }
