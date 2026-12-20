@@ -39,6 +39,7 @@ enum PatchProjectLibrary {
     }
 
     static func load(fileManager: FileManager = .default) -> [PatchLibraryItem] {
+        installBundledPackagesIfNeeded(fileManager: fileManager)
         guard let root = try? packageRootURL(fileManager: fileManager),
               let urls = try? fileManager.contentsOfDirectory(
                 at: root,
@@ -79,6 +80,40 @@ enum PatchProjectLibrary {
         }
         return byID.values.sorted {
             ($0.project?.updatedAt ?? .distantPast) > ($1.project?.updatedAt ?? .distantPast)
+        }
+    }
+
+
+    /// Seeds built-in patch packages into the normal library on first launch.
+    /// Each resource has its own installation marker so future app updates can
+    /// add new bundled patches without re-importing packages users removed.
+    private static func installBundledPackagesIfNeeded(fileManager: FileManager) {
+        guard let root = try? packageRootURL(fileManager: fileManager) else { return }
+        let bundledNames = [
+            "Cartier Pecho - Antena",
+            "Cartier Cuello - Antena",
+            "Cartier Drag"
+        ]
+        for name in bundledNames {
+            let marker = "bundledPatchInstalled.\(name)"
+            guard !UserDefaults.standard.bool(forKey: marker),
+                  let sourceURL = Bundle.main.url(
+                    forResource: name,
+                    withExtension: "3105",
+                    subdirectory: "BundledPatches"
+                  ) else { continue }
+            let destinationURL = root.appendingPathComponent(name).appendingPathExtension("3105")
+            do {
+                if !fileManager.fileExists(atPath: destinationURL.path) {
+                    let data = try Data(contentsOf: sourceURL, options: .mappedIfSafe)
+                    // Validate the package envelope before making it part of the library.
+                    _ = try PatchPackageCodec.inspect(data)
+                    try data.write(to: destinationURL, options: [.atomic, .completeFileProtection])
+                }
+                UserDefaults.standard.set(true, forKey: marker)
+            } catch {
+                log("patch: bundled package install failed for \(name)")
+            }
         }
     }
 

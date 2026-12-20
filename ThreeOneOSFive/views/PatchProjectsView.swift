@@ -15,6 +15,9 @@ struct PatchProjectsView: View {
     @State private var showCreate = false
     @State private var showImporter = false
     @State private var searchText = ""
+    @State private var workingPatchIDs: Set<UUID> = []
+    @State private var pendingPatchStates: [UUID: Bool] = [:]
+    @State private var toastMessage: String?
 
     private var filteredItems: [PatchLibraryItem] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -144,6 +147,22 @@ struct PatchProjectsView: View {
                     dismissButton: .default(Text(language.text("common.ok")))
                 )
             }
+            .overlay(alignment: .top) {
+                if let toastMessage {
+                    Text(toastMessage)
+                        .font(.subheadline.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.black.opacity(0.90), in: Capsule())
+                        .padding(.horizontal, 20)
+                        .padding(.top, 8)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .zIndex(10)
+                }
+            }
             .onAppear(perform: consumeExternalImport)
             .onChange(of: draftCoordinator.importRequest?.id) { _ in
                 consumeExternalImport()
@@ -165,10 +184,101 @@ struct PatchProjectsView: View {
             }
             .buttonStyle(.plain)
         } else {
-            NavigationLink {
-                PatchProjectDetailView(store: store, projectID: item.id)
-            } label: {
-                PatchProjectRow(item: item, language: language)
+            HStack(spacing: 12) {
+                NavigationLink {
+                    PatchProjectDetailView(store: store, projectID: item.id)
+                } label: {
+                    PatchProjectRow(item: item, language: language)
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                Toggle(
+                    "",
+                    isOn: Binding(
+                        get: { pendingPatchStates[item.id] ?? (DevicePatchService.latestReceipt(projectID: item.id) != nil) },
+                        set: { setPatchActive($0, for: item) }
+                    )
+                )
+                .labelsHidden()
+                .disabled(workingPatchIDs.contains(item.id) || store.isBusy)
+                .accessibilityLabel(item.project?.name ?? language.text("patch.title"))
+                .accessibilityHint(language.text("patch.apply"))
+                if workingPatchIDs.contains(item.id) {
+                    ProgressView()
+                        .controlSize(.small)
+                }
+            }
+        }
+    }
+
+    private func setPatchActive(_ shouldActivate: Bool, for item: PatchLibraryItem) {
+        guard !item.isLocked, !workingPatchIDs.contains(item.id) else { return }
+        pendingPatchStates[item.id] = shouldActivate
+        workingPatchIDs.insert(item.id)
+
+        Task.detached(priority: .userInitiated) {
+            do {
+                if shouldActivate {
+                    guard let baseProject = item.project else {
+                        throw PatchPackageError.invalidProject
+                    }
+                    let project = item.summary.schemaVersion >= 2
+                        ? try PatchProjectLibrary.synchronizeWorkspace(item: item)
+                        : baseProject
+                    _ = try DevicePatchService.apply(project: project)
+                } else {
+                    guard let receipt = DevicePatchService.latestReceipt(projectID: item.id) else {
+                        throw PatchPackageError.restoreFailed
+                    }
+                    try DevicePatchService.restore(receipt: receipt)
+                }
+
+                await MainActor.run {
+                    store.reload()
+                    workingPatchIDs.remove(item.id)
+                    pendingPatchStates.removeValue(forKey: item.id)
+                    showPatchToast(shouldActivate
+                        ? "El patch a sido activado correctamente"
+                        : "El patch a sido desactivado correctamente")
+                }
+            } catch let error as PatchPackageError {
+                await MainActor.run {
+                    store.reload()
+                    workingPatchIDs.remove(item.id)
+                    pendingPatchStates.removeValue(forKey: item.id)
+                    let reason = error.localizationArgument.map {
+                        language.text(error.localizationKey, $0)
+                    } ?? language.text(error.localizationKey)
+                    let message = shouldActivate
+                        ? "El patch no se pudo aplicar correctamente (\(reason))"
+                        : "El patch no se pudo desactivar correctamente (\(reason))"
+                    showPatchToast(message)
+                }
+            } catch {
+                await MainActor.run {
+                    store.reload()
+                    workingPatchIDs.remove(item.id)
+                    pendingPatchStates.removeValue(forKey: item.id)
+                    let reason = error.localizedDescription
+                    let message = shouldActivate
+                        ? "El patch no se pudo aplicar correctamente (\(reason))"
+                        : "El patch no se pudo desactivar correctamente (\(reason))"
+                    showPatchToast(message)
+                }
+            }
+        }
+    }
+
+    private func showPatchToast(_ message: String) {
+        withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+            toastMessage = message
+        }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 2_800_000_000)
+            guard toastMessage == message else { return }
+            withAnimation(.easeOut(duration: 0.22)) {
+                toastMessage = nil
             }
         }
     }

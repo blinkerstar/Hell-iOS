@@ -22,7 +22,6 @@ jobs:
       - name: Build CARTIER archive
         run: |
           set -e
-
           xcodebuild archive \
             -project ThreeOneOSFive.xcodeproj \
             -scheme 3105 \
@@ -36,21 +35,15 @@ jobs:
       - name: Create IPA
         run: |
           set -e
-
-          APP_PATH=$(find build/ThreeOneOSFive.xcarchive/Products/Applications \
-            -maxdepth 1 -type d -name "*.app" -print -quit)
-
+          APP_PATH=$(find build/ThreeOneOSFive.xcarchive/Products/Applications -maxdepth 1 -type d -name "*.app" -print -quit)
           if [ -z "$APP_PATH" ]; then
-            echo "ERROR: No se encontró la aplicación."
+            echo "ERROR: No se encontró la aplicación .app"
             exit 1
           fi
-
           mkdir -p build/Payload
           cp -R "$APP_PATH" build/Payload/
-
           cd build
           zip -qry CARTIER.ipa Payload
-
           test -f CARTIER.ipa
 
       - name: Upload IPA

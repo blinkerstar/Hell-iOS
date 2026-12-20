@@ -70,12 +70,14 @@
 		3105K201 /* HellsLicenseStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105K101; };
 		3105A228 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3105A120; };
 		3105A211 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3105A031; };
+		3105L200 /* BundledPatches in Resources */ = {isa = PBXBuildFile; fileRef = 3105L100; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		3105K100 /* HellsLicenseGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HellsLicenseGateView.swift; sourceTree = "<group>"; };
 		3105K101 /* HellsLicenseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HellsLicenseStore.swift; sourceTree = "<group>"; };
 		3105A010 /* 3105.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "3105.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3105L100 /* BundledPatches */ = {isa = PBXFileReference; lastKnownFileType = folder; path = BundledPatches; sourceTree = "<group>"; };
 		3105A020 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		3105A021 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		3105A023 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -188,6 +190,7 @@
 				3105A406 /* kexploit */,
 				3105A120 /* Localizable.strings */,
 				3105A031 /* Assets.xcassets */,
+				3105L100 /* BundledPatches */,
 			);
 			path = ThreeOneOSFive;
 			sourceTree = "<group>";
@@ -357,6 +360,7 @@
 			files = (
 				3105A211,
 				3105A228,
+				3105L200 /* BundledPatches in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
