@@ -128,8 +128,8 @@ struct ContentView: View {
                     .padding(.top, 2)
 
                 VStack(spacing: 14) {
-                    visualOption("Holograma", detail: "Armas/Amarillo")
-                    visualOption("Holograma", detail: "Armas/Rosado")
+                    BundledHologramRow(filename: "Holograma-Armas.3105", detail: "Armas/Amarillo")
+                    BundledHologramRow(filename: "Holograma-Armas -R-.3105", detail: "Armas/Rosado")
                 }
                 .padding(.horizontal, 18)
 
@@ -203,7 +203,9 @@ struct ContentView: View {
                             .textInputAutocapitalization(.words)
                         Text(licenseManager.expiresAt.map { $0.formatted(date: .numeric, time: .shortened) } ?? "Licencia permanente")
                             .font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
-                        Text(licenseManager.expiresAt.map { remainingTime(until: $0) } ?? "Licencia activa")
+                        TimelineView(.periodic(from: .now, by: 1)) { context in
+                            Text(licenseManager.expiresAt.map { remainingTime(until: $0, now: context.date) } ?? "Licencia activa")
+                        }
                             .font(.system(size: 20, weight: .bold, design: .rounded))
                     }
                     Spacer(minLength: 0)
@@ -247,7 +249,9 @@ struct ContentView: View {
                         .buttonStyle(.plain)
                     }
                     licenseInfoRow("calendar", "Validez", licenseManager.expiresAt?.formatted(date: .numeric, time: .standard) ?? "Permanente")
-                    licenseInfoRow("clock.fill", "Tiempo restante", licenseManager.expiresAt.map { remainingTime(until: $0) } ?? "Permanente")
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        licenseInfoRow("clock.fill", "Tiempo restante", licenseManager.expiresAt.map { remainingTime(until: $0, now: context.date) } ?? "Permanente")
+                    }
                 }
                 .padding(18)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -338,8 +342,8 @@ struct ContentView: View {
         .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
     }
 
-    private func remainingTime(until date: Date) -> String {
-        let seconds = max(0, Int(date.timeIntervalSinceNow))
+    private func remainingTime(until date: Date, now: Date) -> String {
+        let seconds = max(0, Int(ceil(date.timeIntervalSince(now))))
         let days = seconds / 86_400
         let hours = (seconds % 86_400) / 3_600
         let minutes = (seconds % 3_600) / 60
@@ -347,4 +351,84 @@ struct ContentView: View {
         return "\(days)d \(String(format: "%02d:%02d:%02d", hours, minutes, secs))"
     }
 
+}
+
+// The two holograms are loaded only from the app bundle, never from user files.
+private struct BundledHologramRow: View {
+    let filename: String
+    let detail: String
+    @State private var active = false
+    @State private var busy = false
+    @State private var item: PatchLibraryItem?
+    @State private var errorMessage: String?
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Holograma").font(.system(size: 16, weight: .semibold))
+                Text(detail).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
+                if let errorMessage {
+                    Text(errorMessage).font(.caption).foregroundStyle(.red)
+                }
+            }
+            Spacer(minLength: 8)
+            if busy { ProgressView().controlSize(.small) }
+            Toggle("Holograma \(detail)", isOn: Binding(
+                get: { active },
+                set: { changeActive($0) }
+            ))
+            .labelsHidden()
+            .disabled(busy || item == nil)
+            .accessibilityLabel("Holograma \(detail)")
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 18)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 23).stroke(Color.primary.opacity(0.06), lineWidth: 1))
+        .shadow(color: .black.opacity(0.055), radius: 11, y: 5)
+        .onAppear(perform: load)
+    }
+
+    private func load() {
+        guard !busy else { return }
+        do {
+            guard let url = Bundle.main.url(forResource: filename, withExtension: nil, subdirectory: "BundledPatches") else {
+                errorMessage = "Archivo integrado no disponible"
+                return
+            }
+            let data = try PatchProjectLibrary.readPackage(at: url)
+            let summary = try PatchPackageCodec.inspect(data)
+            let decoded = try PatchPackageCodec.decode(data, password: nil)
+            item = PatchLibraryItem(summary: summary, project: decoded.project, contentKey: decoded.contentKey, packageURL: url)
+            active = DevicePatchService.latestReceipt(projectID: summary.packageID) != nil
+            errorMessage = nil
+        } catch {
+            item = nil
+            errorMessage = "No se pudo cargar el holograma"
+        }
+    }
+
+    private func changeActive(_ value: Bool) {
+        guard let item, let project = item.project, !busy else { return }
+        busy = true
+        errorMessage = nil
+        Task {
+            do {
+                try await Task.detached(priority: .userInitiated) {
+                    if value {
+                        _ = try DevicePatchService.apply(project: project)
+                    } else {
+                        guard let receipt = DevicePatchService.latestReceipt(projectID: item.id) else {
+                            throw PatchPackageError.restoreFailed
+                        }
+                        try DevicePatchService.restore(receipt: receipt)
+                    }
+                }.value
+            } catch {
+                errorMessage = "No se pudo cambiar el estado del holograma"
+            }
+            active = DevicePatchService.latestReceipt(projectID: item.id) != nil
+            busy = false
+        }
+    }
 }

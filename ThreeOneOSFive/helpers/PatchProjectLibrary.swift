@@ -67,7 +67,7 @@ enum PatchProjectLibrary {
         // Read only the resources shipped in the app, never the writable library.
         var byID: [UUID: PatchLibraryItem] = [:]
         for name in requestedBundledOrder {
-            guard let url = Bundle.main.url(forResource: name, withExtension: "3105", subdirectory: "BundledPatches") else { continue }
+            guard let url = Bundle.main.url(forResource: name, withExtension: nil, subdirectory: "BundledPatches") else { continue }
             do {
                 let data = try readPackage(at: url)
                 let summary = try PatchPackageCodec.inspect(data)
