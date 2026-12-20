@@ -92,8 +92,18 @@ final class HellsLicenseManager: ObservableObject {
             if saveOnSuccess { try saveKey(key) }
             isLicensed = true
             message = nil
-            if let value = result.expiresAt {
-                expiresAt = ISO8601DateFormatter().date(from: value)
+            // The Worker may return camelCase or snake_case depending on its
+            // deployment version. Only a genuinely absent/null expiry is permanent.
+            if let value = result.expiresAt ?? result.expires_at {
+                let fractional = ISO8601DateFormatter()
+                fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+                let standard = ISO8601DateFormatter()
+                expiresAt = fractional.date(from: value) ?? standard.date(from: value)
+                if expiresAt == nil {
+                    isLicensed = false
+                    deleteKey()
+                    message = "El servidor devolvió una fecha de vencimiento no válida."
+                }
             } else {
                 expiresAt = nil
             }
@@ -160,6 +170,7 @@ final class HellsLicenseManager: ObservableObject {
         let valid: Bool
         let message: String?
         let expiresAt: String?
+        let expires_at: String?
         let code: String?
     }
 
