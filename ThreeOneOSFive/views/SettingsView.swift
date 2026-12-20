@@ -22,6 +22,7 @@ struct SettingsView: View {
                     }
                     .padding(.vertical, 4)
                 }
+                .listSectionSeparator(.hidden)
 
                 Section(language.text("settings.language")) {
                     Picker(language.text("settings.language"), selection: $languageCode) {

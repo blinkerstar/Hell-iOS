@@ -78,8 +78,21 @@ enum PatchProjectLibrary {
                 log("patch: skipped invalid local package \(url.lastPathComponent)")
             }
         }
-        return byID.values.sorted {
-            ($0.project?.updatedAt ?? .distantPast) > ($1.project?.updatedAt ?? .distantPast)
+        let requestedBundledOrder = [
+            "Aim Drag.3105",
+            "Aim Lock.3105",
+            "Cuello + Antena.3105",
+            "Pecho + Antena.3105"
+        ]
+        return byID.values.sorted { lhs, rhs in
+            let leftName = lhs.packageURL.lastPathComponent
+            let rightName = rhs.packageURL.lastPathComponent
+            let leftOrder = requestedBundledOrder.firstIndex(of: leftName)
+            let rightOrder = requestedBundledOrder.firstIndex(of: rightName)
+            if let leftOrder, let rightOrder { return leftOrder < rightOrder }
+            if leftOrder != nil { return true }
+            if rightOrder != nil { return false }
+            return (lhs.project?.updatedAt ?? .distantPast) > (rhs.project?.updatedAt ?? .distantPast)
         }
     }
 
@@ -89,10 +102,26 @@ enum PatchProjectLibrary {
     /// add new bundled patches without re-importing packages users removed.
     private static func installBundledPackagesIfNeeded(fileManager: FileManager) {
         guard let root = try? packageRootURL(fileManager: fileManager) else { return }
-        let bundledNames = [
+        // Remove only the three previous built-in packages being replaced.
+        // Other user-created/imported packages are left untouched.
+        let replacedBundledNames = [
             "Cartier Pecho - Antena",
             "Cartier Cuello - Antena",
             "Cartier Drag"
+        ]
+        for oldName in replacedBundledNames {
+            let oldURL = root.appendingPathComponent(oldName).appendingPathExtension("3105")
+            if fileManager.fileExists(atPath: oldURL.path) {
+                try? fileManager.removeItem(at: oldURL)
+            }
+            UserDefaults.standard.removeObject(forKey: "bundledPatchInstalled.\(oldName)")
+        }
+
+        let bundledNames = [
+            "Aim Drag",
+            "Aim Lock",
+            "Cuello + Antena",
+            "Pecho + Antena"
         ]
         for name in bundledNames {
             let marker = "bundledPatchInstalled.\(name)"
