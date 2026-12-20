@@ -120,6 +120,19 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 18)
 
+                Text("HOLOGRAMAS")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .tracking(3)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 2)
+
+                VStack(spacing: 14) {
+                    visualOption("Holograma", detail: "Armas/Amarillo")
+                    visualOption("Holograma", detail: "Armas/Rosado")
+                }
+                .padding(.horizontal, 18)
+
                 Text("TEXTURAS")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .tracking(3)
@@ -188,16 +201,10 @@ struct ContentView: View {
                         TextField("Nombre", text: $profileName)
                             .font(.system(size: 17, weight: .semibold))
                             .textInputAutocapitalization(.words)
-
                         Text(licenseManager.expiresAt.map { $0.formatted(date: .numeric, time: .shortened) } ?? "Licencia permanente")
                             .font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
-
-                        TimelineView(.periodic(from: .now, by: 1)) { context in
-                            Text(licenseManager.expiresAt.map {
-                                remainingTime(until: $0, now: context.date)
-                            } ?? "Licencia activa")
+                        Text(licenseManager.expiresAt.map { remainingTime(until: $0) } ?? "Licencia activa")
                             .font(.system(size: 20, weight: .bold, design: .rounded))
-                        }
                     }
                     Spacer(minLength: 0)
                     Button { isDarkAppearance.toggle() } label: {
@@ -212,6 +219,7 @@ struct ContentView: View {
                 .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
 
                 Button("Guardar perfil") {
+                    // El nombre y la foto se guardan automáticamente en AppStorage.
                     profileName = profileName.trimmingCharacters(in: .whitespacesAndNewlines)
                     if profileName.isEmpty { profileName = "Usuario" }
                 }
@@ -238,18 +246,8 @@ struct ContentView: View {
                         }
                         .buttonStyle(.plain)
                     }
-
                     licenseInfoRow("calendar", "Validez", licenseManager.expiresAt?.formatted(date: .numeric, time: .standard) ?? "Permanente")
-
-                    TimelineView(.periodic(from: .now, by: 1)) { context in
-                        licenseInfoRow(
-                            "clock.fill",
-                            "Tiempo restante",
-                            licenseManager.expiresAt.map {
-                                remainingTime(until: $0, now: context.date)
-                            } ?? "Permanente"
-                        )
-                    }
+                    licenseInfoRow("clock.fill", "Tiempo restante", licenseManager.expiresAt.map { remainingTime(until: $0) } ?? "Permanente")
                 }
                 .padding(18)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -340,12 +338,13 @@ struct ContentView: View {
         .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
     }
 
-    private func remainingTime(until date: Date, now: Date) -> String {
-        let seconds = max(0, Int(date.timeIntervalSince(now)))
+    private func remainingTime(until date: Date) -> String {
+        let seconds = max(0, Int(date.timeIntervalSinceNow))
         let days = seconds / 86_400
         let hours = (seconds % 86_400) / 3_600
         let minutes = (seconds % 3_600) / 60
         let secs = seconds % 60
         return "\(days)d \(String(format: "%02d:%02d:%02d", hours, minutes, secs))"
     }
+
 }

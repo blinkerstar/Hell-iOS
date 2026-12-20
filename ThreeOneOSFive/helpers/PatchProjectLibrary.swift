@@ -8,6 +8,22 @@ struct PatchLibraryItem: Identifiable {
 
     var id: UUID { summary.packageID }
     var isLocked: Bool { project == nil }
+    var displayName: String {
+        let names = [
+            "Aim Drag.3105": "Hs alto",
+            "Aim Lock.3105": "Hs legit",
+            "Cuello + Antena.3105": "Hs bajo/antena",
+            "Pecho + Antena.3105": "Hs pecho/antena",
+            "Hs alto.3105": "Hs alto",
+            "Hs legit.3105": "Hs legit",
+            "Hs Cuello.3105": "Hs Cuello",
+            "Hs Magic.3105": "Hs Magic",
+            "Hs Pecho.3105": "Hs Pecho",
+            "Hs bajo-antena.3105": "Hs bajo/antena",
+            "Hs pecho-antena.3105": "Hs pecho/antena"
+        ]
+        return names[packageURL.lastPathComponent] ?? project?.name ?? "Patch"
+    }
     var workspaceURL: URL? {
         PatchWorkspaceService.workspaceURL(projectID: id)
     }
@@ -39,16 +55,19 @@ enum PatchProjectLibrary {
     }
 
     static func load(fileManager: FileManager = .default) -> [PatchLibraryItem] {
-        installBundledPackagesIfNeeded(fileManager: fileManager)
-        guard let root = try? packageRootURL(fileManager: fileManager),
-              let urls = try? fileManager.contentsOfDirectory(
-                at: root,
-                includingPropertiesForKeys: [.contentModificationDateKey, .fileSizeKey],
-                options: [.skipsHiddenFiles, .skipsSubdirectoryDescendants]
-              ) else { return [] }
-
+        let requestedBundledOrder = [
+            "Hs alto.3105",
+            "Hs legit.3105",
+            "Hs Cuello.3105",
+            "Hs Magic.3105",
+            "Hs Pecho.3105",
+            "Hs bajo-antena.3105",
+            "Hs pecho-antena.3105"
+        ]
+        // Read only the resources shipped in the app, never the writable library.
         var byID: [UUID: PatchLibraryItem] = [:]
-        for url in urls where url.pathExtension.lowercased() == "3105" {
+        for name in requestedBundledOrder {
+            guard let url = Bundle.main.url(forResource: name, withExtension: "3105", subdirectory: "BundledPatches") else { continue }
             do {
                 let data = try readPackage(at: url)
                 let summary = try PatchPackageCodec.inspect(data)
@@ -60,30 +79,11 @@ enum PatchProjectLibrary {
                 } else {
                     decoded = try PatchPackageCodec.decode(data, password: nil)
                 }
-                let item = PatchLibraryItem(
-                    summary: summary,
-                    project: decoded?.project,
-                    contentKey: decoded?.contentKey,
-                    packageURL: url
-                )
-                if summary.schemaVersion >= 2, let project = decoded?.project {
-                    do {
-                        _ = try PatchWorkspaceService.ensureWorkspace(for: project)
-                    } catch {
-                        log("patch: workspace unavailable for \(project.id.uuidString)")
-                    }
-                }
-                byID[summary.packageID] = item
+                byID[summary.packageID] = PatchLibraryItem(summary: summary, project: decoded?.project, contentKey: decoded?.contentKey, packageURL: url)
             } catch {
-                log("patch: skipped invalid local package \(url.lastPathComponent)")
+                log("patch: skipped invalid bundled package \(name)")
             }
         }
-        let requestedBundledOrder = [
-            "Aim Drag.3105",
-            "Aim Lock.3105",
-            "Cuello + Antena.3105",
-            "Pecho + Antena.3105"
-        ]
         return byID.values.sorted { lhs, rhs in
             let leftName = lhs.packageURL.lastPathComponent
             let rightName = rhs.packageURL.lastPathComponent
@@ -102,26 +102,29 @@ enum PatchProjectLibrary {
     /// add new bundled patches without re-importing packages users removed.
     private static func installBundledPackagesIfNeeded(fileManager: FileManager) {
         guard let root = try? packageRootURL(fileManager: fileManager) else { return }
-        // Remove only the three previous built-in packages being replaced.
-        // Other user-created/imported packages are left untouched.
-        let replacedBundledNames = [
-            "Cartier Pecho - Antena",
-            "Cartier Cuello - Antena",
-            "Cartier Drag"
+        // Preserve previously installed official packages while moving them to their new display names.
+        let renamedBundledNames = [
+            "Aim Drag": "Hs alto",
+            "Aim Lock": "Hs legit",
+            "Cuello + Antena": "Hs bajo-antena",
+            "Pecho + Antena": "Hs pecho-antena"
         ]
-        for oldName in replacedBundledNames {
+        for (oldName, newName) in renamedBundledNames {
             let oldURL = root.appendingPathComponent(oldName).appendingPathExtension("3105")
-            if fileManager.fileExists(atPath: oldURL.path) {
-                try? fileManager.removeItem(at: oldURL)
+            let newURL = root.appendingPathComponent(newName).appendingPathExtension("3105")
+            if fileManager.fileExists(atPath: oldURL.path), !fileManager.fileExists(atPath: newURL.path) {
+                try? fileManager.moveItem(at: oldURL, to: newURL)
             }
-            UserDefaults.standard.removeObject(forKey: "bundledPatchInstalled.\(oldName)")
         }
 
         let bundledNames = [
-            "Aim Drag",
-            "Aim Lock",
-            "Cuello + Antena",
-            "Pecho + Antena"
+            "Hs alto",
+            "Hs legit",
+            "Hs Cuello",
+            "Hs Magic",
+            "Hs Pecho",
+            "Hs bajo-antena",
+            "Hs pecho-antena"
         ]
         for name in bundledNames {
             let marker = "bundledPatchInstalled.\(name)"

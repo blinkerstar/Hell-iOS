@@ -59,7 +59,7 @@ final class PatchDraftCoordinator: ObservableObject {
     @Published var importRequest: PatchImportRequest?
 
     func present(_ draft: PatchProjectDraft) {
-        request = PatchDraftRequest(draft: draft)
+        // This distribution does not accept externally created patch drafts.
     }
 
     func clear() {
@@ -67,7 +67,7 @@ final class PatchDraftCoordinator: ObservableObject {
     }
 
     func presentImport(_ url: URL) {
-        importRequest = PatchImportRequest(source: PatchImportRoute.resolve(url))
+        // External import links are disabled.
     }
 
     func clearImport() {

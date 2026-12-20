@@ -95,13 +95,13 @@ struct PatchProjectsView: View {
     private func itemRow(_ item: PatchLibraryItem) -> some View {
         HStack(spacing: 12) {
             AppRowIcon(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
-            Text(item.project?.name ?? "Patch")
+            Text(item.displayName)
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(2)
             Spacer(minLength: 8)
             Toggle(
-                item.project?.name ?? "Patch",
+                item.displayName,
                 isOn: Binding(
                     get: { pendingPatchStates[item.id] ?? (DevicePatchService.latestReceipt(projectID: item.id) != nil) },
                     set: { setPatchActive($0, for: item) }
@@ -109,7 +109,7 @@ struct PatchProjectsView: View {
             )
             .labelsHidden()
             .disabled(item.isLocked || workingPatchIDs.contains(item.id) || store.isBusy)
-            .accessibilityLabel(item.project?.name ?? "Patch")
+            .accessibilityLabel(item.displayName)
             if workingPatchIDs.contains(item.id) {
                 ProgressView().controlSize(.small)
             }
@@ -134,9 +134,8 @@ struct PatchProjectsView: View {
                     guard let baseProject = item.project else {
                         throw PatchPackageError.invalidProject
                     }
-                    let project = item.summary.schemaVersion >= 2
-                        ? try PatchProjectLibrary.synchronizeWorkspace(item: item)
-                        : baseProject
+                    // Do not load editable workspaces when activating a bundled patch.
+                    let project = baseProject
                     _ = try DevicePatchService.apply(project: project)
                 } else {
                     guard let receipt = DevicePatchService.latestReceipt(projectID: item.id) else {
@@ -235,7 +234,7 @@ private struct PatchProjectRow: View {
         HStack(spacing: 12) {
             AppRowIcon(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.project?.name ?? language.text("patch.locked_project"))
+                Text(item.displayName)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                 Text(item.isLocked
