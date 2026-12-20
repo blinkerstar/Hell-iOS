@@ -2,315 +2,221 @@ import SwiftUI
 import UIKit
 
 struct ContentView: View {
-    @Environment(\.appLanguage) private var language
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @EnvironmentObject private var patchDraftCoordinator: PatchDraftCoordinator
-    @State private var tabNavigation: AppTabNavigationState
+    @EnvironmentObject private var appState: AppState
+    @State private var selectedCategory = 0
+    @State private var filesSession = FilesTabSession()
     @AppStorage(FeatureVisibility.cleanerStorageKey) private var cleanerEnabled = true
     @AppStorage(FeatureVisibility.wallpapersStorageKey) private var wallpapersEnabled = true
-
-    init() {
-#if targetEnvironment(simulator)
-        let arguments = ProcessInfo.processInfo.arguments
-        let initialTab: Int
-        if arguments.contains("--simulate-files-tab") {
-            initialTab = 1
-        } else if arguments.contains("--simulate-patch-tab") {
-            initialTab = 2
-        } else if arguments.contains("--simulate-cleaner-tab") {
-            initialTab = 3
-        } else if arguments.contains("--simulate-wallpaper-tab") {
-            initialTab = 4
-        } else {
-            initialTab = 0
-        }
-        _tabNavigation = State(initialValue: AppTabNavigationState(selectedTab: initialTab))
-#else
-        _tabNavigation = State(initialValue: AppTabNavigationState())
-#endif
-    }
+    @AppStorage("CARTIER.appearance.dark") private var isDarkAppearance = false
 
     var body: some View {
-        Group {
-            if horizontalSizeClass == .regular {
-                regularLayout
-            } else {
-                compactLayout
-            }
-        }
-        .tint(AppTheme.accent)
-        .imageScale(.small)
-        .onChange(of: patchDraftCoordinator.request?.id) { requestID in
-            if requestID != nil { tabNavigation.select(AppSection.patches.rawValue) }
-        }
-        .onChange(of: patchDraftCoordinator.importRequest?.id) { requestID in
-            if requestID != nil { tabNavigation.select(AppSection.patches.rawValue) }
-        }
-        .onChange(of: cleanerEnabled) { _ in
-            tabNavigation.reconcileSelection(with: featureVisibility)
-        }
-        .onChange(of: wallpapersEnabled) { _ in
-            tabNavigation.reconcileSelection(with: featureVisibility)
-        }
-        .onAppear {
-            tabNavigation.reconcileSelection(with: featureVisibility)
-        }
-    }
-
-    private var compactLayout: some View {
-        TabView(selection: tabSelection) {
-            ForEach(featureVisibility.visibleSections) { section in
-                sectionContent(section)
-                    .tabItem {
-                        CompactTabLabel(
-                            title: language.text(section.titleKey),
-                            systemImage: section.systemImage
-                        )
-                    }
-                    .tag(section.rawValue)
-            }
-        }
-    }
-
-    private var regularLayout: some View {
-        NavigationSplitView {
-            List {
-                ForEach(featureVisibility.visibleSections) { section in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.18)) {
-                            tabNavigation.select(section.rawValue)
-                        }
-                    } label: {
-                        Label(language.text(section.titleKey), systemImage: section.systemImage)
-                            .fontWeight(section.rawValue == tabNavigation.selectedTab ? .semibold : .regular)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .listRowBackground(
-                        section.rawValue == tabNavigation.selectedTab
-                            ? AppTheme.accent.opacity(0.14)
-                            : Color.clear
-                    )
-                    .accessibilityAddTraits(
-                        section.rawValue == tabNavigation.selectedTab ? .isSelected : []
-                    )
+        VStack(spacing: 0) {
+            brandHeader
+            Group {
+                switch selectedCategory {
+                case 0: PatchProjectsView()
+                case 1: partidasView
+                default: configuracionView
                 }
             }
-            .navigationTitle("CARTIER")
-            .navigationSplitViewColumnWidth(min: 210, ideal: 240, max: 300)
-        } detail: {
-            sectionContent(selectedVisibleSection)
-                .id(selectedVisibleSection.rawValue)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            bottomNavigation
         }
-        .navigationSplitViewStyle(.balanced)
-    }
-
-    @ViewBuilder
-    private func sectionContent(_ section: AppSection) -> some View {
-        switch section {
-        case .home:
-            DashboardView(
-                cleanerEnabled: $cleanerEnabled,
-                wallpapersEnabled: $wallpapersEnabled,
-                wallpapersSupported: wallpapersSupported
-            )
-        case .files:
-            AppDataBrowserView(
-                tabSession: filesTabSession
-            )
-        case .patches:
-            PatchProjectsView()
-        case .cleaner:
-            CleanerView()
-        case .wallpapers:
-            WallpaperLabView()
+        .background(Color(uiColor: .systemGroupedBackground))
+        .preferredColorScheme(isDarkAppearance ? .dark : .light)
+        .tint(.primary)
+        .onChange(of: patchDraftCoordinator.request?.id) { id in
+            if id != nil { selectedCategory = 0 }
+        }
+        .onChange(of: patchDraftCoordinator.importRequest?.id) { id in
+            if id != nil { selectedCategory = 0 }
         }
     }
 
-    private var tabSelection: Binding<Int> {
-        Binding(
-            get: { tabNavigation.selectedTab },
-            set: { tabNavigation.select($0) }
-        )
-    }
-
-    private var filesTabSession: Binding<FilesTabSession> {
-        Binding(
-            get: { tabNavigation.filesTabs },
-            set: { tabNavigation.setFilesTabs($0) }
-        )
-    }
-
-    private var featureVisibility: FeatureVisibility {
-        FeatureVisibility(
-            cleanerEnabled: cleanerEnabled,
-            wallpapersEnabled: wallpapersEnabled,
-            wallpapersSupported: wallpapersSupported
-        )
-    }
-
-    private var wallpapersSupported: Bool {
-        WallpaperFeatureSupportPolicy.isSupported(major: AppInfo.versionTuple.major)
-    }
-
-    private var selectedVisibleSection: AppSection {
-        guard let section = AppSection(rawValue: tabNavigation.selectedTab),
-              featureVisibility.isVisible(section) else {
-            return .home
+    private var brandHeader: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 25, style: .continuous).fill(Color.black)
+            VStack(spacing: 5) {
+                Text("CARTIER")
+                    .font(.system(size: 35, weight: .black, design: .serif))
+                    .tracking(5)
+                    .foregroundStyle(.white)
+                Text("THREEONEOSFIVE")
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+                    .tracking(3.5)
+                    .foregroundStyle(.white.opacity(0.68))
+            }
+            .padding(.vertical, 26)
         }
-        return section
+        .frame(height: 112)
+        .padding(.horizontal, 18)
+        .padding(.top, 8)
+        .padding(.bottom, 14)
+        .shadow(color: .black.opacity(0.12), radius: 12, y: 5)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("CARTIER, THREEONEOSFIVE")
     }
-}
 
-private struct CompactTabLabel: View {
-    let title: String
-    let systemImage: String
-
-    @ViewBuilder
-    var body: some View {
-        if let image = UIImage(
-            systemName: systemImage,
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)
-        )?.withRenderingMode(.alwaysTemplate) {
-            Image(uiImage: image)
-        } else {
-            Image(systemName: systemImage)
-                .font(.system(size: 17, weight: .medium))
+    private var bottomNavigation: some View {
+        HStack(spacing: 5) {
+            categoryButton(title: "Funciones", symbol: "square.grid.2x2.fill", index: 0)
+            categoryButton(title: "Partidas", symbol: "gamecontroller.fill", index: 1)
+            categoryButton(title: "Configuración", symbol: "person.crop.circle.fill", index: 2)
         }
-        Text(title)
+        .padding(6)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay(Capsule().stroke(Color.primary.opacity(0.12), lineWidth: 1))
+        .shadow(color: .black.opacity(0.12), radius: 15, y: 6)
+        .padding(.horizontal, 18)
+        .padding(.top, 9)
+        .padding(.bottom, 8)
+        .background(Color(uiColor: .systemGroupedBackground))
     }
-}
 
-private extension AppSection {
-    var titleKey: String {
-        switch self {
-        case .home: return "tab.home"
-        case .files: return "tab.files"
-        case .patches: return "tab.patches"
-        case .cleaner: return "tab.cleaner"
-        case .wallpapers: return "tab.wallpapers"
+    private func categoryButton(title: String, symbol: String, index: Int) -> some View {
+        Button {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) { selectedCategory = index }
+        } label: {
+            VStack(spacing: 6) {
+                Image(systemName: symbol).font(.system(size: 18, weight: .semibold))
+                Text(title).font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(.primary)
+            .frame(maxWidth: .infinity)
+            .frame(height: 60)
+            .background {
+                if selectedCategory == index {
+                    Capsule().fill(Color.primary.opacity(0.10))
+                        .overlay(Capsule().stroke(Color.primary.opacity(0.16), lineWidth: 1))
+                        .shadow(color: .black.opacity(0.08), radius: 5, y: 2)
+                }
+            }
+            .contentShape(Capsule())
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selectedCategory == index ? .isSelected : [])
     }
 
-    var systemImage: String {
-        switch self {
-        case .home: return "house.fill"
-        case .files: return "folder.fill"
-        case .patches: return "shippingbox.fill"
-        case .cleaner: return "sparkles"
-        case .wallpapers: return "photo.on.rectangle.angled"
+    private var partidasView: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("PARTIDAS")
+                    .font(.system(size: 25, weight: .black, design: .rounded))
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+
+                VStack(spacing: 14) {
+                    visualOption("Panel", detail: "Ensamblaje")
+                    visualOption("Aimbot y ESP", detail: "Ensamblaje")
+                    visualOption("120/144 FPS", detail: "Forzar el límite de fotogramas")
+                }
+                .padding(.horizontal, 18)
+
+                Text("TEXTURAS")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .tracking(3)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 2)
+
+                VStack(spacing: 14) {
+                    visualOption("Textura celestial", detail: "Personaje Santino")
+                    visualOption("Textura Mordecai", detail: "Personaje Alok Despertado")
+                    visualOption("Textura Hombre Araña", detail: "Personaje Alok Despertado")
+                    visualOption("Textura Alien-X", detail: "Personaje Alok Despertado")
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 24)
+            }
         }
+        .background(Color(uiColor: .systemGroupedBackground))
     }
-}
 
-private struct DashboardView: View {
-    @Environment(\.appLanguage) private var language
-    @EnvironmentObject private var appState: AppState
-    @State private var showSettings = false
-    @State private var showLogs = false
-    @AppStorage("CARTIER.appearance.dark") private var isDarkAppearance = true
-    @Binding var cleanerEnabled: Bool
-    @Binding var wallpapersEnabled: Bool
-    let wallpapersSupported: Bool
+    private func visualOption(_ title: String, detail: String) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(title).font(.system(size: 16, weight: .semibold))
+                Text(detail).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Toggle(title, isOn: .constant(false))
+                .labelsHidden()
+                .disabled(true)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 18)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(Color.primary.opacity(0.06), lineWidth: 1))
+        .shadow(color: .black.opacity(0.055), radius: 11, y: 5)
+    }
 
-    var body: some View {
+    private var configuracionView: some View {
         NavigationStack {
             List {
-                deviceSection
-                featuresSection
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .tint(AppTheme.accent)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            isDarkAppearance.toggle()
-                        }
+                Section {
+                    NavigationLink {
+                        AppDataBrowserView(tabSession: Binding(get: { filesSession }, set: { filesSession = $0 }))
                     } label: {
-                        Image(systemName: isDarkAppearance ? "sun.max.fill" : "moon.fill")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(.primary)
-                            .frame(width: 30, height: 30)
-                            .background(Color.secondary.opacity(0.13), in: Circle())
-                            .overlay(Circle().stroke(Color.secondary.opacity(0.18), lineWidth: 0.7))
+                        menuRow("Archivos", detail: "Explorar los archivos de la aplicación", symbol: "folder.fill")
                     }
-                    .accessibilityLabel(isDarkAppearance ? "Switch to light appearance" : "Switch to dark appearance")
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button { showLogs = true } label: {
-                        Image(systemName: "apple.terminal")
+                    NavigationLink { CleanerView() } label: {
+                        menuRow("Limpiador", detail: "Administrar datos y espacio", symbol: "sparkles")
                     }
-                    .accessibilityLabel(language.text("accessibility.open_logs"))
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button { showSettings = true } label: {
-                        Image(systemName: "gearshape")
+                    NavigationLink { WallpaperLabView() } label: {
+                        menuRow("Fondos de pantalla", detail: "Administrar paquetes de fondos", symbol: "photo.on.rectangle.angled")
                     }
-                    .accessibilityLabel(language.text("accessibility.open_settings"))
-                }
-            }
-            .sheet(isPresented: $showSettings) { SettingsView() }
-            .sheet(isPresented: $showLogs) { LogView() }
-        }
-    }
+                    NavigationLink { SettingsView() } label: {
+                        menuRow("Ajustes", detail: "Idioma, información y enlaces oficiales", symbol: "gearshape.fill")
+                    }
+                    NavigationLink { LogView() } label: {
+                        menuRow("Registros", detail: "Consultar registros de la aplicación", symbol: "doc.text.magnifyingglass")
+                    }
+                } header: { Text("HERRAMIENTAS") }
 
-    private var featuresSection: some View {
-        Section {
-            Toggle(isOn: $cleanerEnabled) {
-                Label(language.text("tab.cleaner"), systemImage: "sparkles")
-            }
-            if wallpapersSupported {
-                Toggle(isOn: $wallpapersEnabled) {
-                    Label(language.text("tab.wallpapers"), systemImage: "photo.on.rectangle.angled")
-                }
-            }
-        } header: {
-            Text(language.text("dashboard.features"))
-        } footer: {
-            Text(language.text("dashboard.features_footer"))
-        }
-    }
-
-    private var deviceSection: some View {
-        Section {
-            LabeledContent(language.text("dashboard.hardware_model")) {
-                Text(AppInfo.displayMachineName)
-                    .font(.body.monospaced())
-            }
-            LabeledContent(language.text("settings.ios_version")) {
-                Text("\(AppInfo.osVersion) (\(AppInfo.osBuild))")
-                    .font(.body.monospaced())
-            }
-            HStack {
-                Text(language.text("settings.compatibility"))
-                Spacer()
-                Text(language.text(appState.isSupported ? "settings.supported" : "settings.unsupported"))
-                .foregroundStyle(appState.isSupported ? Color.primary : Color.primary)
-            }
-
-            if appState.kernelExploitApplicable && AppInfo.versionTuple.major < 26 {
-                HStack {
-                    Text(language.text("dashboard.kernel_status"))
-                    Spacer()
-                    if appState.kernelExploitRunning {
-                        HStack(spacing: 6) {
-                            ProgressView().controlSize(.small)
-                            Text(language.text("dashboard.kernel_running"))
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                Section {
+                    HStack(spacing: 14) {
+                        Image(systemName: "iphone").font(.system(size: 21, weight: .medium)).frame(width: 34)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Dispositivo").font(.subheadline).foregroundStyle(.secondary)
+                            Text(AppInfo.displayMachineName).font(.system(size: 16, weight: .semibold, design: .rounded).monospaced())
+                            Text("iOS \(AppInfo.osVersion) (\(AppInfo.osBuild))").font(.caption).foregroundStyle(.secondary)
                         }
-                    } else {
-                        Text(language.text(appState.exploitStatus.isSuccess ? "dashboard.kernel_active" : "dashboard.kernel_inactive"))
-                        .foregroundStyle(appState.exploitStatus.isSuccess ? Color.primary : Color.secondary)
                     }
-                }
+                    HStack(spacing: 10) {
+                        Image(systemName: appState.isSupported ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+                        Text("Compatibilidad")
+                        Spacer()
+                        Text(appState.isSupported ? "Compatible" : "No compatible").fontWeight(.semibold)
+                    }
+                } header: { Text("ESTADO DEL DISPOSITIVO") }
+
+                Section {
+                    Toggle("Apariencia oscura", isOn: $isDarkAppearance)
+                    Toggle("Mostrar Limpiador", isOn: $cleanerEnabled)
+                    Toggle("Mostrar Fondos de pantalla", isOn: $wallpapersEnabled)
+                        .disabled(!WallpaperFeatureSupportPolicy.isSupported(major: AppInfo.versionTuple.major))
+                } header: { Text("PREFERENCIAS") }
             }
-        } header: {
-            Text(language.text("common.device"))
-        } footer: {
-            Text(language.text("settings.supported_range_summary"))
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle("Configuración")
+            .navigationBarTitleDisplayMode(.inline)
         }
+    }
+
+    private func menuRow(_ title: String, detail: String, symbol: String) -> some View {
+        HStack(spacing: 13) {
+            Image(systemName: symbol).font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(.primary).frame(width: 34, height: 34)
+                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.system(size: 16, weight: .semibold))
+                Text(detail).font(.system(size: 12)).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 5)
     }
 }

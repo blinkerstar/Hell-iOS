@@ -54,11 +54,12 @@ struct PatchProjectsView: View {
             VStack(spacing: 0) {
                 AppSearchField(
                     text: $searchText,
-                    prompt: language.text("patch.search"),
+                    prompt: "Buscar patch...",
                     clearLabel: language.text("common.clear")
                 )
                 Divider()
                 List {
+                    Section {
                     if store.items.isEmpty && !store.isBusy {
                         emptyState
                             .listRowSeparator(.hidden)
@@ -73,10 +74,19 @@ struct PatchProjectsView: View {
                             offsets.map { filteredItems[$0] }.forEach(store.delete)
                         }
                     }
+                    }
+                    .listRowBackground(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .fill(Color(uiColor: .secondarySystemGroupedBackground))
+                    )
+                    .listRowSeparator(.hidden)
                 }
                 .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .background(Color(uiColor: .systemGroupedBackground))
             }
-            .navigationTitle(language.text("patch.title"))
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle("Funciones")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
