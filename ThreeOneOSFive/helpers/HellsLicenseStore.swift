@@ -16,6 +16,9 @@ final class HellsLicenseManager: ObservableObject {
     private let keychainAccount = "hells-ios-license"
     private var lastValidation: Date?
 
+    // Read-only presentation access; the Keychain storage and validation flow remain unchanged.
+    var storedLicenseKey: String? { readKey() }
+
     func validateStoredLicense() async {
         guard !isWorking else { return }
         guard let savedKey = readKey() else {

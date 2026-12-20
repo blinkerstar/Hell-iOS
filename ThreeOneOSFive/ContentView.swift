@@ -1,18 +1,25 @@
 import SwiftUI
 import UIKit
+import PhotosUI
 
 struct ContentView: View {
     @EnvironmentObject private var patchDraftCoordinator: PatchDraftCoordinator
     @EnvironmentObject private var appState: AppState
+    @EnvironmentObject private var licenseManager: HellsLicenseManager
     @State private var selectedCategory = 0
     @State private var filesSession = FilesTabSession()
     @AppStorage(FeatureVisibility.cleanerStorageKey) private var cleanerEnabled = true
     @AppStorage(FeatureVisibility.wallpapersStorageKey) private var wallpapersEnabled = true
     @AppStorage("CARTIER.appearance.dark") private var isDarkAppearance = false
+    @AppStorage("CARTIER.profile.name") private var profileName = "Usuario"
+    @AppStorage("CARTIER.profile.photo") private var profilePhotoBase64 = ""
+    @State private var selectedProfilePhoto: PhotosPickerItem?
+    @State private var profileImage: UIImage?
+    @State private var showLicenseKey = false
 
     var body: some View {
         VStack(spacing: 0) {
-            brandHeader
+            if selectedCategory == 0 { brandHeader }
             Group {
                 switch selectedCategory {
                 case 0: PatchProjectsView()
@@ -42,7 +49,7 @@ struct ContentView: View {
                     .font(.system(size: 35, weight: .black, design: .serif))
                     .tracking(5)
                     .foregroundStyle(.white)
-                Text("THREEONEOSFIVE")
+                Text("gg/c4rtier")
                     .font(.system(size: 9, weight: .semibold, design: .rounded))
                     .tracking(3.5)
                     .foregroundStyle(.white.opacity(0.68))
@@ -55,7 +62,7 @@ struct ContentView: View {
         .padding(.bottom, 14)
         .shadow(color: .black.opacity(0.12), radius: 12, y: 5)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("CARTIER, THREEONEOSFIVE")
+        .accessibilityLabel("CARTIER, gg/c4rtier")
     }
 
     private var bottomNavigation: some View {
@@ -153,70 +160,178 @@ struct ContentView: View {
     }
 
     private var configuracionView: some View {
-        NavigationStack {
-            List {
-                Section {
-                    NavigationLink {
-                        AppDataBrowserView(tabSession: Binding(get: { filesSession }, set: { filesSession = $0 }))
-                    } label: {
-                        menuRow("Archivos", detail: "Explorar los archivos de la aplicación", symbol: "folder.fill")
-                    }
-                    NavigationLink { CleanerView() } label: {
-                        menuRow("Limpiador", detail: "Administrar datos y espacio", symbol: "sparkles")
-                    }
-                    NavigationLink { WallpaperLabView() } label: {
-                        menuRow("Fondos de pantalla", detail: "Administrar paquetes de fondos", symbol: "photo.on.rectangle.angled")
-                    }
-                    NavigationLink { SettingsView() } label: {
-                        menuRow("Ajustes", detail: "Idioma, información y enlaces oficiales", symbol: "gearshape.fill")
-                    }
-                    NavigationLink { LogView() } label: {
-                        menuRow("Registros", detail: "Consultar registros de la aplicación", symbol: "doc.text.magnifyingglass")
-                    }
-                } header: { Text("HERRAMIENTAS") }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("CONFIGURACIÓN")
+                    .font(.system(size: 24, weight: .black, design: .rounded))
+                    .padding(.top, 8)
 
-                Section {
-                    HStack(spacing: 14) {
-                        Image(systemName: "iphone").font(.system(size: 21, weight: .medium)).frame(width: 34)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Dispositivo").font(.subheadline).foregroundStyle(.secondary)
-                            Text(AppInfo.displayMachineName).font(.system(size: 16, weight: .semibold, design: .rounded).monospaced())
-                            Text("iOS \(AppInfo.osVersion) (\(AppInfo.osBuild))").font(.caption).foregroundStyle(.secondary)
+                HStack(spacing: 14) {
+                    PhotosPicker(selection: $selectedProfilePhoto, matching: .images) {
+                        Group {
+                            if let profileImage {
+                                Image(uiImage: profileImage).resizable().scaledToFill()
+                            } else if !profilePhotoBase64.isEmpty,
+                                      let data = Data(base64Encoded: profilePhotoBase64),
+                                      let image = UIImage(data: data) {
+                                Image(uiImage: image).resizable().scaledToFill()
+                            } else {
+                                Image(systemName: "person.crop.circle.fill")
+                                    .resizable().scaledToFit().padding(5)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                        .frame(width: 70, height: 70)
+                        .clipShape(Circle())
                     }
-                    HStack(spacing: 10) {
-                        Image(systemName: appState.isSupported ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                        Text("Compatibilidad")
-                        Spacer()
-                        Text(appState.isSupported ? "Compatible" : "No compatible").fontWeight(.semibold)
+                    VStack(alignment: .leading, spacing: 5) {
+                        TextField("Nombre", text: $profileName)
+                            .font(.system(size: 17, weight: .semibold))
+                            .textInputAutocapitalization(.words)
+                        Text(licenseManager.expiresAt.map { $0.formatted(date: .numeric, time: .shortened) } ?? "Licencia permanente")
+                            .font(.system(size: 12, weight: .medium)).foregroundStyle(.secondary)
+                        Text(licenseManager.expiresAt.map { remainingTime(until: $0) } ?? "Licencia activa")
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
                     }
-                } header: { Text("ESTADO DEL DISPOSITIVO") }
+                    Spacer(minLength: 0)
+                    Button { isDarkAppearance.toggle() } label: {
+                        Image(systemName: isDarkAppearance ? "moon.fill" : "sun.max.fill")
+                            .font(.system(size: 19, weight: .semibold))
+                            .frame(width: 46, height: 46)
+                            .background(Color.primary.opacity(0.07), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(16)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
 
-                Section {
+                Button("Guardar perfil") {
+                    // El nombre y la foto se guardan automáticamente en AppStorage.
+                    profileName = profileName.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if profileName.isEmpty { profileName = "Usuario" }
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .frame(maxWidth: .infinity).padding(.vertical, 12)
+                .background(Color.primary.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
+
+                infoCard(title: "Estado de la cuenta", rows: [("checkmark.circle.fill", "Estado", licenseManager.isLicensed ? "Activo" : "Inactivo")])
+
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("LICENCIA").font(.system(size: 13, weight: .bold, design: .rounded)).tracking(2)
+                    HStack(spacing: 12) {
+                        Image(systemName: "key.fill").foregroundStyle(.secondary).frame(width: 22)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Key").font(.system(size: 13)).foregroundStyle(.secondary)
+                            Text(licenseManager.storedLicenseKey.map { showLicenseKey ? $0 : String(repeating: "•", count: max(10, min($0.count, 24))) } ?? "No disponible")
+                                .font(.system(size: 16, weight: .semibold, design: .rounded).monospaced())
+                                .lineLimit(1).minimumScaleFactor(0.65)
+                        }
+                        Spacer(minLength: 0)
+                        Button { showLicenseKey.toggle() } label: {
+                            Image(systemName: showLicenseKey ? "eye" : "eye.slash")
+                                .foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    licenseInfoRow("calendar", "Validez", licenseManager.expiresAt?.formatted(date: .numeric, time: .standard) ?? "Permanente")
+                    licenseInfoRow("clock.fill", "Tiempo restante", licenseManager.expiresAt.map { remainingTime(until: $0) } ?? "Permanente")
+                }
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+
+                infoCard(title: "DISPOSITIVO", rows: [
+                    ("iphone", "Modelo", AppInfo.displayMachineName),
+                    ("gearshape.fill", "iOS", "\(AppInfo.osVersion) (\(AppInfo.osBuild))"),
+                    ("checkmark.circle.fill", "Compatibilidad", appState.isSupported ? "Compatible" : "No compatible")
+                ])
+
+                Button {
+                    UIPasteboard.general.string = licenseManager.storedLicenseKey
+                } label: {
+                    Label("Copiar key", systemImage: "doc.on.doc")
+                        .font(.system(size: 17, weight: .semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 17)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+                }
+                .buttonStyle(.plain)
+                .disabled(licenseManager.storedLicenseKey == nil)
+
+                Button {
+                    if let url = URL(string: "https://t.me/c4rtierOfc") {
+                        UIApplication.shared.open(url)
+                    }
+                } label: {
+                    Label("Tienda oficial", systemImage: "cart.fill")
+                        .font(.system(size: 17, weight: .semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 17)
+                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+                }
+                .buttonStyle(.plain)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("PREFERENCIAS").font(.system(size: 13, weight: .bold, design: .rounded)).tracking(2)
                     Toggle("Apariencia oscura", isOn: $isDarkAppearance)
-                    Toggle("Mostrar Limpiador", isOn: $cleanerEnabled)
-                    Toggle("Mostrar Fondos de pantalla", isOn: $wallpapersEnabled)
-                        .disabled(!WallpaperFeatureSupportPolicy.isSupported(major: AppInfo.versionTuple.major))
-                } header: { Text("PREFERENCIAS") }
+                }
+                .padding(16)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
             }
-            .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
-            .background(Color(uiColor: .systemGroupedBackground))
-            .navigationTitle("Configuración")
-            .navigationBarTitleDisplayMode(.inline)
+            .padding(.horizontal, 18)
+            .padding(.bottom, 24)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .onChange(of: selectedProfilePhoto) { item in
+            guard let item else { return }
+            Task {
+                if let data = try? await item.loadTransferable(type: Data.self),
+                   let image = UIImage(data: data),
+                   let compressed = image.jpegData(compressionQuality: 0.82) {
+                    profilePhotoBase64 = compressed.base64EncodedString()
+                    profileImage = image
+                }
+            }
         }
     }
 
-    private func menuRow(_ title: String, detail: String, symbol: String) -> some View {
-        HStack(spacing: 13) {
-            Image(systemName: symbol).font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.primary).frame(width: 34, height: 34)
-                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
+    private func licenseInfoRow(_ symbol: String, _ title: String, _ value: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(.secondary).frame(width: 22)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.system(size: 16, weight: .semibold))
-                Text(detail).font(.system(size: 12)).foregroundStyle(.secondary)
+                Text(title).font(.system(size: 13)).foregroundStyle(.secondary)
+                Text(value).font(.system(size: 16, weight: .semibold, design: .rounded).monospaced())
+            }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func infoCard(title: String, rows: [(String, String, String)]) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(title).font(.system(size: 13, weight: .bold, design: .rounded)).tracking(2)
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                HStack(spacing: 12) {
+                    Image(systemName: row.0).foregroundStyle(.secondary).frame(width: 22)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(row.1).font(.system(size: 13)).foregroundStyle(.secondary)
+                        Text(row.2).font(.system(size: 16, weight: .semibold, design: .rounded))
+                    }
+                    Spacer(minLength: 0)
+                }
             }
         }
-        .padding(.vertical, 5)
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 23).stroke(Color.primary.opacity(0.06), lineWidth: 1))
+        .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
     }
+
+    private func remainingTime(until date: Date) -> String {
+        let seconds = max(0, Int(date.timeIntervalSinceNow))
+        let days = seconds / 86_400
+        let hours = (seconds % 86_400) / 3_600
+        let minutes = (seconds % 3_600) / 60
+        let secs = seconds % 60
+        return "\(days)d \(String(format: "%02d:%02d:%02d", hours, minutes, secs))"
+    }
+
 }

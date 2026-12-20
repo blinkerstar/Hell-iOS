@@ -41,6 +41,7 @@ struct ThreeOneOSFiveApp: App {
                 } else {
                     ZStack {
                 ContentView()
+                    .environmentObject(licenseManager)
                     .environmentObject(appState)
                     .environmentObject(patchDraftCoordinator)
                     .environmentObject(fileOperationCoordinator)
@@ -104,9 +105,6 @@ struct ThreeOneOSFiveApp: App {
                 guard licenseManager.isLicensed, !showOnboarding else { return }
                 appState.detectSupport()
             })
-            .onOpenURL { url in
-                patchDraftCoordinator.presentImport(url)
-            }
         }
     }
 }
