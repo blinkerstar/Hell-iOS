@@ -89,7 +89,6 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
             .listRowBackground(Color.clear)
-            .listSectionBackground(Color.clear)
             .background(Color.clear)
             .tint(Color(red: 0.20, green: 0.78, blue: 0.96))
             .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
