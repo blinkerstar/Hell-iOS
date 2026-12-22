@@ -44,8 +44,8 @@ struct CartierDashboardView: View {
                         categorySection
                         patchContent
                     }
-                    .padding(.horizontal, 18)
-                    .padding(.top, 8)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 6)
                     .padding(.bottom, 18)
                 }
                 musicBar
@@ -85,7 +85,7 @@ struct CartierDashboardView: View {
     private var editionCard: some View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 7) {
-                Text("EDICIÓN SELECCIONADA")
+                Text("FREE FIRE TH")
                     .font(.system(size: 10, weight: .heavy, design: .monospaced))
                     .tracking(2)
                     .foregroundStyle(cyan)
@@ -130,8 +130,8 @@ struct CartierDashboardView: View {
 
     private var essentialPicker: some View {
         HStack(spacing: 7) {
-            essentialButton("ESSENTIAL 1", index: 0)
-            essentialButton("ESSENTIAL 2", index: 1)
+            essentialButton("FREE FIRE TH", index: 0)
+            essentialButton("FREE FIRE MAX", index: 1)
         }
         .padding(5)
         .background(Color.black.opacity(0.58), in: Capsule())
@@ -181,7 +181,7 @@ struct CartierDashboardView: View {
                     } label: {
                         VStack(spacing: 8) {
                             Image(systemName: categories[index].1)
-                                .font(.system(size: 19, weight: .semibold))
+                                .font(.system(size: 17, weight: .semibold))
                             Text(categories[index].0)
                                 .font(.system(size: 9, weight: .heavy, design: .rounded))
                                 .tracking(0.35)
@@ -192,7 +192,7 @@ struct CartierDashboardView: View {
                         }
                         .foregroundStyle(selectedCategory == index ? .black : cyan)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 79)
+                        .frame(height: 68)
                         .background(
                             selectedCategory == index ? cyan : Color.black.opacity(0.63),
                             in: RoundedRectangle(cornerRadius: 17)
@@ -219,12 +219,12 @@ struct CartierDashboardView: View {
                     .tracking(1.5)
                     .foregroundStyle(.white)
                 Spacer()
-                Text(selectedEssential == 0 ? "ESSENTIAL 1" : "ESSENTIAL 2")
+                Text(selectedEssential == 0 ? "FREE FIRE TH" : "FREE FIRE MAX")
                     .font(.system(size: 9, weight: .bold, design: .monospaced))
                     .foregroundStyle(cyan)
             }
             if selectedEssential == 0 && selectedCategory < 2 {
-                PatchProjectsView(categoryFilter: selectedCategory).frame(height: 310)
+                PatchProjectsView(categoryFilter: selectedCategory).frame(minHeight: 250, maxHeight: 390)
             } else if selectedEssential == 1 && selectedCategory == 2 {
                 BundledHologramRow(filename: "Venom V1.3105", title: "Rojo oscuro", detail: "", notify: { _ in })
             } else if selectedEssential == 1 && selectedCategory == 3 {
@@ -248,9 +248,9 @@ struct CartierDashboardView: View {
                 Text("CARTIER MUSIC")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(.white)
-                Text("CARTIER")
+                Text(music.playbackError == nil ? "CARTIER" : "AUDIO NO DISPONIBLE")
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.58))
+                    .foregroundStyle(music.playbackError == nil ? .white.opacity(0.58) : .red.opacity(0.9))
             }
             Spacer(minLength: 4)
             Button { music.previous() } label: {
@@ -283,27 +283,60 @@ struct CartierDashboardView: View {
 }
 
 @MainActor
-private final class CartierMusicPlayer: ObservableObject {
+private final class CartierMusicPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
     @Published private(set) var isPlaying = false
+    @Published private(set) var playbackError: String?
     private var player: AVAudioPlayer?
 
-    init() {
-        let url = Bundle.main.url(forResource: "CartierAudio", withExtension: "mp3")
-            ?? Bundle.main.url(forResource: "CartierAudio", withExtension: "mp3", subdirectory: "CartierResources")
-        if let url, let audio = try? AVAudioPlayer(contentsOf: url) {
+    override init() {
+        super.init()
+        configurePlayer()
+    }
+
+    private func configurePlayer() {
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.allowAirPlay, .allowBluetoothA2DP])
+            try session.setActive(true)
+
+            guard let url = Bundle.main.url(forResource: "CartierAudio", withExtension: "mp3") else {
+                throw NSError(domain: "CARTIERMusic", code: 1, userInfo: [NSLocalizedDescriptionKey: "CartierAudio.mp3 no está incluido en el bundle de la aplicación."])
+            }
+
+            let audio = try AVAudioPlayer(contentsOf: url)
+            audio.delegate = self
+            audio.numberOfLoops = -1
+            guard audio.prepareToPlay() else {
+                throw NSError(domain: "CARTIERMusic", code: 2, userInfo: [NSLocalizedDescriptionKey: "No se pudo preparar el archivo de audio."])
+            }
             player = audio
-            player?.prepareToPlay()
+            playbackError = nil
+            log("music: CartierAudio.mp3 loaded; duration=\(audio.duration)s")
+        } catch {
+            player = nil
+            isPlaying = false
+            playbackError = error.localizedDescription
+            log("music: initialization failed — \(error.localizedDescription)")
         }
     }
 
     func toggle() {
-        guard let player else { return }
+        guard let player else {
+            configurePlayer()
+            guard let player else { return }
+            isPlaying = player.play()
+            if !isPlaying { playbackError = "No se pudo iniciar la reproducción." }
+            return
+        }
+
         if player.isPlaying {
             player.pause()
             isPlaying = false
         } else {
-            player.play()
-            isPlaying = player.isPlaying
+            if player.currentTime >= player.duration { player.currentTime = 0 }
+            isPlaying = player.play()
+            if !isPlaying { playbackError = "No se pudo iniciar la reproducción." }
+            else { playbackError = nil }
         }
     }
 
@@ -311,9 +344,15 @@ private final class CartierMusicPlayer: ObservableObject {
     func next() { restart() }
 
     private func restart() {
-        guard let player else { return }
+        guard let player else { configurePlayer(); return }
+        player.stop()
         player.currentTime = 0
-        player.play()
+        isPlaying = player.play()
+        if !isPlaying { playbackError = "No se pudo reiniciar la reproducción." }
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         isPlaying = player.isPlaying
+        if !flag { playbackError = "La reproducción terminó con un error." }
     }
 }

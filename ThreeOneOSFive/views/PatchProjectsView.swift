@@ -81,14 +81,6 @@ struct PatchProjectsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    Text("FUNCIONES")
-                        .font(.system(size: 25, weight: .black, design: .rounded))
-                    Spacer()
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
-
                 if categoryItems.isEmpty && !store.isBusy {
                     emptyState
                         .padding(.horizontal, 18)
@@ -98,12 +90,13 @@ struct PatchProjectsView: View {
                             itemRow(item)
                         }
                     }
-                    .padding(.horizontal, 18)
+                    .padding(.horizontal, 0)
                 }
             }
-            .padding(.bottom, 24)
+            .padding(.bottom, 8)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .scrollContentBackground(.hidden)
+        .background(Color.clear)
         .overlay(alignment: .top) {
             if let toastMessage {
                 Text(toastMessage)
@@ -113,7 +106,7 @@ struct PatchProjectsView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
                     .frame(maxWidth: .infinity)
-                    .background(Color.black.opacity(0.90), in: Capsule())
+                    .background(Color.black.opacity(0.94), in: Capsule())
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
             }
@@ -123,10 +116,14 @@ struct PatchProjectsView: View {
     @ViewBuilder
     private func itemRow(_ item: PatchLibraryItem) -> some View {
         HStack(spacing: 12) {
-            AppRowIcon(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
+            Image(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
+                .frame(width: 28, height: 28)
+                .background(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             Text(visibleName(for: item))
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.white)
                 .lineLimit(2)
             Spacer(minLength: 8)
             Toggle(
@@ -143,12 +140,12 @@ struct PatchProjectsView: View {
                 ProgressView().controlSize(.small)
             }
         }
-        .padding(.horizontal, 18)
+        .padding(.horizontal, 12)
         .frame(maxWidth: .infinity)
-        .frame(height: 76)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.primary.opacity(0.06), lineWidth: 1))
-        .shadow(color: .black.opacity(0.045), radius: 8, y: 3)
+        .frame(minHeight: 62)
+        .background(Color.black.opacity(0.68), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.62), lineWidth: 1))
+        .shadow(color: .black.opacity(0.18), radius: 6, y: 2)
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
@@ -261,7 +258,11 @@ private struct PatchProjectRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            AppRowIcon(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
+            Image(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
+                .frame(width: 28, height: 28)
+                .background(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.displayName)
                     .font(.body.weight(.semibold))
