@@ -13,11 +13,12 @@ struct ContentView: View {
     @State private var profileImage: UIImage?
     @State private var showLicenseKey = false
     @State private var showSettings = false
+    @State private var selectedCategory = 0
 
     var body: some View {
-        CartierDashboardView(showSettings: $showSettings)
+        CartierDashboardView(showSettings: $showSettings, selectedCategory: $selectedCategory)
             .preferredColorScheme(ColorScheme.dark)
-            .tint(Color(red: 0.20, green: 0.78, blue: 0.96))
+            .tint(Color(red: 0.78, green: 0.80, blue: 0.84))
         .sheet(isPresented: $showSettings) {
             configuracionView
                 .presentationDetents([.large])

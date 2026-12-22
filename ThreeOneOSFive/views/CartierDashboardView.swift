@@ -5,10 +5,10 @@ import AVFoundation
 struct CartierDashboardView: View {
     @Binding var showSettings: Bool
     @State private var selectedEssential = 0
-    @State private var selectedCategory = 0
+    @Binding var selectedCategory: Int
     @StateObject private var music = CartierMusicPlayer()
 
-    private let cyan = Color(red: 0.20, green: 0.78, blue: 0.96)
+    private let accentSilver = Color(red: 0.78, green: 0.80, blue: 0.84)
     private let categories: [(String, String)] = [
         ("AIMBOT", "scope"),
         ("AIMBOT CON ANTENA", "dot.scope"),
@@ -25,7 +25,7 @@ struct CartierDashboardView: View {
                     if let image = UIImage(named: "CartierWallpaper") {
                         Image(uiImage: image).resizable().scaledToFill()
                     } else {
-                        Color(red: 0.025, green: 0.045, blue: 0.06)
+                        Color(red: 0.015, green: 0.015, blue: 0.02)
                     }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
@@ -74,7 +74,7 @@ struct CartierDashboardView: View {
                     .foregroundStyle(.white)
                     .frame(width: 43, height: 43)
                     .background(.ultraThinMaterial, in: Circle())
-                    .overlay(Circle().stroke(cyan.opacity(0.55), lineWidth: 1))
+                    .overlay(Circle().stroke(accentSilver.opacity(0.55), lineWidth: 1))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Configuración")
@@ -88,7 +88,7 @@ struct CartierDashboardView: View {
                 Text("FREE FIRE TH")
                     .font(.system(size: 10, weight: .heavy, design: .monospaced))
                     .tracking(2)
-                    .foregroundStyle(cyan)
+                    .foregroundStyle(accentSilver)
                 Text(selectedEssential == 0 ? "FREE FIRE" : "FREE FIRE MAX")
                     .font(.system(size: 25, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
@@ -99,15 +99,15 @@ struct CartierDashboardView: View {
             Spacer()
             Image(systemName: "scope")
                 .font(.system(size: 31, weight: .light))
-                .foregroundStyle(cyan)
+                .foregroundStyle(accentSilver)
                 .frame(width: 70, height: 70)
-                .background(cyan.opacity(0.12), in: Circle())
-                .overlay(Circle().stroke(cyan.opacity(0.45), lineWidth: 1))
+                .background(accentSilver.opacity(0.12), in: Circle())
+                .overlay(Circle().stroke(accentSilver.opacity(0.45), lineWidth: 1))
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.black.opacity(0.58), in: RoundedRectangle(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).stroke(cyan.opacity(0.55), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 24).stroke(accentSilver.opacity(0.55), lineWidth: 1))
     }
 
     private var statusRow: some View {
@@ -120,7 +120,7 @@ struct CartierDashboardView: View {
             Text("SESIÓN ACTIVA")
                 .font(.system(size: 10, weight: .heavy, design: .monospaced))
                 .tracking(1)
-                .foregroundStyle(cyan)
+                .foregroundStyle(accentSilver)
         }
         .padding(.horizontal, 13)
         .padding(.vertical, 12)
@@ -135,7 +135,7 @@ struct CartierDashboardView: View {
         }
         .padding(5)
         .background(Color.black.opacity(0.58), in: Capsule())
-        .overlay(Capsule().stroke(cyan.opacity(0.35), lineWidth: 1))
+        .overlay(Capsule().stroke(accentSilver.opacity(0.35), lineWidth: 1))
     }
 
     private func essentialButton(_ title: String, index: Int) -> some View {
@@ -153,7 +153,7 @@ struct CartierDashboardView: View {
                 .padding(.vertical, 12)
                 .background {
                     if selectedEssential == index {
-                        Capsule().fill(cyan)
+                        Capsule().fill(accentSilver)
                     }
                 }
         }
@@ -170,7 +170,7 @@ struct CartierDashboardView: View {
                 Spacer()
                 Text("6 OPCIONES")
                     .font(.system(size: 10, weight: .heavy, design: .monospaced))
-                    .foregroundStyle(cyan)
+                    .foregroundStyle(accentSilver)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                 ForEach(categories.indices, id: \.self) { index in
@@ -190,18 +190,18 @@ struct CartierDashboardView: View {
                                 .multilineTextAlignment(.center)
                                 .frame(height: 23)
                         }
-                        .foregroundStyle(selectedCategory == index ? .black : cyan)
+                        .foregroundStyle(selectedCategory == index ? .black : accentSilver)
                         .frame(maxWidth: .infinity)
                         .frame(height: 68)
                         .background(
-                            selectedCategory == index ? cyan : Color.black.opacity(0.63),
+                            selectedCategory == index ? accentSilver : Color.black.opacity(0.63),
                             in: RoundedRectangle(cornerRadius: 17)
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 17)
-                                .stroke(cyan.opacity(selectedCategory == index ? 0.95 : 0.42), lineWidth: 1)
+                                .stroke(accentSilver.opacity(selectedCategory == index ? 0.95 : 0.42), lineWidth: 1)
                         )
-                        .shadow(color: selectedCategory == index ? cyan.opacity(0.24) : .clear, radius: 9)
+                        .shadow(color: selectedCategory == index ? accentSilver.opacity(0.24) : .clear, radius: 9)
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(selectedCategory == index ? .isSelected : [])
@@ -221,7 +221,7 @@ struct CartierDashboardView: View {
                 Spacer()
                 Text(selectedEssential == 0 ? "FREE FIRE TH" : "FREE FIRE MAX")
                     .font(.system(size: 9, weight: .bold, design: .monospaced))
-                    .foregroundStyle(cyan)
+                    .foregroundStyle(accentSilver)
             }
             if selectedEssential == 0 && selectedCategory < 2 {
                 PatchProjectsView(categoryFilter: selectedCategory).frame(minHeight: 250, maxHeight: 390)
@@ -236,7 +236,7 @@ struct CartierDashboardView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(17)
                     .background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 16))
-                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(cyan.opacity(0.24), lineWidth: 1))
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(accentSilver.opacity(0.24), lineWidth: 1))
             }
         }
     }
@@ -269,21 +269,21 @@ struct CartierDashboardView: View {
             Button { music.next() } label: {
                 Image(systemName: "forward.end.fill")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(cyan)
+                    .foregroundStyle(accentSilver)
             }
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(cyan.opacity(0.38), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 20).stroke(accentSilver.opacity(0.38), lineWidth: 1))
         .padding(.horizontal, 15)
         .padding(.bottom, 7)
     }
 }
 
 @MainActor
-private final class CartierMusicPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
+private final class CartierMusicPlayer: NSObject, ObservableObject, @preconcurrency AVAudioPlayerDelegate {
     @Published private(set) var isPlaying = false
     @Published private(set) var playbackError: String?
     private var player: AVAudioPlayer?
