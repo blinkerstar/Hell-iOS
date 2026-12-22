@@ -72,6 +72,7 @@
 		3105A211 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3105A031; };
 		3105L200 /* BundledPatches in Resources */ = {isa = PBXBuildFile; fileRef = 3105L100; };
                 3105K300 /* CartierDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105K301; };
+	3105K300 /* CartierDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105K301; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -235,6 +236,7 @@
 				3105F106 /* WallpaperLabView.swift */,
 				3105F108 /* OnboardingView.swift */,
 				3105K100 /* HellsLicenseGateView.swift */,
+				3105K301 /* CartierDashboardView.swift */,
 			);
 			path = views;
 			sourceTree = "<group>";
@@ -423,6 +425,7 @@
 				3105I201,
 				3105K200,
 				3105K201,
+				3105K300,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
