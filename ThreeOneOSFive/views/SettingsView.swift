@@ -17,7 +17,7 @@ struct SettingsView: View {
                             Text("CARTIER").font(.headline)
                             Text(language.text("common.version", appVersion))
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                         }
                     }
                     .padding(.vertical, 4)
@@ -44,7 +44,7 @@ struct SettingsView: View {
                         Text(language.text("settings.current_version"))
                         Spacer()
                         Text(language.text(appState.isSupported ? "settings.supported" : "settings.unsupported"))
-                        .foregroundStyle(appState.isSupported ? Color.primary : Color.primary)
+                        .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
                     }
                     LabeledContent("iOS 17", value: ExploitSupportPolicy.verifiedIOS17Range)
                     LabeledContent("iOS 18", value: ExploitSupportPolicy.verifiedIOS18Range)
@@ -55,7 +55,7 @@ struct SettingsView: View {
                         ForEach(ExploitSupportPolicy.verifiedIOS27Builds, id: \.build) { version in
                             Text(versionLabel(version))
                             .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                         }
                     }
                     .padding(.vertical, 2)
@@ -87,11 +87,15 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Color(red: 0.025, green: 0.045, blue: 0.06))
+            .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
+            .listRowBackground(Color.black.opacity(0.20))
+            .background(Color.black.opacity(0.24))
             .tint(Color(red: 0.20, green: 0.78, blue: 0.96))
-            .foregroundStyle(.white)
+            .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
             .navigationTitle(language.text("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color.black.opacity(0.25), for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(language.text("common.done")) { dismiss() }
@@ -134,10 +138,10 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(name)
                             .font(.headline)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
                         Text(role)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                     }
                     Spacer()
                     Image(systemName: "arrow.up.right")

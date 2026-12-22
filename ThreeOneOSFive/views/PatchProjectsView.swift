@@ -85,28 +85,29 @@ struct PatchProjectsView: View {
                     emptyState
                         .padding(.horizontal, 18)
                 } else {
-                    LazyVStack(spacing: 3) { // aproximadamente 1 mm entre tarjetas
+                    LazyVStack(spacing: 11) {
                         ForEach(categoryItems) { item in
                             itemRow(item)
                         }
                     }
-                    .padding(.horizontal, 0)
+                    .padding(.horizontal, 1)
                 }
             }
             .padding(.bottom, 8)
         }
         .scrollContentBackground(.hidden)
         .background(Color.clear)
+        .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
         .overlay(alignment: .top) {
             if let toastMessage {
                 Text(toastMessage)
                     .font(.subheadline.weight(.semibold))
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
                     .frame(maxWidth: .infinity)
-                    .background(Color.black.opacity(0.94), in: Capsule())
+                    .background(Color.black.opacity(0.22), in: Capsule())
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
             }
@@ -123,7 +124,7 @@ struct PatchProjectsView: View {
                 .background(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             Text(visibleName(for: item))
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
                 .lineLimit(2)
             Spacer(minLength: 8)
             Toggle(
@@ -135,17 +136,19 @@ struct PatchProjectsView: View {
             )
             .labelsHidden()
             .disabled(item.isLocked || workingPatchIDs.contains(item.id) || store.isBusy)
+            .tint(Color(red: 0.20, green: 0.78, blue: 0.96))
             .accessibilityLabel(visibleName(for: item))
             if workingPatchIDs.contains(item.id) {
-                ProgressView().controlSize(.small)
+                ProgressView().controlSize(.small).tint(Color(red: 0.20, green: 0.78, blue: 0.96))
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .frame(minHeight: 62)
-        .background(Color.black.opacity(0.68), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.62), lineWidth: 1))
-        .shadow(color: .black.opacity(0.18), radius: 6, y: 2)
+        .frame(minHeight: 76)
+        .background(Color.black.opacity(0.20), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.58), lineWidth: 1))
+        .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
@@ -228,7 +231,7 @@ struct PatchProjectsView: View {
                 .font(.headline)
             Text("Los patches disponibles aparecerán aquí.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -239,12 +242,12 @@ struct PatchProjectsView: View {
         VStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: AppTheme.emptyIconSize, weight: .light))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
             Text(language.text("patch.search_empty"))
                 .font(.headline)
             Text(language.text("patch.search_empty_message"))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -266,7 +269,7 @@ private struct PatchProjectRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.displayName)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
                 Text(item.isLocked
                      ? language.text("patch.tap_to_unlock")
                      : language.text(
@@ -274,13 +277,13 @@ private struct PatchProjectRow: View {
                         Int64((item.project?.rules.count ?? 0) + (item.project?.directories.count ?? 0))
                      ))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
             }
             Spacer()
             if item.summary.isPasswordProtected {
                 Image(systemName: "key.fill")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                     .accessibilityLabel(language.text("patch.password_protected"))
             }
         }
@@ -308,7 +311,7 @@ private struct PatchUnlockView: View {
                     if let errorKey = store.unlockErrorKey {
                         Text(language.text(errorKey))
                             .font(.footnote)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
                     }
                 } footer: {
                     Text(language.text("patch.password_once_message"))
@@ -528,10 +531,10 @@ private struct PatchProjectDetailView: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(rule.bundleID)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
             Text(rule.relativePath)
                 .font(.caption.monospaced())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.72))
                 .lineLimit(2)
             Label(rule.replacementFilename, systemImage: "arrow.triangle.2.circlepath")
                 .font(.caption)

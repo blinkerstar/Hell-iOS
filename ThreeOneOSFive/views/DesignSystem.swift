@@ -1,8 +1,8 @@
 import SwiftUI
 
 enum AppTheme {
-    // CARTIER monochrome identity: only black, white and neutral grays.
-    static let accent = Color.primary
+    // CARTIER identity: black glass surfaces and electric cyan accents.
+    static let accent = Color(red: 0.20, green: 0.78, blue: 0.96)
     static let pageBackground = Color(uiColor: .systemBackground)
     static let consoleBackground = Color(uiColor: .secondarySystemBackground)
     static let pageInset: CGFloat = 16
