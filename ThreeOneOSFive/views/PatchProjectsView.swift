@@ -11,6 +11,34 @@ private enum PatchPackagePickerPolicy {
 struct PatchProjectsView: View {
     @Environment(\.appLanguage) private var language
     @EnvironmentObject private var draftCoordinator: PatchDraftCoordinator
+    var categoryFilter: Int = 0
+
+    private var categoryItems: [PatchLibraryItem] {
+        store.items.filter { item in
+            let filename = item.packageURL.lastPathComponent.lowercased()
+            switch categoryFilter {
+            case 0:
+                return ["hs alto.3105", "hs legit.3105", "hs cuello.3105", "hs magic.3105", "hs pecho.3105"].contains(filename)
+            case 1:
+                return ["hs bajo-antena.3105", "hs pecho-antena.3105"].contains(filename)
+            default:
+                return false
+            }
+        }
+    }
+
+    private func visibleName(for item: PatchLibraryItem) -> String {
+        switch item.packageURL.lastPathComponent.lowercased() {
+        case "hs alto.3105": return "Hs alto"
+        case "hs legit.3105": return "Hs legit"
+        case "hs cuello.3105": return "Hs Cuello"
+        case "hs magic.3105": return "Hs Magic"
+        case "hs pecho.3105": return "Hs Pecho"
+        case "hs bajo-antena.3105": return "Hs bajo + antena"
+        case "hs pecho-antena.3105": return "Hs pecho + antena"
+        default: return item.displayName
+        }
+    }
     @StateObject private var store = PatchProjectStore()
     @State private var showCreate = false
     @State private var showImporter = false
@@ -60,12 +88,12 @@ struct PatchProjectsView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
 
-                if store.items.isEmpty && !store.isBusy {
+                if categoryItems.isEmpty && !store.isBusy {
                     emptyState
                         .padding(.horizontal, 18)
                 } else {
                     LazyVStack(spacing: 3) { // aproximadamente 1 mm entre tarjetas
-                        ForEach(store.items) { item in
+                        ForEach(categoryItems) { item in
                             itemRow(item)
                         }
                     }
@@ -95,13 +123,13 @@ struct PatchProjectsView: View {
     private func itemRow(_ item: PatchLibraryItem) -> some View {
         HStack(spacing: 12) {
             AppRowIcon(systemName: item.isLocked ? "lock.doc.fill" : "shippingbox.fill")
-            Text(item.displayName)
+            Text(visibleName(for: item))
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(.primary)
                 .lineLimit(2)
             Spacer(minLength: 8)
             Toggle(
-                item.displayName,
+                visibleName(for: item),
                 isOn: Binding(
                     get: { pendingPatchStates[item.id] ?? (DevicePatchService.latestReceipt(projectID: item.id) != nil) },
                     set: { setPatchActive($0, for: item) }
@@ -109,7 +137,7 @@ struct PatchProjectsView: View {
             )
             .labelsHidden()
             .disabled(item.isLocked || workingPatchIDs.contains(item.id) || store.isBusy)
-            .accessibilityLabel(item.displayName)
+            .accessibilityLabel(visibleName(for: item))
             if workingPatchIDs.contains(item.id) {
                 ProgressView().controlSize(.small)
             }

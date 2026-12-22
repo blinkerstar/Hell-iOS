@@ -19,8 +19,8 @@ struct PatchLibraryItem: Identifiable {
             "Hs Cuello.3105": "Hs Cuello",
             "Hs Magic.3105": "Hs Magic",
             "Hs Pecho.3105": "Hs Pecho",
-            "Hs bajo-antena.3105": "Hs bajo/antena",
-            "Hs pecho-antena.3105": "Hs pecho/antena"
+            "Hs bajo-antena.3105": "Hs bajo + antena",
+            "Hs pecho-antena.3105": "Hs pecho + antena"
         ]
         return names[packageURL.lastPathComponent] ?? project?.name ?? "Patch"
     }
