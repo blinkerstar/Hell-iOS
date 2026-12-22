@@ -109,7 +109,7 @@ struct CartierDashboardView: View {
 
     private var statusRow: some View {
         HStack {
-            Circle().fill(cyan).frame(width: 8, height: 8)
+            Circle().fill(Color.green).frame(width: 8, height: 8)
             Text("Sistema CARTIER")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(cyan.opacity(0.78))
@@ -169,16 +169,16 @@ struct CartierDashboardView: View {
                     .font(.system(size: 10, weight: .heavy, design: .monospaced))
                     .foregroundStyle(cyan)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 11), count: 3), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 9), count: 3), spacing: 8) {
                 ForEach(categories.indices, id: \.self) { index in
                     Button {
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
                             selectedCategory = index
                         }
                     } label: {
-                        VStack(spacing: 8) {
+                        VStack(spacing: 5) {
                             Image(systemName: categories[index].1)
-                                .font(.system(size: 17, weight: .semibold))
+                                .font(.system(size: 13, weight: .semibold))
                             Text(categories[index].0)
                                 .font(.system(size: 9, weight: .heavy, design: .rounded))
                                 .tracking(0.35)
@@ -189,7 +189,7 @@ struct CartierDashboardView: View {
                         }
                         .foregroundStyle(selectedCategory == index ? .black : cyan)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 76)
+                        .frame(height: 50)
                         .background(
                             selectedCategory == index ? cyan : Color.black.opacity(0.22),
                             in: RoundedRectangle(cornerRadius: 17)
@@ -221,7 +221,7 @@ struct CartierDashboardView: View {
                     .foregroundStyle(cyan)
             }
             if selectedEssential == 0 && selectedCategory < 2 {
-                PatchProjectsView(categoryFilter: selectedCategory).frame(minHeight: 250, maxHeight: 390)
+                PatchProjectsView(categoryFilter: selectedCategory)
             } else if selectedEssential == 0 && selectedCategory == 3 {
                 BundledHologramRow(filename: "Holograma Venom.3105", title: "Rojo + bordes negros", detail: "", notify: { _ in })
             } else if selectedEssential == 1 && selectedCategory == 2 {

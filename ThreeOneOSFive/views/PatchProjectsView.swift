@@ -78,24 +78,24 @@ struct PatchProjectsView: View {
 #endif
     }
 
+    // This view deliberately does not own a ScrollView. It is embedded in
+    // CartierDashboardView's single vertical scroll container so patches and
+    // the category controls always move together as one continuous page.
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                if categoryItems.isEmpty && !store.isBusy {
-                    emptyState
-                        .padding(.horizontal, 18)
-                } else {
-                    LazyVStack(spacing: 11) {
-                        ForEach(categoryItems) { item in
-                            itemRow(item)
-                        }
+        VStack(alignment: .leading, spacing: 14) {
+            if categoryItems.isEmpty && !store.isBusy {
+                emptyState
+                    .padding(.horizontal, 18)
+            } else {
+                LazyVStack(spacing: 11) {
+                    ForEach(categoryItems) { item in
+                        itemRow(item)
                     }
-                    .padding(.horizontal, 1)
                 }
+                .padding(.horizontal, 1)
             }
-            .padding(.bottom, 8)
         }
-        .scrollContentBackground(.hidden)
+        .padding(.bottom, 8)
         .background(Color.clear)
         .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
         .overlay(alignment: .top) {

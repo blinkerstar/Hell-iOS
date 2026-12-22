@@ -23,6 +23,8 @@ struct ContentView: View {
             configuracionView
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
+                .background(Color.clear)
+                .modifier(CartierTransparentSheetBackground())
         }
         .onChange(of: patchDraftCoordinator.request?.id) { id in
             if id != nil { selectedCategory = 0 }
@@ -35,6 +37,7 @@ struct ContentView: View {
     private var configuracionView: some View {
         NavigationStack {
             settingsScrollContent
+                .background(Color.clear)
                 .navigationTitle("Configuración")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbarBackground(Color.black.opacity(0.25), for: .navigationBar)
@@ -68,7 +71,7 @@ struct ContentView: View {
             .padding(.top, 18)
             .padding(.bottom, 28)
         }
-        .background(Color.black.opacity(0.28))
+        .background(Color.clear)
         .foregroundStyle(cartierBlue)
     }
 
@@ -102,7 +105,7 @@ struct ContentView: View {
             Spacer(minLength: 0)
         }
         .padding(16)
-        .background(Color.black.opacity(0.20), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .background(Color.clear, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(cartierBlue.opacity(0.48), lineWidth: 1))
     }
 
@@ -132,7 +135,7 @@ struct ContentView: View {
         .foregroundStyle(cartierBlue)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(Color.black.opacity(0.18), in: RoundedRectangle(cornerRadius: 16))
+        .background(Color.clear, in: RoundedRectangle(cornerRadius: 16))
         .overlay(RoundedRectangle(cornerRadius: 16).stroke(cartierBlue.opacity(0.48), lineWidth: 1))
     }
 
@@ -181,7 +184,7 @@ struct ContentView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.black.opacity(0.20), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .background(Color.clear, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(cartierBlue.opacity(0.48), lineWidth: 1))
     }
 
@@ -207,7 +210,7 @@ struct ContentView: View {
                 .foregroundStyle(cartierBlue)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 17)
-                .background(Color.black.opacity(0.18), in: RoundedRectangle(cornerRadius: 20))
+                .background(Color.clear, in: RoundedRectangle(cornerRadius: 20))
                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(cartierBlue.opacity(0.48), lineWidth: 1))
         }
         .buttonStyle(.plain)
@@ -224,7 +227,7 @@ struct ContentView: View {
                 .foregroundStyle(cartierBlue)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 17)
-                .background(Color.black.opacity(0.18), in: RoundedRectangle(cornerRadius: 20))
+                .background(Color.clear, in: RoundedRectangle(cornerRadius: 20))
                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(cartierBlue.opacity(0.48), lineWidth: 1))
         }
         .buttonStyle(.plain)
@@ -269,7 +272,7 @@ struct ContentView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.black.opacity(0.20), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .background(Color.clear, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.48), lineWidth: 1))
         .shadow(color: .black.opacity(0.16), radius: 10, y: 4)
     }
@@ -283,6 +286,18 @@ struct ContentView: View {
         return "\(days)d \(String(format: "%02d:%02d:%02d", hours, minutes, secs))"
     }
 
+}
+
+// Keep the settings sheet itself transparent instead of allowing the system
+// presentation surface to introduce a white or opaque background.
+private struct CartierTransparentSheetBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 16.4, *) {
+            content.presentationBackground(.clear)
+        } else {
+            content
+        }
+    }
 }
 
 // The two holograms are loaded only from the app bundle, never from user files.
@@ -320,7 +335,7 @@ struct BundledHologramRow: View {
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 18)
-        .background(Color.black.opacity(0.20), in: RoundedRectangle(cornerRadius: 23, style: .continuous))
+        .background(Color.clear, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 23, style: .continuous).stroke(Color(red: 0.20, green: 0.78, blue: 0.96).opacity(0.48), lineWidth: 1))
         .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
         .shadow(color: .black.opacity(0.12), radius: 11, y: 5)

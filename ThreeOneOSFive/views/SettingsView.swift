@@ -88,13 +88,14 @@ struct SettingsView: View {
             }
             .scrollContentBackground(.hidden)
             .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
-            .listRowBackground(Color.black.opacity(0.20))
-            .background(Color.black.opacity(0.24))
+            .listRowBackground(Color.clear)
+            .listSectionBackground(Color.clear)
+            .background(Color.clear)
             .tint(Color(red: 0.20, green: 0.78, blue: 0.96))
             .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.96))
             .navigationTitle(language.text("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.black.opacity(0.25), for: .navigationBar)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
