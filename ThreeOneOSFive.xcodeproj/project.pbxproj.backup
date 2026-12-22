@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+                3105K300 /* CartierDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105K301; };
 		3105A200 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105A020; };
 		3105A201 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105A021; };
 		3105A203 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105A023; };
@@ -71,9 +72,11 @@
 		3105A228 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3105A120; };
 		3105A211 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3105A031; };
 		3105L200 /* BundledPatches in Resources */ = {isa = PBXBuildFile; fileRef = 3105L100; };
+		3105M200 /* CartierAudio.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 3105M100; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		3105M100 /* CartierAudio.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = CartierAudio.mp3; sourceTree = "<group>"; };
 		3105K100 /* HellsLicenseGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HellsLicenseGateView.swift; sourceTree = "<group>"; };
 		3105K101 /* HellsLicenseStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HellsLicenseStore.swift; sourceTree = "<group>"; };
 		3105A010 /* 3105.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "3105.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -156,6 +159,7 @@
 		3105A121 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3105A122 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3105B123 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+                3105K301 /* CartierDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartierDashboardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -180,6 +184,7 @@
 		3105A401 /* ThreeOneOSFive */ = {
 			isa = PBXGroup;
 			children = (
+				3105M100 /* CartierAudio.mp3 */,
 				3105A050 /* ThreeOneOSFive-Bridging-Header.h */,
 				3105A060 /* Info.plist */,
 				3105A020 /* App.swift */,
@@ -233,6 +238,7 @@
 				3105F106 /* WallpaperLabView.swift */,
 				3105F108 /* OnboardingView.swift */,
 				3105K100 /* HellsLicenseGateView.swift */,
+				3105K301 /* CartierDashboardView.swift */,
 			);
 			path = views;
 			sourceTree = "<group>";
@@ -358,6 +364,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3105M200 /* CartierAudio.mp3 in Resources */,
 				3105A211,
 				3105A228,
 				3105L200 /* BundledPatches in Resources */,
@@ -421,6 +428,7 @@
 				3105I201,
 				3105K200,
 				3105K201,
+				3105K300,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
