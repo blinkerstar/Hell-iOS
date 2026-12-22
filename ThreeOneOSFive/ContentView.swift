@@ -21,7 +21,7 @@ struct ContentView: View {
 
     var body: some View {
         CartierDashboardView(showSettings: $showSettings)
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(ColorScheme.dark)
             .tint(Color(red: 0.20, green: 0.78, blue: 0.96))
         .sheet(isPresented: $showSettings) {
             configuracionView

@@ -69,7 +69,8 @@ struct PatchProjectsView: View {
         }
     }
 
-    init() {
+    init(categoryFilter: Int = 0) {
+        self.categoryFilter = categoryFilter
 #if targetEnvironment(simulator)
         _showCreate = State(
             initialValue: ProcessInfo.processInfo.arguments.contains("--simulate-patch-editor")
