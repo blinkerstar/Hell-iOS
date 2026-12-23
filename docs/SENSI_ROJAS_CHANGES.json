@@ -1,0 +1,324 @@
+{
+  "ThreeOneOSSix/App.swift": {
+    "originalSHA256": "6754544848414d287789b280e2b22fbb38209e51a42dd44c5bb638f12aa2dc45",
+    "updatedSHA256": "44dd24a11ab8ae11a198d3ba79fecc80b137f2b9136192f7233e4dd076da2744"
+  },
+  "ThreeOneOSSix/Info.plist": {
+    "originalSHA256": "ac2f94f25394085f407635bcc1b793a68071e43e691a06c7515b83566fab0f22",
+    "updatedSHA256": "cfe3ec855f66029d278b633100dd7120aa68b295c28e5658a6bb7b58f6d2473d"
+  },
+  "ThreeOneOSSix.xcodeproj/project.pbxproj": {
+    "originalSHA256": "d673b97503ba95ed4749319814f92a8025dc4615b3b579a47982acb5776e019b",
+    "updatedSHA256": "6905a40395e5d52f66ae709db3ba60e8a36992e106b410bf12e6db6c3d248196"
+  },
+  "ThreeOneOSSix/helpers/MusicSession.swift": {
+    "originalSHA256": "c11e1d837c141452ba7d0d4355ecc1479257c231a558505a5cd9f470922a71f0",
+    "updatedSHA256": "73ff12876437308b8a3882c818fe87fae8ed6d87eb3fcf0c790a1afe1b8fcaf0"
+  },
+  "ThreeOneOSSix/views/DesignSystem.swift": {
+    "originalSHA256": "db446e691169d2d9b7da798b164e68e3936688a8a7b0cc58b26e1391e6d04736",
+    "updatedSHA256": "044c224f43d722557986cf160c83319132fc4317813a5548a66802f7a124df48"
+  },
+  "ThreeOneOSSix/views/MusicSettingsView.swift": {
+    "originalSHA256": "29a555b9c5adfa0494b36db5529dbc22e3106ace281ef2349cd68d93192542a2",
+    "updatedSHA256": "fa1fe7c99417cd754cee61e4795250607891f64b8671256b59ed6dc62d876964"
+  },
+  "ThreeOneOSSix/views/MusicWorkspaceView.swift": {
+    "originalSHA256": "b6b21322287c4e0f54e061b5ffd9e6d89003a84d99f894a579505cbae5c03bca",
+    "updatedSHA256": "f657fa0c53da2d2106609338f0d42e1e297a665d0a601921545addba8ed6cf27"
+  },
+  "ThreeOneOSSix/views/ROJ4MusicPlayer.swift": {
+    "originalSHA256": "53c507f48d9d0f72df8fd155c5b80fbf5b68945ea5c0b6f863d5abffe702807b",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/helpers/SupportPolicy.swift": {
+    "originalSHA256": "fb9866658d387edc68e0f959ade0886a806bdc8b707e893acb15c7f3e7a61eeb",
+    "updatedSHA256": "980178dd97b4621bd583e384359398c816e4c7853444d59407f05863ed5bd2bf"
+  },
+  "ThreeOneOSSix/views/ROJ4PatchMenu.swift": {
+    "originalSHA256": "da7b6fdf83ad47fdf40d1ec9b5add3fb1302a1892e36541bc04b7f9e220fca3a",
+    "updatedSHA256": "70508db769b94a60ad71e33c60e8af35750d941b79f12723d81c78d1b4cceccf"
+  },
+  "ThreeOneOSSix/views/SettingsView.swift": {
+    "originalSHA256": "dd0fc28703f2ae4208fd0dc40a059955f6b1e5774b6b8b9b43c0dade7431f01e",
+    "updatedSHA256": "c925e51e36d7e1053d9843455e9ca60391bf4a78c024fb313bbb53320ca4d78c"
+  },
+  "ThreeOneOSSix/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png": {
+    "originalSHA256": "2b534cda244394a42f774f4dfea201b5533ae289cf474354c6e470d7dc177fb2",
+    "updatedSHA256": "b65ea7108d8fddc86e885c4f008b774f5aaed6310b4d81b5a5fb5184be7f03ae"
+  },
+  "ThreeOneOSSix/Sounds/opcion_activada.m4a": {
+    "originalSHA256": "ee9b2309988898cdba462b2d716ef1100177a601b8d719aaab0fcb8243f2035a",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/Sounds/opcion_desactivada.m4a": {
+    "originalSHA256": "4e1de4aea1e56ebcc75d03d0e1ad5d574b2b845f1cb5a82b06530df8ab850146",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/Sounds/roj4_track_1.m4a": {
+    "originalSHA256": "c73d29e73c6e48aa53d216e8aaa9190ab4993f9fdd90eff467d7c52d83746dbf",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/Sounds/welcome_baby.m4a": {
+    "originalSHA256": "ead1bc97017a555a77f0a7fe069a05c313c49311275eeadced63a6e177b697a1",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/helpers/AppSaveBackupService.swift": {
+    "originalSHA256": "138d64056686999e334500cc7b0dd3f3ebc547aea82b824c67b9900571b672c9",
+    "updatedSHA256": "f6813c846cf32299630429716faed572603e520500cf7417e28fd021f88b4754"
+  },
+  "ThreeOneOSSix/helpers/FileReplaceService.swift": {
+    "originalSHA256": "b3a1abcd18c2042ad9cb3d5198417f03e7a1869dea60438e2b6121fc5cf37eaf",
+    "updatedSHA256": "5b03d46ff84941ff857bd23b9c5117df402fa0f8471d77287316bdc9104e3eb1"
+  },
+  "ThreeOneOSSix/helpers/FullBackupService.swift": {
+    "originalSHA256": "24689fd0f4ea5473e4c7a9f316398a0ec5643e9e7f05b4fd84a76df313d52ecd",
+    "updatedSHA256": "e2521530fde0fa0d18c0f7b9814d901237bd79d64d677e5693260145b2d733a0"
+  },
+  "ThreeOneOSSix/helpers/GestaltPresets.swift": {
+    "originalSHA256": "8be9e23510987f40ba2c1030b7139fe8a9d05f1e2719d4cc22c041aee1520b04",
+    "updatedSHA256": "63671089d9bdea012343905f28cc2d592d7fa7f2bf9a858d2375be68a6174d6f"
+  },
+  "ThreeOneOSSix/helpers/GestaltRegionService.swift": {
+    "originalSHA256": "7f892e6528732ac58a6e70ef6135be5c30e946900b3a52c2552076e646b1a962",
+    "updatedSHA256": "464b54b0833d47f347acc5c46dc96df806c20ef8e05cdb71ca52a85f8115da35"
+  },
+  "ThreeOneOSSix/helpers/ROJ4MenuCatalog.swift": {
+    "originalSHA256": "fcaa300cea3bbe3f11a667e3d8bf340dc4af9523eb32b2ade31412a5716dfea9",
+    "updatedSHA256": "5d7ce3443e38625827a22d65f6a5d0178c9389642beaa756610ecd38d3f4a2af"
+  },
+  "ThreeOneOSSix/helpers/SupervisedModeService.swift": {
+    "originalSHA256": "7192a7876ad7db78603a45f327782d033e9827edf65533558ec07d77b903c847",
+    "updatedSHA256": "0f2e6c0b8923a828aed1308b4b9d956f8c52b6d6e204fc3897a99be3539deb6d"
+  },
+  "ThreeOneOSSix/helpers/SystemSettingsService.swift": {
+    "originalSHA256": "9adb1c4ad7602ecda2827401f0cdeb20f04cff3dcd6df281501c60052f2734c6",
+    "updatedSHA256": "d4c0393a2eea16e88bd36ba39ea22aa5abe3c776e58bf7ea14c253b86b950861"
+  },
+  "ThreeOneOSSix/views/AppSaveBackupView.swift": {
+    "originalSHA256": "7062369bcb4043055f22ab76c4cbc7afd0899d6a72f898fed1e9840e889ee44f",
+    "updatedSHA256": "bbaf8a47ce824d3d7b99b10d1cebff19ad43b15f5b6dd6cea48ecd0e3dd393dd"
+  },
+  "ThreeOneOSSix/views/BackupTabView.swift": {
+    "originalSHA256": "0c6181d238771c9f8eb5c95821608c3ec2fb9646aab0402f991612b381e6187d",
+    "updatedSHA256": "edea0694024ef669e452e4bc4fb871496ef53421e73aadd512aa4f2de5548885"
+  },
+  "ThreeOneOSSix/views/FileReplaceView.swift": {
+    "originalSHA256": "f5d9c5bc1f43d632bb31fcf2802441b3f2da5c21c4f82dbf05aae56076c91695",
+    "updatedSHA256": "387f87b54c0cc2022e20ab1012a16d676ca3aa546afa09e538ecab9fe1ab861c"
+  },
+  "ThreeOneOSSix/views/GestaltCardsView.swift": {
+    "originalSHA256": "73cd5ab350b721cf3699aff444644b36c3f8110101a6a43b624d7aaaf841a312",
+    "updatedSHA256": "a8a93e431c39d599d3a49ddd2fd14e5392310d84b1ea0b9e25192b368fa16a1c"
+  },
+  "ThreeOneOSSix/views/GestaltFieldEditorView.swift": {
+    "originalSHA256": "5257c84d8dab617969f18900d373d96749cf54531b1e820a8a4847d0f09f279e",
+    "updatedSHA256": "775cfe0fe620c15aadc43e9f364be550cc3d93235e5c3bdc50b46aabf258dcee"
+  },
+  "ThreeOneOSSix/views/GestaltPresetListView.swift": {
+    "originalSHA256": "cdcc7bdac85cd4ccbb0cd3f2369ede20a91e8f9391006f6d9a306ff2e20dea10",
+    "updatedSHA256": "a8494d0adcc42bbd09e9767fc0f8566fc6d7a0b128cd4fc417860e448856bfec"
+  },
+  "ThreeOneOSSix/views/GestaltRegionView.swift": {
+    "originalSHA256": "2f4371aa2fa34ec56b3533d518f0ec6df96695ce755ac867191528df84a1e0c4",
+    "updatedSHA256": "1e0107296ed150794d7aef0cdf664d4732d5b2f8327bed72f45375e91aa27880"
+  },
+  "ThreeOneOSSix/views/NotificationSoundView.swift": {
+    "originalSHA256": "ffa2aef32fd8267919850747a38a784d1b77ecee5dca4e3eeeeb1e60a8978c07",
+    "updatedSHA256": "8a5aa62962f58719f6b5e8631359a537d96f38d87e9b97073837b1a2862882b8"
+  },
+  "ThreeOneOSSix/views/PaginatedTextView.swift": {
+    "originalSHA256": "4726fbda837acdc16a010d52e49820df820934146dd1bcedafd4f0d382b1183c",
+    "updatedSHA256": "00582b0a2d1e19d9a7c552ecbe7e69e867cbf1281c402959cd4da8c2c5a61932"
+  },
+  "ThreeOneOSSix/views/RiskConfirmationView.swift": {
+    "originalSHA256": "31200225fa68383475b0e36199be69ad1ba57a84296215dd2391d7de47f14383",
+    "updatedSHA256": "1f08eebb14a794f21e313fa00e193499a3f95926f4e747a01b9e7babe2a98879"
+  },
+  "ThreeOneOSSix/views/SupervisedModeView.swift": {
+    "originalSHA256": "31da687399a4af6665e97a1a1878e1890abcea9d0d17d3eae991a770047b4ec8",
+    "updatedSHA256": "344a6c9b9fe2f51ae7158f75cc785754f14b2efd30a967a24e65d31df0e96ede"
+  },
+  "ThreeOneOSSix/Assets.xcassets/MusicPlayerBackground.imageset/Contents.json": {
+    "originalSHA256": "269c3c3e88dc90026e541cf12d33b470bc53e2a3f93d0aa5bec11296a975a65c",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/Assets.xcassets/MusicPlayerBackground.imageset/MusicPlayerBackground.jpeg": {
+    "originalSHA256": "35dc48778497a525250277788feca67c3af60d08158fbdb2616bf007128aacc6",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Eliminado por solicitud: sin música ni audio integrado."
+  },
+  "ThreeOneOSSix/MenuPackages/BALAS_MAGICAS.3105": {
+    "originalSHA256": "a3b85859faeec37facb0a69c5c54c99a6ee8f58b35d287e76c13ee502aaa75f2",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/BODY.3105": {
+    "originalSHA256": "be639b40d377e4551aabea179223f53bd4e147dbef55f44f03285c383bb4f7e8",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/DRAG.3105": {
+    "originalSHA256": "751a7ddc9dbb1856707d1acff3e4576f960c8889396063a8e7050797d0b382c3",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/HEAD.3105": {
+    "originalSHA256": "98e0dc06b782a8c4aaa89f168bb04c93637e766e1fd20698b985b7640b9a1a97",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/MAX_HOLOGRAM.3105": {
+    "originalSHA256": "0618e5402cbf0773a63245e62bcb082611bc8d455c00977f02b2fb99c6411b2b",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/NECK.3105": {
+    "originalSHA256": "2ab0b50f26de93db0bfc1e5fbdb2816be159233e5b3ae9778235a78265482ea3",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/VIP1.3105": {
+    "originalSHA256": "c67fc82456bd7872f2cf584c551eeb9ccb4b0077df01f13cbe98e7ff1d4c7e3f",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/VIP2.3105": {
+    "originalSHA256": "1752a16aeedec2ede95e1aab371330393e838d72fe723cfca8800f8cef04da68",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/VIP3.3105": {
+    "originalSHA256": "3c8fc652790c768c4e83caa2bf05e618f52c3e9ea67583f7fbad303875416c11",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/MenuPackages/VIP4.3105": {
+    "originalSHA256": "53d59ab192983ce9ec175eab8fadd3030fe8ceab42a25de9906bc4796f87c824",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/ProtectedPackages/Holograma Vip Jere Store.3105": {
+    "originalSHA256": "f68bc1d17806bd894883c3b52a7bdd8c0d61326642c27b24cd3fbcfafbc46e41",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/ProtectedPackages/package_0.bin": {
+    "originalSHA256": "ebbe75d815606e5e2670c97dc2a56e9ae1689c03de5269877ad4f7de3efe92dc",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/ProtectedPackages/package_1.bin": {
+    "originalSHA256": "2f0f58cacaf8f03ba1a17819d44e5c86719503ece2730c0fdee8201cc933b3c0",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/ProtectedPackages/package_2.bin": {
+    "originalSHA256": "df5419eb20e0ba2886bc9079a3a70d1d14c5a4fe4d00cafad207335dbe8a9c75",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/ProtectedPackages/package_3.bin": {
+    "originalSHA256": "13a88cd7ca9e88d8c0e0c016126ff1f561e1a3e95153272182052c283a31c35a",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP1.imageset/Contents.json": {
+    "originalSHA256": "460d4aa99c2b0589df7bc9dfaa2a51cd6950105a01503efee09e47420b31e55a",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP1.imageset/ROJ4HologramVIP1.png": {
+    "originalSHA256": "7cc79d2a9e578bbde83498562afe32d28282fbce2766529f353cb9a74832c4da",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP2.imageset/Contents.json": {
+    "originalSHA256": "5cc6c62ccef2cc56fd8e392b2bfa85ea7f940b68f394026033d6ee7376f2c563",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP2.imageset/ROJ4HologramVIP2.png": {
+    "originalSHA256": "4d5747dae27444346effcfd9b46df6492d8be6b30fc4a74b9c87a10b6a11529d",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP3.imageset/Contents.json": {
+    "originalSHA256": "876bb931cf7c482da76dbe0192a1bd792705030b0c87395ba18f04dff5e7a3a5",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP3.imageset/ROJ4HologramVIP3.png": {
+    "originalSHA256": "9940b0c6bb3fd783fd62e86bb967870d655ae04fe9cee249f15d7da246911f84",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP4.imageset/Contents.json": {
+    "originalSHA256": "7ed8435734dded6a68fec83a0226047324f71a3b12c4744ada67e7f4e1302774",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4HologramVIP4.imageset/ROJ4HologramVIP4.png": {
+    "originalSHA256": "cd608f72370840c26c86e4db5ff8599735cda43eeffbc9330adbd4e1e1aeda08",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4PatchEnvironment.imageset/BlueEnvironment.png": {
+    "originalSHA256": "0c24ef6bf3abdc83652f3dfee1534dbb7fa02b02f4126cf7940727e3f03fa647",
+    "updatedSHA256": null,
+    "removed": true,
+    "reason": "Sustituido por los parches 3106 y las imágenes solicitadas."
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4PatchCharacter.imageset/ROJ4PatchCharacter.png": {
+    "originalSHA256": "1959bc197dce79cf5564a088fbc715d7b2a4fd9e10c10ed770889c0ce39616ca",
+    "updatedSHA256": "d04bbeaf43fcba032c76d8175961a4545ed29add7fbdb5820e5a22c030891895"
+  },
+  "ThreeOneOSSix/Assets.xcassets/ROJ4PatchEnvironment.imageset/Contents.json": {
+    "originalSHA256": "0c03ed5e0e8d3271bb3c15ea41a9a5e4c6d6801a3bbada53d2680b161cd293f6",
+    "updatedSHA256": "09a91494fe611e03479a2c1fd5e2b59879d3ee19ea43fe376200206332234041"
+  },
+  "ThreeOneOSSix/MenuPackages/catalog.json": {
+    "originalSHA256": "8430aae0fd426cb1d7d4c3ee565579aacba3bbdad17b3dded78af70c71ce4e70",
+    "updatedSHA256": "4644bb380b732284e59cd0da4c4e71280560a2cc678c81245a758b16bcb1bcb0"
+  },
+  "ThreeOneOSSix/views/CleanerView.swift": {
+    "originalSHA256": "003ba545d145c3e9644c55fff5faa28443c6457bbaf7fad89e6d2d78f918e8b8",
+    "updatedSHA256": "ba3d52ec8f7494ec2d8475c003853940b4c77c358f48e80b2f7c6f3541b6223f"
+  }
+}
