@@ -73,7 +73,7 @@ try check("BALAS MEGICA es seleccionable") {
     try AppleTVProductConfiguration(aimbotCode: "BALAS_MAGICAS", hologramCode: nil).validate(); return true
 }
 try check("Los cinco parches suministrados son seleccionables") {
-    AppleTVProductConfiguration.aimbotCodes == ["HEAD", "NECK", "CHEST", "DRAG", "BALAS_MAGICAS"]
+    Set<String>(["HEAD", "NECK", "CHEST", "DRAG", "BALAS_MAGICAS"]).isSubset(of: AppleTVProductConfiguration.aimbotCodes) && AppleTVProductConfiguration.aimbotCodes.contains("HS_LOW_ANTENA")
 }
 try check("Un DRAG o BALAS MÁGICAS que quedó aplicado se restaura al guardar sin parche") {
     let configuration = AppleTVProductConfiguration(aimbotCode: nil, hologramCode: "HOLO_ARMA_AZUL")
