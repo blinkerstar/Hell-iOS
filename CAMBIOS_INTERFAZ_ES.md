@@ -50,3 +50,4 @@ Este ZIP contiene el proyecto fuente, no un IPA instalable. Abre `ThreeOneOSSix.
 - `.github/workflows/build-unsigned-ipa.yml`
 - `AGENTS.md`
 - Este documento.
+\n\n## Acceso libre (23-12-2026)\n- La app inicia directamente en modo invitado; ya no muestra el formulario de key/UDID ni llama al servidor de licencias al entrar.\n- La sección Intel muestra acceso libre y usuario Invitado, sin exponer datos de licencia.\n- No se modificó el motor de parches ni la autorización interna de sus operaciones; este cambio elimina únicamente la barrera de key de entrada.\n

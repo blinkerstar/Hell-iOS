@@ -11,13 +11,6 @@ enum PatchPackageCodec {
     static let latestSchemaVersion = 3
     private static let minimumSchemaVersion = 1
 
-    private static func isSupportedSchemaVersion(_ version: Int) -> Bool {
-        // Schema 9 is read/apply-only: its authenticated payload is compatible
-        // with the existing replace transaction model. New/editable packages
-        // continue to use schema 3 so unknown schema-9 metadata is never lost.
-        (minimumSchemaVersion...latestSchemaVersion).contains(version) || version == 9
-    }
-
     private struct Envelope: Codable {
         let schemaVersion: Int
         let keyAADVersion: Int?
@@ -389,7 +382,7 @@ enum PatchPackageCodec {
         } catch {
             throw PatchPackageError.invalidPasswordOrCorruptedPackage
         }
-        guard isSupportedSchemaVersion(envelope.schemaVersion) else {
+        guard (minimumSchemaVersion...latestSchemaVersion).contains(envelope.schemaVersion) else {
             throw PatchPackageError.unsupportedVersion
         }
         guard envelope.keyFingerprint.count == 32,

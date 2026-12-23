@@ -1,5 +1,18 @@
 import SwiftUI
 
+enum AppAppearance: String, CaseIterable, Identifiable {
+    static let storageKey = "3105.appearance"
+    case system, light, dark
+    var id: String { rawValue }
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+}
+
 // Settings translations remain in one target source so imports cannot omit a .lproj resource.
 enum SettingsCopy {
     static func value(_ key: String, language: AppLanguage) -> String? {
@@ -16,6 +29,10 @@ enum SettingsCopy {
         "common.cancel": ("Cancelar", "Cancel", "Cancelar"),
         "common.version": ("Versión %@", "Version %@", "Versão %@"),
         "settings.language": ("Idioma", "Language", "Idioma"),
+        "settings.appearance": ("Apariencia", "Appearance", "Aparência"),
+        "appearance.system": ("Sistema", "System", "Sistema"),
+        "appearance.light": ("Claro", "Light", "Claro"),
+        "appearance.dark": ("Oscuro", "Dark", "Escuro"),
         "common.device": ("Dispositivo", "Device", "Dispositivo"),
         "dashboard.hardware_model": ("Modelo de hardware", "Hardware model", "Modelo de hardware"),
         "settings.ios_version": ("Versión de iOS", "iOS version", "Versão do iOS"),

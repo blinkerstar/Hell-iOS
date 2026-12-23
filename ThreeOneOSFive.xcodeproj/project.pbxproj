@@ -186,6 +186,7 @@
 		04C3F1782EE637F6E80E2E3D /* ROJ4MenuCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C3A3AE893725F1AC47C323; };
 		A1B2C3D4E5F60718293A4B5C /* ROJ4Sounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D; };
 		9A8E70B70201FEABE2B513D3 /* ROJ4Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0661A06A7286468371B567B; };
+		5138BE95388665ADCBFF35E8 /* MusicSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F723A88C5E0255E21F8F36; };
 		BB5E9079703CA02FBD060F4D /* MusicSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D806D90159D6903322D021D6; };
 		A3E2043EABBF5B04CF63DC0F /* ROJ4PatchMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106518D3955DB6F4D6F94F8B; };
 		A2755C0977D3A2DFC22BB959 /* PantherBundledPackages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCBB67450E84D22BAA8C99B; };
@@ -395,6 +396,7 @@
 		92C3A3AE893725F1AC47C323 /* ROJ4MenuCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/ROJ4MenuCatalog.swift"; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B5D /* ROJ4Sounds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/ROJ4Sounds.swift"; sourceTree = "<group>"; };
 		E0661A06A7286468371B567B /* ROJ4Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/ROJ4Theme.swift"; sourceTree = "<group>"; };
+		34F723A88C5E0255E21F8F36 /* MusicSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/MusicSession.swift"; sourceTree = "<group>"; };
 		D806D90159D6903322D021D6 /* MusicSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/MusicSettingsView.swift"; sourceTree = "<group>"; };
 		106518D3955DB6F4D6F94F8B /* ROJ4PatchMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/ROJ4PatchMenu.swift"; sourceTree = "<group>"; };
 		8FCBB67450E84D22BAA8C99B /* PantherBundledPackages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/PantherBundledPackages.swift"; sourceTree = "<group>"; };
@@ -431,6 +433,7 @@
 				92C3A3AE893725F1AC47C323 /* ROJ4MenuCatalog.swift */,
 				A1B2C3D4E5F60718293A4B5D /* ROJ4Sounds.swift */,
 				E0661A06A7286468371B567B /* ROJ4Theme.swift */,
+				34F723A88C5E0255E21F8F36 /* MusicSession.swift */,
 				D806D90159D6903322D021D6 /* MusicSettingsView.swift */,
 				106518D3955DB6F4D6F94F8B /* ROJ4PatchMenu.swift */,
 				8FCBB67450E84D22BAA8C99B /* PantherBundledPackages.swift */,
@@ -766,6 +769,7 @@
 				04C3F1782EE637F6E80E2E3D /* ROJ4MenuCatalog.swift in Sources */,
 				A1B2C3D4E5F60718293A4B5C /* ROJ4Sounds.swift in Sources */,
 				9A8E70B70201FEABE2B513D3 /* ROJ4Theme.swift in Sources */,
+				5138BE95388665ADCBFF35E8 /* MusicSession.swift in Sources */,
 				BB5E9079703CA02FBD060F4D /* MusicSettingsView.swift in Sources */,
 				A3E2043EABBF5B04CF63DC0F /* ROJ4PatchMenu.swift in Sources */,
 				A2755C0977D3A2DFC22BB959 /* PantherBundledPackages.swift in Sources */,

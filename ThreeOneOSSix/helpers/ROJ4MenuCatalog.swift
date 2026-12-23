@@ -8,7 +8,6 @@ struct ROJ4MenuEntry: Decodable, Identifiable {
     let code: String
     let title: String
     let group: String
-    let section: String?
     let slot: String
     let filename: String
     let bundleID: String
@@ -103,7 +102,7 @@ enum ROJ4IncludedPackages {
     static let flouriteKey = "@khatri_ashok04"
     static let flourite = ROJ4MenuEntry(
         id: UUID(uuidString: "3D3DC51F-8DA2-4E19-80BE-D91EFC70E8E9")!,
-        code: "FLOURITE", title: "FLOURITE", group: "included", section: nil, slot: "flourite",
+        code: "FLOURITE", title: "FLOURITE", group: "included", slot: "flourite",
         filename: "3D3DC51F-8DA2-4E19-80BE-D91EFC70E8E9.bin", bundleID: maxBundleID,
         sha256: "95ba40c80a056ebc66ab4e394a33bd8a8d4641c198bc70542df691061ed9a5a8", imageAsset: nil)
 
@@ -197,7 +196,7 @@ struct AppleTVProductConfiguration: Codable, Equatable {
     var hologramCode: String?
     static let storageKey = "AppleTV.ProductConfiguration.v1"
     /// Owner-supplied alternatives share one target file; only one aim option is saved.
-    static let aimbotCodes: Set<String> = ["HEAD", "NECK", "CHEST", "DRAG", "BALAS_MAGICAS", "HS_LOW_ANTENA"]
+    static let aimbotCodes: Set<String> = ["HEAD", "NECK", "CHEST", "DRAG", "BALAS_MAGICAS"]
     /// No longer selectable, but still restored if an earlier version left them applied.
     static let retiredAimbotCodes: Set<String> = ["BODY"]
     static let hologramCodes: Set<String> = ["HOLO_ARMA_AZUL"]
@@ -241,12 +240,13 @@ struct AppleTVProductConfiguration: Codable, Equatable {
 }
 
 enum AppleTVProductError: Error {
-    case emptyConfiguration, invalidConfiguration, busy, gameUnavailable
+    case emptyConfiguration, invalidConfiguration, busy, licenseRequired, gameUnavailable
     var errorDescription: String? {
         switch self {
         case .emptyConfiguration: return "Selecciona al menos un parche o un holograma y pulsa Guardar."
         case .invalidConfiguration: return "La selección guardada no pertenece al catálogo de esta app. Vuelve a guardarla."
         case .busy: return "Hay otra operación en curso. Espera a que termine."
+        case .licenseRequired: return "Tu licencia no está verificada o venció. Vuelve a entrar con tu key antes de activar."
         case .gameUnavailable: return "No se pudo abrir Free Fire con su enlace. Comprueba que esté instalado; esta versión puede requerir abrirlo desde su icono."
         }
     }
@@ -288,6 +288,11 @@ final class AppleTVProductController {
         working = true
         defer { working = false }
         let configuration = try AppleTVProductConfiguration.load()
+        // Use the original Keychain + license validation. A saved configuration is never authorization.
+        let session = PantherSession()
+        await session.restoreSavedKey()
+        session.checkExpiry()
+        guard session.role != nil else { throw AppleTVProductError.licenseRequired }
         let entries = try ROJ4MenuCatalog.entries()
         let active = Set(entries.filter { DevicePatchService.latestReceipt(projectID: $0.id) != nil }.map(\.code))
         let restore = try configuration.codesToRestore(activeCodes: active)

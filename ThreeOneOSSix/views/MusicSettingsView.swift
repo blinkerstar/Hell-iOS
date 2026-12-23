@@ -6,6 +6,7 @@ struct MusicSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.spanish.rawValue
+    @AppStorage(AppAppearance.storageKey) private var appearanceCode = AppAppearance.system.rawValue
     @AppStorage("3105.localdevvpn.address") private var tunnelAddress = "10.7.0.1"
     @StateObject private var pairing = PairingController.shared
     @State private var showImporter = false
@@ -13,6 +14,7 @@ struct MusicSettingsView: View {
     @State private var showRemove = false
     @State private var exportDocument = PairingExport(data: Data())
     private var language: AppLanguage { AppLanguage(rawValue: languageCode) ?? .spanish }
+    private var appearance: AppAppearance { AppAppearance(rawValue: appearanceCode) ?? .system }
     private var busy: Bool { pairing.workerRunning || pairing.checking }
 
 
@@ -34,6 +36,13 @@ struct MusicSettingsView: View {
                             Text(option.displayName).tag(option.rawValue)
                         }
                     }.pickerStyle(.menu).padding(.vertical, 6)
+                }
+                Section(language.text("settings.appearance")) {
+                    Picker(language.text("settings.appearance"), selection: $appearanceCode) {
+                        ForEach(AppAppearance.allCases) { option in
+                            Text(language.text("appearance." + option.rawValue)).tag(option.rawValue)
+                        }
+                    }.pickerStyle(.segmented).labelsHidden().padding(.vertical, 6)
                 }
                 Section(language.text("common.device")) {
                     LabeledContent(language.text("dashboard.hardware_model"), value: AppInfo.machineName)
@@ -58,6 +67,7 @@ struct MusicSettingsView: View {
             }
         }
         .environment(\.locale, language.locale)
+        .preferredColorScheme(appearance.colorScheme)
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.item]) { result in
             switch result {
             case .success(let url):

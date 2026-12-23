@@ -5,15 +5,20 @@ import AppIntents
 @main
 struct ThreeOneOSSixApp: App {
     @StateObject private var appState = AppState()
+    @StateObject private var musicSession = PantherSession()
+    @State private var showMusicLaunch = false
+    @AppStorage(AppAppearance.storageKey) private var appearanceCode = AppAppearance.system.rawValue
     @StateObject private var patchDraftCoordinator = PatchDraftCoordinator()
     @StateObject private var fileOperationCoordinator = FileOperationCoordinator()
     @StateObject private var patchStore = PatchProjectStore()
     @StateObject private var repositoryStore = PackageRepositoryStore()
     @StateObject private var migrationTaskCenter = MigrationTaskCenter()
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.english.rawValue
+    @State private var showOnboarding = OnboardingStore.shouldShow()
     @State private var updateOffer: AppUpdateChecker.Offer?
     @State private var configImportError: String?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init() {
         // Seed the UI language before the first view body runs. `@AppStorage`
@@ -83,61 +88,113 @@ struct ThreeOneOSSixApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MusicWorkspaceView()
-                .environmentObject(appState)
-                .environmentObject(patchDraftCoordinator)
-                .environmentObject(fileOperationCoordinator)
-                .environmentObject(patchStore)
-                .environmentObject(repositoryStore)
-                .environmentObject(migrationTaskCenter)
-                .environment(\.appLanguage, language)
-                .environment(\.locale, language.locale)
-                .alert(
-                    language.text("config.import_error.title"),
-                    isPresented: .init(
-                        get: { configImportError != nil },
-                        set: { if !$0 { configImportError = nil } }
-                    )
-                ) {
-                    Button(language.text("common.ok"), role: .cancel) {
-                        configImportError = nil
+            ZStack {
+                Group {
+                    if musicSession.role == nil {
+                        PantherLoginView(session: musicSession)
+                    } else {
+                        MusicWorkspaceView()
                     }
-                } message: {
-                    Text(configImportError ?? "")
                 }
-                .alert(item: $updateOffer) { offer in
-                    Alert(
-                        title: Text(language.text("update.title")),
-                        message: Text(language.text("update.message", offer.version) + "\n" + language.text("update.current", AppInfo.appVersion)),
-                        primaryButton: .default(Text(language.text("update.agree"))) {
-                            UIApplication.shared.open(offer.url)
-                        },
-                        secondaryButton: .cancel(Text(language.text("common.cancel"))) {}
+                    .environmentObject(musicSession)
+                    .environmentObject(appState)
+                    .environmentObject(patchDraftCoordinator)
+                    .environmentObject(fileOperationCoordinator)
+                    .environmentObject(patchStore)
+                    .environmentObject(repositoryStore)
+                    .environmentObject(migrationTaskCenter)
+                    .environment(\.appLanguage, language)
+                    .environment(\.locale, language.locale)
+                    .opacity(showOnboarding && musicSession.role != nil ? 0 : 1)
+                    .allowsHitTesting(!showOnboarding || musicSession.role == nil)
+                    
+
+                if showOnboarding && musicSession.role != nil {
+                    OnboardingView {
+                        OnboardingStore.markCompleted()
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
+                            showOnboarding = false
+                        }
+                        appState.detectSupport()
+                        checkForUpdate()
+                    }
+                    .environment(\.appLanguage, language)
+                    .environment(\.locale, language.locale)
+                    .transition(
+                        reduceMotion
+                            ? .opacity
+                            : .opacity.combined(with: .scale(scale: 0.98))
                     )
+                    .zIndex(1)
                 }
-                .task {
-                    AppleTVShortcuts.updateAppShortcutParameters()
+            }
+            .preferredColorScheme((AppAppearance(rawValue: appearanceCode) ?? .system).colorScheme)
+            .overlay { if showMusicLaunch { MusicLaunchView() } }
+            .task {
+                AppleTVShortcuts.updateAppShortcutParameters()
+                // Acceso abierto: no se solicita ni verifica una key al iniciar.
+                musicSession.enterAsGuest()
+            }
+            .onChange(of: musicSession.role) { role in
+                guard role != nil, musicSession.keyEnteredManually else { return }
+                musicSession.keyEnteredManually = false
+                showMusicLaunch = true
+                Task {
+                    try? await Task.sleep(nanoseconds: 2_900_000_000)
+                    showMusicLaunch = false
                 }
-                .onAppear {
+            }
+            .alert(
+                language.text("config.import_error.title"),
+                isPresented: .init(
+                    get: { configImportError != nil },
+                    set: { if !$0 { configImportError = nil } }
+                )
+            ) {
+                Button(language.text("common.ok"), role: .cancel) {
+                    configImportError = nil
+                }
+            } message: {
+                Text(configImportError ?? "")
+            }
+            .alert(item: $updateOffer) { offer in
+                Alert(
+                    title: Text(language.text("update.title")),
+                    message: Text(language.text("update.message", offer.version) + "\n" + language.text("update.current", AppInfo.appVersion)),
+                    primaryButton: .default(Text(language.text("update.agree"))) {
+                        UIApplication.shared.open(offer.url)
+                    },
+                    secondaryButton: .cancel(Text(language.text("common.cancel"))) {}
+                )
+            }
+            .onAppear {
+                if !showOnboarding {
                     appState.detectSupport()
                     checkForUpdate()
-                    migrationTaskCenter.refreshPendingResumes()
-                    importSharedConfigPackages()
                 }
-                .onChange(of: scenePhase) { phase in
-                    guard phase == .active else { return }
-                    appState.detectSupport()
-                    checkForUpdateThrottled()
+                migrationTaskCenter.refreshPendingResumes()
+                importSharedConfigPackages()
+            }
+            .onChange(of: scenePhase) { phase in
+                guard phase == .active, !showOnboarding else { return }
+                appState.detectSupport()
+                // 3.2.4: also probe for updates on foreground switches —
+                // the cold-start check alone misses releases published
+                // while the app idles in the background. Throttled to one
+                // probe per 30 minutes; failures stay silent here.
+                checkForUpdateThrottled()
+            }
+            .onOpenURL { url in
+                guard musicSession.role == "admin" else { return }
+                // Config backup packages (.3106cfg) route to the migration
+                // importer; everything else stays on the patch-package path.
+                if url.isFileURL,
+                   url.pathExtension.lowercased() == MigrationConfigBackupService.packageExtension {
+                    importConfigPackage(at: url)
+                    return
                 }
-                .onOpenURL { url in
-                    if url.isFileURL,
-                       url.pathExtension.lowercased() == MigrationConfigBackupService.packageExtension {
-                        importConfigPackage(at: url)
-                        return
-                    }
-                    // Keep the internal import coordinator available for the later patch setup.
-                    patchDraftCoordinator.presentImport(url)
-                }
+                patchDraftCoordinator.presentImport(url)
+            }
         }
     }
 }
