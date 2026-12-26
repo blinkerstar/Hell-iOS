@@ -3,8 +3,6 @@ import SwiftUI
 enum AppLanguage: String, CaseIterable, Identifiable {
     static let storageKey = "appLanguage"
 
-    case spanish = "es"
-    case portuguese = "pt"
     case english = "en"
     case vietnamese = "vi"
     case simplifiedChinese = "zh-Hans"
@@ -15,8 +13,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .spanish: return "Español"
-        case .portuguese: return "Português"
         case .english: return "English"
         case .vietnamese: return "Tiếng Việt"
         case .simplifiedChinese: return "简体中文"
@@ -25,8 +21,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     }
 
     func text(_ key: String) -> String {
-        if self == .spanish || self == .portuguese, let value = SettingsCopy.value(key, language: self) { return value }
-        return localizedBundle.localizedString(forKey: key, value: key, table: nil)
+        localizedBundle.localizedString(forKey: key, value: key, table: nil)
     }
 
     func text(_ key: String, _ arguments: CVarArg...) -> String {
@@ -63,7 +58,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     private var localizedBundle: Bundle {
         guard let path = Bundle.main.path(forResource: rawValue, ofType: "lproj"),
               let bundle = Bundle(path: path) else {
-            return Bundle.main.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
+            return .main
         }
         return bundle
     }

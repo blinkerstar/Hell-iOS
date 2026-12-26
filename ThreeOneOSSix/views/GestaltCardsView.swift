@@ -631,6 +631,9 @@ struct GestaltCardsView: View {
         } else {
             staged[preset.id] = newValue
         }
+        if newValue {
+            SoundEffects.play(.tap)
+        }
         // High-risk enables pass the full-screen confirmation first; the
         // staged value rolls back if the user cancels.
         if preset.requiresRiskConfirmation && newValue {
@@ -762,6 +765,7 @@ struct GestaltCardsView: View {
                 isApplying = false
                 staged.removeAll()
                 reload(force: true)
+                SoundEffects.play(failures.isEmpty ? .success : .failure)
                 if failures.isEmpty {
                     activeAlert = .message(
                         language.text("gestalt.cards.applied", applied.count)
@@ -788,6 +792,7 @@ struct GestaltCardsView: View {
                     DispatchQueue.main.async {
                         isApplying = false
                         reload(force: true)
+                        SoundEffects.play(restored ? .success : .tap)
                         activeAlert = .message(language.text(restored
                             ? "gestalt.presets.preserve_restored"
                             : "gestalt.presets.preserve_no_baseline"))
@@ -802,6 +807,7 @@ struct GestaltCardsView: View {
             } catch {
                 DispatchQueue.main.async {
                     isApplying = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(String(describing: error))
                 }
             }
@@ -822,11 +828,13 @@ struct GestaltCardsView: View {
                     isApplying = false
                     staged.removeAll()
                     reload(force: true)
+                    SoundEffects.play(.success)
                     activeAlert = .message(language.text("gestalt.cards.restored"))
                 }
             } catch {
                 DispatchQueue.main.async {
                     isApplying = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }

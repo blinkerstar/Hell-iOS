@@ -294,7 +294,7 @@ final class WiFiShareConnection {
         let html = """
         <!doctype html><meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>3106 · Transfer</title>
+        <title>WANNA CRY · Transfer</title>
         <style>
         body{font:16px -apple-system,sans-serif;margin:2rem auto;max-width:44rem;padding:0 1rem}
         table{width:100%;border-collapse:collapse}
@@ -303,7 +303,7 @@ final class WiFiShareConnection {
         a{color:#0a84ff;text-decoration:none}
         code{background:#f2f2f7;padding:.15rem .35rem;border-radius:4px}
         </style>
-        <h1>3106 · Transfer</h1>
+        <h1>WANNA CRY · Transfer</h1>
         <p>Upload: <code>curl -u 3106:PIN -T file http://HOST:PORT/api/upload?path=file</code></p>
         <table>\(rows)</table>
         """

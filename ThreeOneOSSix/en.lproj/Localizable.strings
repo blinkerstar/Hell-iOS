@@ -15,12 +15,12 @@
 "common.finish" = "Finish";
 
 "update.title" = "Update available";
-"update.message" = "3106 %@ is available on GitHub.";
+"update.message" = "WANNA CRY %@ is available on GitHub.";
 "update.agree" = "Update";
 "update.dismiss" = "Don't show again";
 "patch.error.wrong_password" = "Incorrect password.";
 
-"attribution.title" = "About 3106";
+"attribution.title" = "About WANNA CRY";
 "attribution.subtitle" = "Project information";
 "attribution.link_section" = "Project link";
 "attribution.url" = "URL";
@@ -28,9 +28,9 @@
 "attribution.share" = "Share link";
 
 "onboarding.versions_title" = "Supported iOS versions";
-"onboarding.versions_subtitle" = "3106 is verified on the ranges below. Unsupported builds are blocked.";
+"onboarding.versions_subtitle" = "WANNA CRY is verified on the ranges below. Unsupported builds are blocked.";
 "onboarding.versions_footer" = "This device: iOS %@ (%@)";
-"onboarding.install_message" = "3106 uses worse_query on iOS 26.7+ and 27.x. That needs an App Group entitlement: sign with AltStore, SideStore or Sideloadly (a free Apple ID works), or an explicit App ID with App Groups.";
+"onboarding.install_message" = "WANNA CRY uses worse_query on iOS 26.7+ and 27.x. That needs an App Group entitlement: sign with AltStore, SideStore or Sideloadly (a free Apple ID works), or an explicit App ID with App Groups.";
 "onboarding.install_footer" = "Use a supported certificate on a non-jailbroken device before continuing.";
 
 "dashboard.exploit_access" = "Exploit access";
@@ -56,7 +56,7 @@
 "dashboard.kernel_running" = "Activating…";
 "dashboard.kernel_active" = "Active";
 "dashboard.kernel_inactive" = "Inactive";
-"dashboard.enterprise_signing" = "3106 needs an App Group. AltStore, SideStore and Sideloadly create one automatically with your Apple ID; wildcard certificate profiles cannot carry it.";
+"dashboard.enterprise_signing" = "WANNA CRY needs an App Group. AltStore, SideStore and Sideloadly create one automatically with your Apple ID; wildcard certificate profiles cannot carry it.";
 "dashboard.features" = "Features";
 "dashboard.features_footer" = "Turn on Cleaner or Wallpapers to show it in the app navigation.";
 "tab.home" = "Home";
@@ -87,7 +87,7 @@
 "cleaner.clean_button" = "Clean %@";
 "cleaner.cleaning" = "Cleaning…";
 "cleaner.confirm_title" = "Delete temporary data?";
-"cleaner.confirm_message" = "3106 will permanently delete Library/Caches and tmp from %lld selected apps (%@). Close those apps first. They may open more slowly while rebuilding caches. This cannot be undone.";
+"cleaner.confirm_message" = "WANNA CRY will permanently delete Library/Caches and tmp from %lld selected apps (%@). Close those apps first. They may open more slowly while rebuilding caches. This cannot be undone.";
 "cleaner.confirm_action" = "Clean Now";
 "cleaner.result_title" = "Cleanup Finished";
 "cleaner.result_message" = "Freed %@ by removing %lld files. %lld items or apps could not be cleaned.";
@@ -101,11 +101,11 @@
 "patch.title" = "Patches";
 "patch.add" = "Add patch project";
 "patch.new" = "New Patch";
-"patch.import" = "Import .3106";
-"patch.export" = "Export .3106";
+"patch.import" = "Import WANNA CRY package";
+"patch.export" = "Export WANNA CRY package";
 "patch.edit" = "Edit";
 "patch.empty_title" = "No Patch Projects";
-"patch.empty_message" = "Create a project or import a .3106 package.";
+"patch.empty_message" = "Create a project or import a WANNA CRY package package.";
 "patch.locked_project" = "Locked Patch";
 "patch.tap_to_unlock" = "Tap to enter its password";
 "patch.password_protected" = "Password protected";
@@ -130,13 +130,13 @@
 "patch.private_hidden_title" = "Private Patch";
 "patch.private_hidden_message" = "The author has hidden this patch’s files and target paths. You can apply or restore it without viewing its contents.";
 "patch.target_bundle" = "Target Bundle";
-"patch.workspace_bundle_footer" = "3106 creates this bundle folder in the editable patch workspace. Container UUIDs are never stored.";
+"patch.workspace_bundle_footer" = "WANNA CRY creates this bundle folder in the editable patch workspace. Container UUIDs are never stored.";
 "patch.captured_content" = "Captured Content";
-"patch.workspace_edit_footer" = "After creation, manage the complete bundle tree from the 3106 workspace in Files.";
+"patch.workspace_edit_footer" = "After creation, manage the complete bundle tree from the WANNA CRY workspace in Files.";
 "patch.workspace" = "Workspace";
 "patch.open_workspace" = "Open Patch Files";
-"patch.workspace_detail_footer" = "Edit this bundle tree directly. Apply and Export automatically synchronize it into the encrypted .3106 package.";
-"patch.legacy_footer" = "Legacy v1 patch. It remains fully usable in this version of 3106.";
+"patch.workspace_detail_footer" = "Edit this bundle tree directly. Apply and Export automatically synchronize it into the encrypted WANNA CRY package package.";
+"patch.legacy_footer" = "Legacy v1 patch. It remains fully usable in this version of WANNA CRY.";
 "patch.files" = "Files";
 "patch.folders" = "Folders";
 "patch.rules" = "Rules";
@@ -183,11 +183,11 @@
 "patch.restore_confirm_title" = "Restore original files?";
 "patch.restore_confirm_message" = "Close the target apps first. Files will return to their pre-patch state; files introduced by the patch will be removed.";
 "patch.restore_changed_title" = "Some files have changed";
-"patch.restore_changed_message" = "%lld files changed after the patch was applied:\n%@\n\n3106 will snapshot their current state and roll everything back if restoration fails.";
-"patch.restore_changed_private_message" = "%lld private patch files changed after apply. Their paths remain hidden. 3106 will snapshot the current state before restoring.";
+"patch.restore_changed_message" = "%lld files changed after the patch was applied:\n%@\n\nWANNA CRY will snapshot their current state and roll everything back if restoration fails.";
+"patch.restore_changed_private_message" = "%lld private patch files changed after apply. Their paths remain hidden. WANNA CRY will snapshot the current state before restoring.";
 "patch.restore_changed_action" = "Restore Anyway";
 "patch.reset_confirm_title" = "Reset files to the package?";
-"patch.reset_confirm_message" = "Close the target apps first. Current runtime changes will be replaced with the exact content originally applied from this .3106 package.";
+"patch.reset_confirm_message" = "Close the target apps first. Current runtime changes will be replaced with the exact content originally applied from this WANNA CRY package package.";
 "patch.created_message" = "The patch project was created.";
 "patch.updated_message" = "The patch project was updated without changing its password.";
 "patch.imported_message" = "The package was installed successfully. You can open it from Installed.";
@@ -196,8 +196,8 @@
 "patch.applied_message" = "All patch rules were applied and the originals were backed up.";
 "patch.restored_message" = "The original files were restored.";
 "patch.reset_message" = "All patch files were reset to the applied package state.";
-"patch.error.unsupported_format" = "This is not a valid .3106 patch package.";
-"patch.error.unsupported_version" = "This patch requires a newer version of 3106. Update the app before importing it.";
+"patch.error.unsupported_format" = "This is not a valid WANNA CRY package patch package.";
+"patch.error.unsupported_version" = "This patch requires a newer version of WANNA CRY. Update the app before importing it.";
 "patch.error.password_or_corrupt" = "The password is incorrect or the package was modified.";
 "patch.error.invalid_bundle" = "Enter a valid app bundle identifier, not a container UUID.";
 "patch.error.unsafe_path" = "The target must be a safe path relative to the app data container.";
@@ -218,7 +218,7 @@
 "patch.error.apply" = "The patch could not be applied. Any earlier writes were rolled back.";
 "patch.error.restore" = "The originals could not be restored safely. No unverified target was overwritten.";
 "patch.error.reset" = "The files could not be reset to the applied package state. Any partial writes were rolled back.";
-"patch.error.invalid_import_link" = "This patch import link is invalid. Use a secure HTTPS link to a .3106 package.";
+"patch.error.invalid_import_link" = "This patch import link is invalid. Use a secure HTTPS link to a WANNA CRY package package.";
 "patch.error.remote_import" = "The patch could not be downloaded securely. Check the link and try again.";
 
 "accessibility.open_logs" = "Open logs";
@@ -226,7 +226,7 @@
 "accessibility.requesting_access" = "Requesting exploit access";
 "accessibility.open_editor_hint" = "Opens the MobileGestalt feature editor";
 "accessibility.run_exploit_hint" = "Requests write access required by the Gestalt editor";
-"accessibility.open_github" = "Open 3106 on GitHub";
+"accessibility.open_github" = "Open WANNA CRY on GitHub";
 "accessibility.open_profile" = "Open %@ profile";
 "accessibility.log_entry" = "Log entry %lld: %@";
 
@@ -234,9 +234,9 @@
 "status.ok_via" = "OK via %@";
 "status.failed_via" = "FAILED %@ (%lld)";
 "status.unsupported_a10_ios17" = "Not supported: on A10 chips (iPhone 7, iPad 6/7) the kernel chain hangs and reboots the device on iOS 17, so it is not enabled here. The OS version itself is supported — this is not a request to update; this particular chip cannot gain container access on iOS 17. The same device on iOS 18 or later is not affected.";
-"{{SECRET_hisgwbph}}" = "Not supported: a jailbroken environment was detected. Tweaks can patch the sandbox on their own, so the kernel chain's success or failure cannot be attributed to 3106 — it is not run here. Use a non-jailbroken device.";
+"{{SECRET_hisgwbph}}" = "Not supported: a jailbroken environment was detected. Tweaks can patch the sandbox on their own, so the kernel chain's success or failure cannot be attributed to WANNA CRY — it is not run here. Use a non-jailbroken device.";
 "status.unsupported_reason" = "Unsupported: %@";
-"status.unsupported_ios18_patched" = "Unsupported: Apple patched the kernel bug (CVE-2025-43520) that 3106 relies on for iOS 17/18 in iOS 18.7.2, so 18.7.2 and later cannot reach app containers. Options: keep the device on iOS 18.7.1 or lower, use an iOS 26+ device (no kernel exploit needed), or use a root-filesystem file manager on a jailbroken device.";
+"status.unsupported_ios18_patched" = "Unsupported: Apple patched the kernel bug (CVE-2025-43520) that WANNA CRY relies on for iOS 17/18 in iOS 18.7.2, so 18.7.2 and later cannot reach app containers. Options: keep the device on iOS 18.7.1 or lower, use an iOS 26+ device (no kernel exploit needed), or use a root-filesystem file manager on a jailbroken device.";
 "status.unsupported_ios27_build" = "Unsupported: Apple patched the sandbox escape for iOS 27.3; only verified builds work (%@). Do not update to a newer 27.3 build.";
 "method.simulator_preview" = "Simulator preview";
 
@@ -341,7 +341,7 @@
 "temp.purged" = "Purged expired scratch files";
 
 "browser.title" = "App Data Browser";
-"browser.workspace" = "3106 Workspace";
+"browser.workspace" = "WANNA CRY Workspace";
 "browser.workspace_subtitle" = "Patches and files available in On My iPhone";
 "browser.loading" = "Loading…";
 "browser.empty" = "No application bundles could be resolved. Tap Retry to scan again.";
@@ -515,9 +515,9 @@
 "tab.installed" = "Installed";
 "installed.search" = "Search patches or wallpapers";
 "installed.empty_title" = "Nothing Installed";
-"installed.empty_message" = "Import a .3106 patch or .tendies wallpaper package to begin.";
+"installed.empty_message" = "Import a WANNA CRY package patch or .tendies wallpaper package to begin.";
 "installed.loading" = "Loading installed items…";
-"installed.kind.patch" = "Patch · .3106";
+"installed.kind.patch" = "Patch · WANNA CRY package";
 "installed.kind.wallpaper" = "Wallpaper · .tendies";
 "tab.search" = "Search";
 "repository.explore" = "Explore";
@@ -531,7 +531,7 @@
 "repository.tools_settings_footer" = "Enabled tools appear in Explore instead of taking a tab.";
 "repository.open_tool_hint" = "Opens this built-in tool";
 "repository.no_sources_title" = "No Sources";
-"repository.no_sources_message" = "Add a trusted HTTPS repository to discover .3106 patches.";
+"repository.no_sources_message" = "Add a trusted HTTPS repository to discover WANNA CRY package patches.";
 "repository.no_packages_title" = "No Packages Available";
 "repository.no_packages_message" = "Refresh your enabled sources or check their status in Sources.";
 "repository.featured" = "Featured";
@@ -579,7 +579,7 @@
 "repository.download_package" = "Download";
 "repository.downloading_elapsed" = "Downloading · %@";
 "repository.update_package" = "Update";
-"repository.install_footer" = "3106 verifies HTTPS, SHA-256, package contents, and iOS compatibility before importing.";
+"repository.install_footer" = "WANNA CRY verifies HTTPS, SHA-256, package contents, and iOS compatibility before importing.";
 "repository.wallpaper_imported" = "The wallpaper package was verified and added to Installed. Open it there to review and apply.";
 "repository.by_version" = "%@ · Version %@";
 "repository.version_source" = "Version %@ · %@";
@@ -587,14 +587,14 @@
 "repository.source_url_footer" = "Enter the full HTTPS URL to a version 1 repository JSON manifest.";
 "repository.add" = "Add";
 "repository.error.insecure_url" = "Use a public HTTPS repository URL without credentials, local hosts, or IP addresses.";
-"repository.error.unsupported_schema" = "This repository requires a newer version of 3106.";
+"repository.error.unsupported_schema" = "This repository requires a newer version of WANNA CRY.";
 "repository.error.invalid_manifest" = "The repository manifest is invalid or too large.";
 "repository.error.invalid_package" = "The repository contains invalid package metadata.";
 "repository.error.duplicate_package" = "The repository contains duplicate package identifiers or UUIDs.";
 "repository.error.source_exists" = "This source is already added.";
 "repository.error.source_unavailable" = "The source or package could not be downloaded securely.";
 "repository.error.checksum" = "The downloaded package does not match its declared SHA-256 or size.";
-"repository.error.identity" = "The downloaded .3106 package UUID does not match the repository metadata.";
+"repository.error.identity" = "The downloaded WANNA CRY package package UUID does not match the repository metadata.";
 "repository.error.incompatible" = "This package does not declare support for the current iOS build.";
 "repository.error.import_unavailable" = "Finish the current patch operation before importing another package.";
 "wallpaper.title" = "Wallpapers";
@@ -621,16 +621,16 @@
 "wallpaper.recovery_summary" = "%lld installed descriptors";
 "wallpaper.restore" = "Restore";
 "wallpaper.restored" = "Restored";
-"wallpaper.recovery_footer" = "Restore removes only descriptor folders created by that 3106 installation. Existing wallpapers are never part of the removal list.";
+"wallpaper.recovery_footer" = "Restore removes only descriptor folders created by that WANNA CRY installation. Existing wallpapers are never part of the removal list.";
 "wallpaper.safety" = "Safety";
 "wallpaper.additive_only" = "Adds new descriptors without replacing Collections";
 "wallpaper.uuid_dynamic" = "Resolves com.apple.PosterBoard dynamically";
 "wallpaper.archive_validation" = "Checks ZIP paths, sizes, symlinks and CRC before install";
-"wallpaper.ios27_footer" = "PosterBoard is build-sensitive. 3106 discovers the live store layout instead of assuming generation 61, but some plugin-based wallpapers may still be incompatible with iOS 27.";
+"wallpaper.ios27_footer" = "PosterBoard is build-sensitive. WANNA CRY discovers the live store layout instead of assuming generation 61, but some plugin-based wallpapers may still be incompatible with iOS 27.";
 "wallpaper.install" = "Apply";
 "wallpaper.install_warning_title" = "Install this wallpaper package?";
 "wallpaper.install_warning_message" = "Apply “%@” with %lld wallpapers on iOS %@ (%@)? Existing wallpapers stay unchanged.";
-"wallpaper.installed_by_3106" = "Wallpapers added by 3106";
+"wallpaper.installed_by_WANNA CRY" = "Wallpapers added by WANNA CRY";
 "wallpaper.custom_count" = "Added wallpapers";
 "wallpaper.reset" = "Reset Collections";
 "wallpaper.reset_footer" = "Removes custom collections, including ones added by other tools. Apple default collections are kept.";
@@ -642,9 +642,9 @@
 "wallpaper.no_custom_title" = "No Custom Collections";
 "wallpaper.no_custom_message" = "There are no custom wallpapers to reset.";
 "wallpaper.restore_title" = "Restore this installation?";
-"wallpaper.restore_message" = "This removes %lld descriptor folders previously added by 3106. Wallpapers that existed before the installation are preserved.";
+"wallpaper.restore_message" = "This removes %lld descriptor folders previously added by WANNA CRY. Wallpapers that existed before the installation are preserved.";
 "wallpaper.delete_title" = "Remove imported package?";
-"wallpaper.delete_message" = "“%@” will be removed from 3106 staging. Installed wallpapers are not affected.";
+"wallpaper.delete_message" = "“%@” will be removed from WANNA CRY staging. Installed wallpapers are not affected.";
 "wallpaper.importing" = "Validating .tendies packages…";
 "wallpaper.installing" = "Installing descriptors safely…";
 "wallpaper.restoring" = "Resetting wallpapers…";
@@ -655,7 +655,7 @@
 "wallpaper.install_done_opened" = "PosterBoard was opened to refresh its collections. Close it from the app switcher, then check the Lock Screen wallpaper picker.";
 "wallpaper.install_done_manual" = "Open the Lock Screen wallpaper picker to refresh PosterBoard. If the wallpaper is not visible, close PosterBoard from the app switcher and try again.";
 "wallpaper.restore_done_title" = "Installation Restored";
-"wallpaper.restore_done_message" = "The descriptors added by 3106 were removed. PosterBoard was asked to refresh.";
+"wallpaper.restore_done_message" = "The descriptors added by WANNA CRY were removed. PosterBoard was asked to refresh.";
 "wallpaper.operation_failed" = "Wallpaper Operation Failed";
 "wallpaper.error.unsafe_container" = "PosterBoard returned an unsafe or unexpected container path.";
 "wallpaper.error.store_unavailable" = "The PosterBoard extension store is unavailable on this build.";
@@ -663,12 +663,12 @@
 "wallpaper.error.package" = "This is not a supported .tendies package.";
 "wallpaper.error.archive" = "The archive is malformed or contains an unsafe path.";
 "wallpaper.error.symlink" = "Wallpaper packages and target folders cannot contain symbolic links.";
-"wallpaper.error.size" = "The wallpaper package exceeds 3106's safe size or item limits.";
+"wallpaper.error.size" = "The wallpaper package exceeds WANNA CRY's safe size or item limits.";
 "wallpaper.error.no_descriptors" = "No supported wallpaper descriptors were found in this package.";
-"wallpaper.error.access" = "3106 could not obtain verified read/write access to com.apple.PosterBoard.";
+"wallpaper.error.access" = "WANNA CRY could not obtain verified read/write access to com.apple.PosterBoard.";
 "wallpaper.error.backup" = "The recovery journal could not be written, so installation was stopped.";
 "wallpaper.error.install" = "Installation failed and any descriptors added during this attempt were rolled back.";
-"wallpaper.error.restore" = "3106 could not safely remove every descriptor from this installation.";
+"wallpaper.error.restore" = "WANNA CRY could not safely remove every descriptor from this installation.";
 "wallpaper.error.unknown" = "An unexpected error occurred. Review Session Logs for details.";
 "repository.for_you" = "For You";
 "repository.new" = "New";
@@ -677,7 +677,7 @@
 "repository.published" = "Published";
 "repository.more_patches" = "More Packages";
 "repository.utilities" = "Utilities";
-"repository.home_no_sources_message" = "Add a source to fill Home with image-led 3106 patches.";
+"repository.home_no_sources_message" = "Add a source to fill Home with image-led WANNA CRY patches.";
 "repository.home_package_meta" = "%@ · %@";
 "repository.sources_hierarchy_footer" = "Open a source to browse its tags and packages. Only add repositories you trust.";
 "repository.disable_source" = "Disable source";
@@ -745,7 +745,7 @@
 "home.section.data" = "Data & Tools";
 "home.section.about" = "About";
 "home.card.patches" = "Patch Projects";
-"home.card.patches_detail" = "Create, import and apply .3106 patches";
+"home.card.patches_detail" = "Create, import and apply WANNA CRY package patches";
 "home.card.market" = "Repository Market";
 "home.card.market_detail" = "Browse new packages and updates";
 "home.card.sources" = "Repository Sources";
@@ -1210,7 +1210,7 @@
 "fullbackup.header" = "Full backup";
 "fullbackup.create" = "Create full backup";
 "fullbackup.empty" = "No full backups yet";
-"fullbackup.footer" = "Bundles the Gestalt cache, configuration profiles, the patch workspace and the BackupCenter snapshot index into one .3106fullbackup archive (with manifest). One-tap restore any time; every target is auto-backed-up again before restore.";
+"fullbackup.footer" = "Bundles the Gestalt cache, configuration profiles, the patch workspace and the BackupCenter snapshot index into one WANNA CRY full backup package archive (with manifest). One-tap restore any time; every target is auto-backed-up again before restore.";
 "fullbackup.restore_done" = "Full backup restored.";
 "fullbackup.error.empty" = "Nothing to back up.";
 "fullbackup.error.invalid" = "The full backup archive is invalid.";
@@ -1351,9 +1351,9 @@
 "configbackup.detail.scope" = "Scope";
 "configbackup.error.title" = "Config package operation failed";
 "configbackup.export" = "Export this app's configuration";
-"configbackup.export.footer" = "Packages the app's Preferences as a shareable .3106cfg; imported sets can be applied to any app.";
+"configbackup.export.footer" = "Packages the app's Preferences as a shareable WANNA CRY configuration package; imported sets can be applied to any app.";
 "configbackup.exporting" = "Exporting…";
-"configbackup.import" = "Import a .3106cfg file";
+"configbackup.import" = "Import a WANNA CRY configuration package file";
 "configbackup.plist_only" = "Plist files only";
 "configbackup.section.export" = "Export";
 "configbackup.section.stored" = "Stored packages";
@@ -1401,7 +1401,7 @@
 "migration.preview.intent" = "I confirm the migration as configured";
 "migration.preview.measuring" = "Measuring…";
 "migration.preview.mode" = "Transfer mode";
-"migration.preview.presnapshot_note" = "A .3106save archive of the target is created first as the rollback anchor.";
+"migration.preview.presnapshot_note" = "A WANNA CRY save package archive of the target is created first as the rollback anchor.";
 "migration.preview.source" = "Source app";
 "migration.preview.summary" = "Summary";
 "migration.preview.target" = "Target app";
@@ -1594,7 +1594,7 @@
 "wifishare.pin_footer" = "The PIN is regenerated every time the server starts, and stopping the server invalidates it. Enter both values in the browser's login prompt.";
 "wifishare.requests" = "Recent requests";
 "wifishare.usage" = "Command line";
-"wifishare.usage_curl" = "Upload: curl -u 3106:PIN -T ./file \"http://ADDRESS:PORT/api/upload?path=file\"";
+"wifishare.usage_curl" = "Upload: curl -u WANNA CRY:PIN -T ./file \"http://ADDRESS:PORT/api/upload?path=file\"";
 "wifishare.usage_footer" = "Download one file with /api/download?path=name, or a whole folder with /api/zip?path=folder. Uploads that would collide are renamed, never overwritten.";
 "wifishare.entry" = "Wi-Fi Transfer";
 "wifishare.entry_footer" = "Move files to and from this device over the local network, no cable or cloud drive.";

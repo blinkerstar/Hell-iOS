@@ -175,6 +175,7 @@ enum FullBackupService {
         let tempURL = backupsDirectory.appendingPathComponent(".tmp-\(UUID().uuidString)")
         _ = try ZIPArchiveWriter.write(items: items, to: tempURL)
         try FileManager.default.moveItem(at: tempURL, to: archiveURL)
+        SoundEffects.play(.success)
         return archiveURL
     }
 
@@ -280,6 +281,7 @@ enum FullBackupService {
         if restoredBackupCenter {
             BackupCenter.shared.reloadFromDisk()
         }
+        SoundEffects.play(.success)
     }
 
     /// Restore one entry with a REAL rollback path. Directories are renamed

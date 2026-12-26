@@ -86,9 +86,7 @@ struct CleanerView: View {
                 cleanerList
                     .listStyle(.insetGrouped)
             }
-            .background(ROJ4Theme.background)
-            .tint(ROJ4Theme.patchAccent)
-            .navigationTitle("LIMPIADOR DEL SISTEMA")
+            .navigationTitle(language.text("cleaner.title"))
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
             .toolbar { toolbarContent }
@@ -109,7 +107,6 @@ struct CleanerView: View {
     private var cleanerList: some View {
         if records.isEmpty {
             List {
-                summarySection
                 crashLogSection
                 if isScanning {
                     loadingSection
@@ -182,44 +179,27 @@ struct CleanerView: View {
 
     private var summarySection: some View {
         Section {
-            VStack(alignment: .leading, spacing: 22) {
-                HStack {
-                    Text("01").font(.caption.bold()).padding(8)
-                        .background(ROJ4Theme.patchAccent, in: RoundedRectangle(cornerRadius: 9))
-                    Text("RECUPERABLE").font(.system(size: 12, weight: .heavy)).tracking(1)
-                    Spacer()
-                    Image(systemName: "sparkles").foregroundStyle(ROJ4Theme.patchAccent)
+            LabeledContent(language.text("cleaner.available")) {
+                Text(sizeText(totalAvailableBytes))
+                    .monospacedDigit()
+            }
+            LabeledContent(language.text("cleaner.selected")) {
+                Text(language.text("cleaner.selected_summary", Int64(selectedBundleIDs.count), sizeText(selectedBytes)))
+                    .monospacedDigit()
+            }
+            if totalFreedBytes > 0 {
+                LabeledContent(language.text("cleaner.history_total")) {
+                    Text(sizeText(totalFreedBytes))
+                        .monospacedDigit()
+                        .foregroundStyle(AppTheme.accent)
                 }
-                HStack(spacing: 20) {
-                    ZStack {
-                        Circle().trim(from: 0.13, to: 0.87).stroke(ROJ4Theme.patchAccent.opacity(0.18), style: StrokeStyle(lineWidth: 10, lineCap: .round)).rotationEffect(.degrees(90))
-                        Circle().trim(from: 0.13, to: totalAvailableBytes > 0 ? 0.87 : 0.13)
-                            .stroke(ROJ4Theme.patchAccent, style: StrokeStyle(lineWidth: 10, lineCap: .round)).rotationEffect(.degrees(90))
-                        VStack(spacing: 6) {
-                            Text(sizeText(totalAvailableBytes)).font(.system(size: 24, weight: .bold)).minimumScaleFactor(0.6).lineLimit(1)
-                            Text("RECUPERABLE").font(.system(size: 8, weight: .bold)).foregroundStyle(ROJ4Theme.secondaryText)
-                        }.padding(15)
-                    }.frame(width: 132, height: 132)
-                    VStack(alignment: .leading, spacing: 16) {
-                        LabeledContent("APPS", value: "\(records.count)")
-                        LabeledContent("SELECCIONADOS", value: "\(selectedBundleIDs.count)")
-                        LabeledContent("A LIBERAR", value: sizeText(selectedBytes))
-                    }.font(.system(size: 10, weight: .semibold)).foregroundStyle(ROJ4Theme.secondaryText)
-                }
-                cleanAction
-                if totalFreedBytes > 0 {
-                    LabeledContent(language.text("cleaner.history_total"), value: sizeText(totalFreedBytes))
-                        .font(.caption).foregroundStyle(ROJ4Theme.patchAccent)
-                }
-                Text("CACHÉS Y TEMPORALES · PARTIDAS INTACTAS").font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(ROJ4Theme.patchAccent).frame(maxWidth: .infinity)
-            }.padding(.vertical, 12)
+            }
+            cleanAction
         } header: {
-            Label("LIBERAR ALMACENAMIENTO · SANDBOX SEGURO", systemImage: "checkmark.shield")
+            Label(language.text("cleaner.limited_mode"), systemImage: "checkmark.shield")
         } footer: {
-            Text(language.text("cleaner.scope_footer") + " La limpieza no garantiza corregir errores del sistema.")
+            Text(language.text("cleaner.scope_footer"))
         }
-        .listRowBackground(ROJ4Theme.patchPanel)
     }
 
     private var totalFreedBytes: Int64 {
@@ -429,7 +409,7 @@ struct CleanerView: View {
                         ? (cleaningProgressText.isEmpty
                             ? language.text("cleaner.cleaning")
                             : cleaningProgressText)
-                        : "LIMPIAR AHORA · " + sizeText(selectedBytes)
+                        : language.text("cleaner.clean_button", sizeText(selectedBytes))
                 )
                 .fontWeight(.semibold)
                 .lineLimit(1)

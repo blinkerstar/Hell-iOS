@@ -299,10 +299,12 @@ struct GestaltRegionView: View {
                 DispatchQueue.main.async {
                     snapshot = loaded
                     isBusy = false
+                    SoundEffects.play(.success)
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }
@@ -319,10 +321,12 @@ struct GestaltRegionView: View {
                 DispatchQueue.main.async {
                     snapshot = loaded
                     isBusy = false
+                    SoundEffects.play(.success)
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }

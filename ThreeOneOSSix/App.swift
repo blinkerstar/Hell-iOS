@@ -1,13 +1,9 @@
 import SwiftUI
 import UIKit
-import AppIntents
 
 @main
 struct ThreeOneOSSixApp: App {
     @StateObject private var appState = AppState()
-    @StateObject private var musicSession = PantherSession()
-    @State private var showMusicLaunch = false
-    @AppStorage(AppAppearance.storageKey) private var appearanceCode = AppAppearance.system.rawValue
     @StateObject private var patchDraftCoordinator = PatchDraftCoordinator()
     @StateObject private var fileOperationCoordinator = FileOperationCoordinator()
     @StateObject private var patchStore = PatchProjectStore()
@@ -15,6 +11,7 @@ struct ThreeOneOSSixApp: App {
     @StateObject private var migrationTaskCenter = MigrationTaskCenter()
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.english.rawValue
     @State private var showOnboarding = OnboardingStore.shouldShow()
+    @State private var showAttribution = false
     @State private var updateOffer: AppUpdateChecker.Offer?
     @State private var configImportError: String?
     @Environment(\.scenePhase) private var scenePhase
@@ -29,7 +26,7 @@ struct ThreeOneOSSixApp: App {
         let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let appBuild = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         let cpu = DeviceCPU.cpuFamily.map { String(format: "0x%X", $0) } ?? "unknown"
-        log("app: 3106 \(appVersion) (\(appBuild)) launching — iOS \(AppInfo.osVersion) (\(AppInfo.osBuild)) \(AppInfo.machineName) cpu=\(cpu)")
+        log("app: WANNA CRY \(appVersion) (\(appBuild)) launching — iOS \(AppInfo.osVersion) (\(AppInfo.osBuild)) \(AppInfo.machineName) cpu=\(cpu)")
         SandboxAccess.prepare()
         TempSpaceRegistry.purgeExpired()
     }
@@ -89,14 +86,7 @@ struct ThreeOneOSSixApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                Group {
-                    if musicSession.role == nil {
-                        PantherLoginView(session: musicSession)
-                    } else {
-                        MusicWorkspaceView()
-                    }
-                }
-                    .environmentObject(musicSession)
+                ContentView()
                     .environmentObject(appState)
                     .environmentObject(patchDraftCoordinator)
                     .environmentObject(fileOperationCoordinator)
@@ -105,11 +95,10 @@ struct ThreeOneOSSixApp: App {
                     .environmentObject(migrationTaskCenter)
                     .environment(\.appLanguage, language)
                     .environment(\.locale, language.locale)
-                    .opacity(showOnboarding && musicSession.role != nil ? 0 : 1)
-                    .allowsHitTesting(!showOnboarding || musicSession.role == nil)
-                    
+                    .opacity(showOnboarding ? 0 : 1)
+                    .allowsHitTesting(!showOnboarding)
 
-                if showOnboarding && musicSession.role != nil {
+                if showOnboarding {
                     OnboardingView {
                         OnboardingStore.markCompleted()
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
@@ -128,21 +117,9 @@ struct ThreeOneOSSixApp: App {
                     .zIndex(1)
                 }
             }
-            .preferredColorScheme((AppAppearance(rawValue: appearanceCode) ?? .system).colorScheme)
-            .overlay { if showMusicLaunch { MusicLaunchView() } }
-            .task {
-                AppleTVShortcuts.updateAppShortcutParameters()
-                // Acceso abierto: no se solicita ni verifica una key al iniciar.
-                musicSession.enterAsGuest()
-            }
-            .onChange(of: musicSession.role) { role in
-                guard role != nil, musicSession.keyEnteredManually else { return }
-                musicSession.keyEnteredManually = false
-                showMusicLaunch = true
-                Task {
-                    try? await Task.sleep(nanoseconds: 2_900_000_000)
-                    showMusicLaunch = false
-                }
+            .displayIdentityAttribution(isPresented: $showAttribution, enabled: !showOnboarding)
+            .sheet(isPresented: $showAttribution) {
+                DisplayAttributionSheet()
             }
             .alert(
                 language.text("config.import_error.title"),
@@ -185,7 +162,6 @@ struct ThreeOneOSSixApp: App {
                 checkForUpdateThrottled()
             }
             .onOpenURL { url in
-                guard musicSession.role == "admin" else { return }
                 // Config backup packages (.3106cfg) route to the migration
                 // importer; everything else stays on the patch-package path.
                 if url.isFileURL,

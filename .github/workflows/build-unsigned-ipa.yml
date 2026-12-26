@@ -1,4 +1,4 @@
-name: SENSI — Corregido error 66
+name: Build unsigned IPA
 
 on:
   workflow_dispatch:
@@ -16,149 +16,94 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Usa una ruta absoluta; no supone que el proyecto esté en la raíz.
-      - name: Buscar proyecto Xcode
+      - name: Locate or unpack Xcode project
         run: |
-          python3 - <<'PYCODE'
+          python3 - <<'PYTHON'
           import os
           import stat
           import zipfile
           from pathlib import Path
 
-          base = Path.cwd().resolve()
+          workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          def projects(root):
+              found = []
+              for current, dirs, files in os.walk(root):
+                  dirs[:] = [d for d in dirs if d not in {'.git', 'build', 'DerivedData', 'node_modules'}]
+                  for directory in list(dirs):
+                      if directory.endswith('.xcodeproj'):
+                          if directory == 'ThreeOneOSSix.xcodeproj' and (Path(current) / directory / 'project.pbxproj').is_file():
+                              found.append(Path(current).resolve())
+                          dirs.remove(directory)
+              return found
 
-          def projects():
-              return sorted(
-                  (p.parent.resolve() for p in base.rglob("project.pbxproj")
-                   if p.parent.suffix == ".xcodeproj"
-                   and not any(part in {".git", "Pods", "__MACOSX", "docs"} for part in p.relative_to(base).parts)
-                   and (p.parent.parent / "ThreeOneOSSix" / "Info.plist").is_file()),
-                  key=lambda p: (p.name != "ThreeOneOSSix.xcodeproj", p.name != "ThreeOneOSFive.xcodeproj", str(p)),
-              )
-
-          found = projects()
+          found = projects(workspace)
           if not found:
-              for number, archive in enumerate(sorted(p for p in base.rglob("*.zip")
-                                                       if not any(part in {".git", "__MACOSX"} for part in p.relative_to(base).parts))):
-                  target = base / "proyecto" / str(number)
-                  with zipfile.ZipFile(archive) as bundle:
-                      entries = bundle.infolist()
-                      if sum(entry.file_size for entry in entries) > 512 * 1024 * 1024:
-                          raise SystemExit("ERROR: ZIP demasiado grande para la extracción automática.")
-                      for entry in entries:
-                          dest = (target / entry.filename).resolve()
-                          if not dest.is_relative_to(target.resolve()) or stat.S_ISLNK(entry.external_attr >> 16):
-                              raise SystemExit("ERROR: ZIP con una ruta no segura.")
-                      print(f"Descomprimiendo: {archive}")
-                      bundle.extractall(target)
-              found = projects()
-
-          if not found:
-              raise SystemExit("ERROR: falta project.pbxproj. Sube el contenido completo del ZIP, incluida la carpeta .xcodeproj.")
-          project = found[0]
-          root = project.parent
-          if not (root / "ThreeOneOSSix" / "Info.plist").is_file():
-              raise SystemExit(f"ERROR: faltan los archivos de la aplicación junto a {project}.")
-          print(f"Proyecto encontrado en: {project}")
-          print(f"Carpeta de compilación: {root}")
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              for name, value in {"ROOT": root, "XCODEPROJ": project, "PROJ_NAME": "ThreeOneOSSix"}.items():
-                  if "\n" in str(value) or "\r" in str(value):
-                      raise SystemExit("ERROR: ruta con salto de línea no admitida.")
-                  env.write(f"{name}={value}\n")
-          PYCODE
+              archives = sorted(workspace.glob('*.zip'))
+              if len(archives) != 1:
+                  raise SystemExit('Expected ThreeOneOSSix.xcodeproj or exactly one source ZIP at the repository root.')
+              destination = Path(os.environ['RUNNER_TEMP']) / '3106-source'
+              destination.mkdir(parents=True, exist_ok=True)
+              with zipfile.ZipFile(archives[0]) as archive:
+                  for entry in archive.infolist():
+                      relative = Path(entry.filename)
+                      if relative.is_absolute() or '..' in relative.parts or stat.S_ISLNK(entry.external_attr >> 16):
+                          raise SystemExit('Unsafe ZIP entry: ' + entry.filename)
+                      if '.git' in relative.parts:
+                          continue
+                      target = destination / relative
+                      if entry.is_dir():
+                          target.mkdir(parents=True, exist_ok=True)
+                      else:
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with archive.open(entry) as source, target.open('wb') as output:
+                              import shutil
+                              shutil.copyfileobj(source, output)
+                          target.chmod(0o644 | ((entry.external_attr >> 16) & 0o111))
+              found = projects(destination)
+          if len(found) != 1:
+              raise SystemExit('Expected exactly one ThreeOneOSSix.xcodeproj; found ' + str(len(found)))
+          project_dir = str(found[0])
+          if '\n' in project_dir or '\r' in project_dir:
+              raise SystemExit('Invalid project directory name.')
+          with open(os.environ['GITHUB_ENV'], 'a') as environment:
+              environment.write('PROJECT_DIR=' + project_dir + '\n')
+          print('Project directory:', project_dir)
+          PYTHON
 
       - name: Show Xcode and scheme
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
           xcodebuild -version
-          xcodebuild -list -project "$XCODEPROJ"
-          SCHEME=$(xcodebuild -list -json -project "$XCODEPROJ" | python3 -c "import json,sys; d=json.load(sys.stdin)['project']; s=d.get('schemes',[]); print('3106' if '3106' in s else (s[0] if s else ''))")
-          if [[ -z "$SCHEME" ]]; then echo "ERROR: el proyecto no tiene esquemas" >&2; exit 1; fi
-          echo "Esquema: $SCHEME"
-          echo "SCHEME=$SCHEME" >> "$GITHUB_ENV"
+          xcodebuild -list -project ThreeOneOSSix.xcodeproj
+
+      - name: Preserve executable test helper
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: chmod +x Tests/check_strings_alignment.sh
 
       - name: Policy tests
-        working-directory: ${{ env.ROOT }}
-        run: |
-          chmod +x Tests/check_strings_alignment.sh
-          bash Tests/run_policy_tests.sh
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: bash Tests/run_policy_tests.sh
 
-      - name: Reglas de Music
-        working-directory: ${{ env.ROOT }}
+      - name: Build
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          python3 tests/run_product_policy_tests.py
-          python3 tests/run_menu_reload_tests.py
-          python3 -m unittest discover -s tests -p test_menu_packages.py
-          python3 tests/run_pairing_policy_tests.py
-          python3 tests/run_sensi_access_tests.py
-          python3 tests/run_license_time_tests.py
-          python3 -m unittest discover -s tests -p test_ci_project_discovery.py
-          python3 -m unittest discover -s tests -p test_xcode_delivery.py
-          python3 -m unittest discover -s tests -p test_interface_revision.py
-          python3 -m unittest discover -s tests -p test_direct_activation.py
-          python3 -m unittest discover -s tests -p test_merge_integrity.py
-          python3 tests/run_ios_build_catalog_tests.py
-
-      - name: Descargar biblioteca de emparejamiento
-        working-directory: ${{ env.ROOT }}
-        run: sh scripts/descargar_idevice.sh
-
-      - name: Compilar iOS y guardar errores
-        working-directory: ${{ env.ROOT }}
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/sensi-diagnostico"
-          test -f "$XCODEPROJ/project.pbxproj" || { echo "ERROR: proyecto Xcode no encontrado: $XCODEPROJ" >&2; exit 1; }
-          set +e
-          xcodebuild -project "$XCODEPROJ" -scheme "$SCHEME" \
+          xcodebuild -project ThreeOneOSSix.xcodeproj -scheme 3106 \
             -configuration Release -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -resultBundlePath "$RUNNER_TEMP/sensi-diagnostico/compilacion.xcresult" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tee "$RUNNER_TEMP/sensi-diagnostico/compilacion.log"
-          STATUS=${PIPESTATUS[0]}
-          set -e
-          export STATUS
-          python3 - <<'REPORT'
-          import os, re
-          from pathlib import Path
-          folder = Path(os.environ['RUNNER_TEMP']) / 'sensi-diagnostico'
-          lines = (folder / 'compilacion.log').read_text(errors='replace').splitlines()
-          indexes = [i for i, line in enumerate(lines) if re.search(r'error:|fatal error:|undefined symbols|failed|not found', line, re.I)]
-          chosen = sorted({j for i in indexes for j in range(max(0, i-2), min(len(lines), i+4))})
-          text = '\n'.join(lines[j] for j in chosen) if chosen else '\n'.join(lines[-60:])
-          (folder / 'errores.txt').write_text(text + '\n')
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write('## Resultado de compilación iOS\nCódigo de salida: ' + os.environ['STATUS'] + '\n\n')
-              summary.write('\n'.join('    ' + line for line in text[:40000].splitlines()) + '\n')
-          print(text)
-          REPORT
-          exit "$STATUS"
-
-      - name: Guardar diagnóstico aunque falle
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: sensi-diagnostico
-          path: ${{ runner.temp }}/sensi-diagnostico/
-          if-no-files-found: ignore
+            build
 
       - name: Package unsigned IPA
-        working-directory: ${{ env.ROOT }}
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          APP="$(find "$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -1)"
-          if [[ -z "$APP" ]]; then echo "ERROR: no se generó ningún .app" >&2; exit 1; fi
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/3106.app"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")
-          EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Info.plist")
-          rm -rf "$RUNNER_TEMP/ipa" && mkdir -p "$RUNNER_TEMP/ipa/Payload"
-          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "3106-${VERSION}-unsigned.ipa" Payload)
-          shasum -a 256 "$RUNNER_TEMP/ipa/3106-${VERSION}-unsigned.ipa"
-          echo "APP=$APP" >> "$GITHUB_ENV"
-          echo "EXE=$EXE" >> "$GITHUB_ENV"
-          echo "IPA_PATH=$RUNNER_TEMP/ipa/3106-${VERSION}-unsigned.ipa" >> "$GITHUB_ENV"
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry "Wanna-cry-${VERSION}-unsigned.ipa" Payload
+          shasum -a 256 "Wanna-cry-${VERSION}-unsigned.ipa"
+          echo "IPA=Wanna-cry-${VERSION}-unsigned.ipa" >> "$GITHUB_ENV"
           echo "IPA_VERSION=${VERSION}" >> "$GITHUB_ENV"
           echo "IPA_BUILD=${BUILD}" >> "$GITHUB_ENV"
 
@@ -167,15 +112,16 @@ jobs:
       # Swift -O inlines shorter interpolation fragments, so short probes are
       # not reliable. Asserts the artifact was built from this source tree.
       - name: Verify artifact matches source
-        working-directory: ${{ env.ROOT }}
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          SENTINEL=$(grep -rhoE '"[A-Za-z0-9_./=-]{16,}"' "$PROJ_NAME" --include='*.swift' \
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/3106.app"
+          SENTINEL=$(grep -rhoE '"[A-Za-z0-9_./=-]{16,}"' ThreeOneOSSix --include='*.swift' \
             | head -1 | tr -d '"')
           if [[ -z "$SENTINEL" ]]; then
             echo "FAIL: no >=16 byte source sentinel found" >&2
             exit 1
           fi
-          COUNT=$(strings "$APP/$EXE" | grep -cF "$SENTINEL" || true)
+          COUNT=$(strings "$APP/3106" | grep -cF "$SENTINEL" || true)
           if [[ "$COUNT" -lt 1 ]]; then
             echo "FAIL: release artifact missing source sentinel '$SENTINEL'" >&2
             echo "The packaged binary does not match the current source tree." >&2
@@ -186,5 +132,6 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 3106-unsigned-ipa
-          path: ${{ env.IPA_PATH }}
+          name: Wanna-cry-unsigned-ipa
+          path: "${{ env.PROJECT_DIR }}/Wanna-cry-*-unsigned.ipa"
+          if-no-files-found: error

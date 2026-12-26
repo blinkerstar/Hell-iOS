@@ -5,13 +5,16 @@ struct SettingsView: View {
     @Environment(\.appLanguage) private var language
     @EnvironmentObject private var appState: AppState
     @AppStorage(AppLanguage.storageKey) private var languageCode = AppLanguage.english.rawValue
+    @AppStorage("WANNA_CRY.appearance.dark") private var isDarkAppearance = false
+    // Mirrors SoundEffects.isEnabled so the effect player reads one source of
+    // truth (UserDefaults) while the toggle gets @AppStorage semantics.
+    @AppStorage("sound.effects.enabled") private var soundEffectsEnabled = true
     // Gates high-risk experimental flows (Siri AI experimental mode) behind
     // an explicit opt-in; the flows stay hidden until this is on.
     @AppStorage(FeatureVisibility.developerModeStorageKey) private var experimentalFeaturesEnabled = false
     @State private var updateStatus: String?
     @State private var updateURL: URL?
     @State private var isCheckingUpdate = false
-    @State private var expandedIOSFamily: Int? = 27
 
     private func checkUpdateManually() {
         isCheckingUpdate = true
@@ -51,16 +54,51 @@ struct SettingsView: View {
             Form {
                 Section {
                     HStack(spacing: 14) {
-                        AppLogo()
-
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("SENSI ROJAS").font(.headline)
-                            Text(language.text("common.version", appVersion))
-                                .font(.subheadline)
+                        AppLogo(size: 62)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("WANNA CRY").font(.headline.weight(.bold))
+                            Text("Perfil sin configurar")
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
+                            Text("Información personal pendiente")
+                                .font(.caption2)
+                                .foregroundStyle(.tertiary)
+                            Text(language.text("common.version", appVersion))
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(.tertiary)
                         }
+                        Spacer()
+                        Image(systemName: "person.crop.circle")
+                            .font(.title2)
+                            .foregroundStyle(.secondary)
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 8)
+                } header: {
+                    Text("Perfil")
+                }
+
+                Section {
+                    licenseValue("Estado de licencia", value: "Pendiente de conexión", symbol: "checkmark.shield")
+                    licenseValue("Modalidad", value: "—", symbol: "creditcard")
+                    licenseValue("Tiempo restante", value: "--:--:--", symbol: "timer")
+                    licenseValue("Fecha de vencimiento", value: "—", symbol: "calendar")
+                    licenseValue("Activación", value: "Sin información del servidor", symbol: "key")
+                    licenseValue("Estado de cuenta", value: "—", symbol: "person.badge.key")
+                    licenseValue("Key", value: "No conectada", symbol: "key.horizontal")
+                } header: {
+                    Text("Sistema de licencia")
+                } footer: {
+                    Text("Interfaz preparada. No se realizan validaciones ni se modifica el sistema de licencias.")
+                }
+
+                Section {
+                    Picker("Apariencia", selection: $isDarkAppearance) {
+                        Label("Claro", systemImage: "sun.max").tag(false)
+                        Label("Oscuro", systemImage: "moon").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                } header: {
+                    Text("Apariencia")
                 }
 
                 Section(language.text("settings.language")) {
@@ -78,21 +116,12 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    NavigationLink {
-                        BackupCenterView()
-                    } label: {
+                    Toggle(isOn: $soundEffectsEnabled) {
                         Label(
-                            language.text("backup.title"),
-                            systemImage: "externaldrive.badge.timemachine"
+                            language.text("settings.sound_effects"),
+                            systemImage: "speaker.wave.2"
                         )
                     }
-
-                    RespringButton()
-                } header: {
-                    Text(language.text("settings.backup"))
-                }
-
-                Section {
                     // W5d: store-artwork fallback for icon-less migration
                     // rows; off keeps the app fully offline.
                     Toggle(isOn: Binding(
@@ -104,6 +133,10 @@ struct SettingsView: View {
                             systemImage: "network"
                         )
                     }
+                } header: {
+                    Text(language.text("settings.sound_effects"))
+                } footer: {
+                    Text(language.text("settings.sound_effects_footer"))
                 }
 
                 Section {
@@ -185,44 +218,30 @@ struct SettingsView: View {
 
                 Section {
                     HStack {
-                        Text(language.text("settings.compatibility"))
+                        Text(language.text("settings.current_version"))
                         Spacer()
-                        Text(language.text(appState.isSupported ? "settings.compatible" : "settings.not_compatible"))
-                            .foregroundStyle(appState.isSupported ? Color.green : Color.red)
+                        Text(language.text(appState.isSupported ? "settings.supported" : "settings.unsupported"))
+                        .foregroundStyle(appState.isSupported ? Color.green : Color.red)
                     }
-
-                    ForEach(IOSBuildCatalog.families) { family in
-                        DisclosureGroup(isExpanded: Binding(
-                            get: { expandedIOSFamily == family.major },
-                            set: { expandedIOSFamily = $0 ? family.major : nil }
-                        )) {
-                            ForEach(family.releases) { release in
-                                HStack(alignment: .top, spacing: 12) {
-                                    Text("iOS \(release.version)")
-                                    Spacer(minLength: 8)
-                                    VStack(alignment: .trailing, spacing: 3) {
-                                        Text(release.builds.joined(separator: ", "))
-                                            .multilineTextAlignment(.trailing)
-                                        if !release.isSupported {
-                                            Text(language.text("settings.unsupported"))
-                                                .font(.caption2)
-                                                .foregroundStyle(.red)
-                                        }
-                                    }
-                                }
-                                .font(.callout)
-                                .foregroundStyle(release.isSupported ? Color.primary : Color.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .padding(.vertical, 3)
-                            }
-                        } label: {
-                            Text("iOS \(family.major)")
-                                .font(.body)
-                                .foregroundStyle(.primary)
-                        }
-                    }
-
+                    LabeledContent("iOS 17", value: ExploitSupportPolicy.verifiedIOS17Range)
+                    LabeledContent("iOS 18", value: ExploitSupportPolicy.verifiedIOS18Range)
+                    LabeledContent(
+                        "iOS 26",
+                        value: "\(ExploitSupportPolicy.verifiedIOS26BadQueryRange) · \(ExploitSupportPolicy.verifiedIOS26WorseQueryRange)"
+                    )
+                    LabeledContent("iOS 27", value: ExploitSupportPolicy.verifiedIOS27Range)
+                    // 27.3 is a separate row on purpose: its boundary is a
+                    // build number, not a version number, and folding it into
+                    // the row above would read as "all of 27.3 is supported".
+                    LabeledContent(
+                        "iOS 27.3",
+                        value: "\(ExploitSupportPolicy.verifiedIOS27BuildGatedRange) · \(ExploitSupportPolicy.verifiedIOS27Builds.joined(separator: ", "))"
+                    )
                     if let reason = appState.unsupportedMessage {
+                        // The reason was computed at launch but never rendered
+                        // anywhere, so an unsupported device only ever saw a
+                        // red badge with no explanation. Show it here for every
+                        // unsupported case, not just iOS 18.
                         Text(reason)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -234,7 +253,20 @@ struct SettingsView: View {
                     Text(language.text("settings.supported_versions_footer"))
                 }
 
-
+                Section(language.text("settings.github")) {
+                    if let destination = URL(string: "https://github.com/QuinnTang74/3106.git") {
+                        Link(destination: destination) {
+                            HStack(spacing: 12) {
+                                Label("GitHub", systemImage: "link")
+                                Spacer()
+                                Text("WANNA CRY")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                    }
+                }
             }
             .tint(AppTheme.accent)
             .navigationTitle(language.text("settings.title"))
@@ -245,6 +277,21 @@ struct SettingsView: View {
                         .fontWeight(.semibold)
                 }
             }
+        }
+    }
+
+    private func licenseValue(_ title: String, value: String, symbol: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(.secondary)
+                .frame(width: 24)
+            Text(title)
+            Spacer(minLength: 8)
+            Text(value)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
         }
     }
 

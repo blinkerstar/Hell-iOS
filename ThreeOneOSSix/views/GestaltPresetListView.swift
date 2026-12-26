@@ -124,10 +124,12 @@ struct GestaltPresetListView: View {
                 DispatchQueue.main.async {
                     states[preset.id] = state
                     isBusy = false
+                    SoundEffects.play(.success)
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                     reload()
                 }

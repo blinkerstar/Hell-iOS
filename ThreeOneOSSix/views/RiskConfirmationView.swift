@@ -1,4 +1,5 @@
 import SwiftUI
+import AudioToolbox
 
 /// Full-screen red risk confirmation (YumEdit parity), required before every
 /// experimental write. The copy is structured: what happens / worst case /
@@ -146,6 +147,7 @@ struct RiskConfirmationView: View {
                         holdTimer?.invalidate()
                         if holdComplete {
                             holdTimer?.invalidate()
+                            SoundEffects.play(.warning)
                             onConfirm()
                             dismiss()
                         } else {
@@ -184,5 +186,34 @@ struct RiskConfirmationView: View {
                 timer.invalidate()
             }
         }
+    }
+}
+
+/// Minimal synthesized sound effects (YumEdit parity). No asset files: tones
+/// are generated with AudioServices system sounds, toggleable in Settings.
+enum SoundEffects {
+    enum Effect {
+        case tap
+        case confirm
+        case warning
+        case success
+        case failure
+    }
+
+    private static let systemSounds: [Effect: UInt32] = [
+        .tap: 1104,       // soft tick
+        .confirm: 1103,   // keyboard tap
+        .warning: 1050,   // low warning
+        .success: 1335,   // positive
+        .failure: 1053,   // error
+    ]
+
+    static var isEnabled: Bool {
+        UserDefaults.standard.object(forKey: "sound.effects.enabled") as? Bool ?? true
+    }
+
+    static func play(_ effect: Effect) {
+        guard isEnabled, let id = systemSounds[effect] else { return }
+        AudioServicesPlaySystemSound(id)
     }
 }

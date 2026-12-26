@@ -138,6 +138,7 @@ enum SupervisedModeService {
             feature: "supervised",
             supervised ? "IsSupervised=true" : "IsSupervised=false"
         )
+        SoundEffects.play(.confirm)
     }
 
     private static func readRoot() throws -> [String: Any] {

@@ -95,6 +95,7 @@ enum SystemSettingsService {
         )
         ActivityHistory.log(.write, feature: "system-settings",
                             text == nil ? "LockScreenFootnote cleared" : "LockScreenFootnote set")
+        SoundEffects.play(.confirm)
     }
 
     /// Current asset tag; nil when the plist or key is absent.
@@ -137,6 +138,7 @@ enum SystemSettingsService {
         )
         ActivityHistory.log(.write, feature: "system-settings",
                             text == nil ? "AssetTagInformation cleared" : "AssetTagInformation set")
+        SoundEffects.play(.confirm)
     }
 
     private static func readRoot() throws -> [String: Any] {

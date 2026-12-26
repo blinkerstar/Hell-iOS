@@ -10,7 +10,7 @@ import Security
 /// path, or accepting a request because the comparison was short-circuited.
 enum WiFiSharePolicy {
     static let username = "3106"
-    static let realm = "3106 Wi-Fi Transfer"
+    static let realm = "WANNA CRY Wi-Fi Transfer"
 
     /// Ports the listener tries in order. One entitlement-free port is not
     /// enough: AirPlay, printers and other LAN services squat on 8080 often

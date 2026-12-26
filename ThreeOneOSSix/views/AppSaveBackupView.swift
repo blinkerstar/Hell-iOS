@@ -156,12 +156,14 @@ struct AppSaveBackupView: View {
                 DispatchQueue.main.async {
                     isBusy = false
                     busyAppName = ""
+                    SoundEffects.play(.success)
                     reload()
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
                     busyAppName = ""
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }

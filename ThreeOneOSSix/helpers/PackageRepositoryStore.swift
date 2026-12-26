@@ -373,7 +373,7 @@ final class PackageRepositoryStore: ObservableObject {
                 identifier: "clean-layout",
                 kind: .patch,
                 name: "Clean Layout",
-                author: "3106",
+                author: "WANNA CRY",
                 version: "1.2.0",
                 summary: "A compact layout patch for a cleaner app interface.",
                 details: "Simulator preview package used to verify marketplace layout.",
@@ -402,7 +402,7 @@ final class PackageRepositoryStore: ObservableObject {
                 identifier: "profile-switcher",
                 kind: .patch,
                 name: "Profile Switcher",
-                author: "3106 Community",
+                author: "WANNA CRY Community",
                 version: "1.0.0",
                 summary: "A portable workspace example with multiple bundle targets.",
                 details: nil,
@@ -427,7 +427,7 @@ final class PackageRepositoryStore: ObservableObject {
         sources = [source]
         repositories[source.id] = PackageRepository(
             identifier: "com.qingtang.3106.preview",
-            name: "3106 Preview",
+            name: "WANNA CRY Preview",
             summary: "Simulator-only marketplace preview",
             iconURL: nil,
             sourceURL: sourceURL,

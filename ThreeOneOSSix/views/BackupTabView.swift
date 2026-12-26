@@ -288,6 +288,7 @@ struct BackupTabView: View {
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }
@@ -312,6 +313,7 @@ struct BackupTabView: View {
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }

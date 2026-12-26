@@ -166,6 +166,7 @@ enum GestaltRegionService {
             root["CacheExtra"] = extra
             try GestaltPlistIO.writeRoot(root, reason: "region:\(target.code)")
         }
+        SoundEffects.play(.confirm)
     }
 
     /// Change region to US (LL/A) with the regulatory model of the chosen
@@ -209,6 +210,7 @@ enum GestaltRegionService {
             root["CacheExtra"] = extra
             try GestaltPlistIO.writeRoot(root, reason: "region:LLA:\(nativeModel.id)")
         }
+        SoundEffects.play(.confirm)
     }
 
     // MARK: - Siri AI native mode
@@ -253,6 +255,7 @@ enum GestaltRegionService {
             root["CacheExtra"] = extra
             try GestaltPlistIO.writeRoot(root, reason: "siri-ai-native:\(nativeModel.id)")
         }
+        SoundEffects.play(.confirm)
     }
 
     // MARK: - Siri AI experimental mode
@@ -349,6 +352,7 @@ enum GestaltRegionService {
             root["CacheExtra"] = extra
             try GestaltPlistIO.writeRoot(root, reason: "siri-ai-exp:\(spoofModel.id)")
         }
+        SoundEffects.play(.warning)
     }
 
     // MARK: - Restore

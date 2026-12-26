@@ -17,7 +17,7 @@ class AppLog: ObservableObject {
 private var consoleStderrFD: Int32 = -1
 
 func log(_ msg: String) {
-    let line = "[3106/\(buildStamp)] \(msg)"
+    let line = "[WANNA CRY/\(buildStamp)] \(msg)"
     AppLog.shared.append(line)
     let fd = consoleStderrFD
     if fd >= 0 {

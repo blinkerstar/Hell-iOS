@@ -9,6 +9,8 @@ struct ContentView: View {
     @EnvironmentObject private var repositoryStore: PackageRepositoryStore
     @State private var tabNavigation: AppTabNavigationState
     @State private var showSettings = false
+    @State private var selectedMainCategory = 2
+    @AppStorage("WANNA_CRY.appearance.dark") private var isDarkAppearance = false
     @State private var showLogs = false
     @State private var showAppGroupAlert = false
     @StateObject private var scanCoordinator = ScanCoordinator()
@@ -46,19 +48,22 @@ struct ContentView: View {
 
     var body: some View {
         Group {
-            if horizontalSizeClass == .regular {
-                regularLayout
-            } else {
-                compactLayout
-            }
+            mainLayout
         }
+        .preferredColorScheme(isDarkAppearance ? .dark : .light)
         .tint(AppTheme.accent)
         .imageScale(.small)
         .onChange(of: patchDraftCoordinator.request?.id) { requestID in
-            if requestID != nil { tabNavigation.select(AppSection.installed.rawValue) }
+            if requestID != nil {
+                selectedMainCategory = 2
+                tabNavigation.select(AppSection.installed.rawValue)
+            }
         }
         .onChange(of: patchDraftCoordinator.importRequest?.id) { requestID in
-            if requestID != nil { tabNavigation.select(AppSection.installed.rawValue) }
+            if requestID != nil {
+                selectedMainCategory = 2
+                tabNavigation.select(AppSection.installed.rawValue)
+            }
         }
         .onAppear {
             tabNavigation.reconcileSelection(with: featureVisibility)
@@ -108,6 +113,31 @@ struct ContentView: View {
         .repositoryStorePresentation(repositoryStore, patchStore: patchStore)
     }
 
+    private var mainLayout: some View {
+        VStack(spacing: 0) {
+            Group {
+                switch selectedMainCategory {
+                case 0:
+                    HSCategoriesView()
+                case 1:
+                    HologramCategoriesView()
+                case 2:
+                    FeatureHubView(
+                        onSelectTab: { _ in },
+                        onOpenSettings: openSettings,
+                        onOpenLogs: openLogs
+                    )
+                default:
+                    SettingsView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            FloatingCategoryBar(selection: $selectedMainCategory)
+        }
+    }
+
     private var compactLayout: some View {
         TabView(selection: tabSelection) {
             ForEach(featureVisibility.visibleSections) { section in
@@ -148,7 +178,7 @@ struct ContentView: View {
                     )
                 }
             }
-            .navigationTitle("3106")
+            .navigationTitle("WANNA CRY")
             .navigationSplitViewColumnWidth(min: 210, ideal: 240, max: 300)
         } detail: {
             sectionContent(selectedVisibleSection)
@@ -265,3 +295,150 @@ private struct CompactTabLabel: View {
     }
 }
 
+
+
+private struct FloatingCategoryBar: View {
+    @Binding var selection: Int
+
+    private let items: [(title: String, symbol: String)] = [
+        ("HS", "square.stack.3d.up"),
+        ("Hologramas", "viewfinder"),
+        ("WANNA CRY", "app.dashed"),
+        ("Configuración", "gearshape")
+    ]
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(items.indices, id: \.self) { index in
+                Button {
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                        selection = index
+                    }
+                } label: {
+                    VStack(spacing: 5) {
+                        Image(systemName: items[index].symbol)
+                            .font(.system(size: 17, weight: selection == index ? .semibold : .regular))
+                        Text(items[index].title)
+                            .font(.system(size: 10, weight: selection == index ? .semibold : .medium))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .foregroundStyle(selection == index ? Color.primary : Color.secondary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 52)
+                    .background {
+                        if selection == index {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color.primary.opacity(0.09))
+                        }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selection == index ? .isSelected : [])
+            }
+        }
+        .padding(6)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().stroke(Color.primary.opacity(0.08), lineWidth: 0.7))
+        .shadow(color: .black.opacity(0.10), radius: 16, y: 5)
+        .padding(.horizontal, 18)
+        .padding(.top, 8)
+        .padding(.bottom, 5)
+        .background {
+            LinearGradient(
+                colors: [Color(uiColor: .systemBackground).opacity(0), Color(uiColor: .systemBackground).opacity(0.94)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea(edges: .bottom)
+        }
+    }
+}
+
+private struct HSCategoriesView: View {
+    var body: some View {
+        NavigationStack {
+            categoryLanding(
+                subtitle: "Selecciona una sección",
+                symbol: "square.stack.3d.up",
+                sections: ["HS", "HS + antena"]
+            )
+            .navigationTitle("HS")
+            .navigationBarTitleDisplayMode(.large)
+        }
+    }
+
+    private func categoryLanding(subtitle: String, symbol: String, sections: [String]) -> some View {
+        List {
+            Section {
+                ForEach(sections, id: \.self) { section in
+                    NavigationLink {
+                        EmptyPatchSectionView(title: section, symbol: symbol)
+                    } label: {
+                        HStack(spacing: 13) {
+                            AppRowIcon(systemName: symbol)
+                            Text(section).font(.body.weight(.semibold))
+                        }
+                        .padding(.vertical, 8)
+                    }
+                }
+            } header: {
+                Text(subtitle)
+            }
+        }
+        .listStyle(.insetGrouped)
+    }
+}
+
+private struct HologramCategoriesView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("Secciones") {
+                    sectionLink("Hologramas PJ")
+                    sectionLink("Hologramas personajes")
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle("Hologramas")
+            .navigationBarTitleDisplayMode(.large)
+        }
+    }
+
+    private func sectionLink(_ title: String) -> some View {
+        NavigationLink {
+            EmptyPatchSectionView(title: title, symbol: "viewfinder")
+        } label: {
+            HStack(spacing: 13) {
+                AppRowIcon(systemName: "viewfinder")
+                Text(title).font(.body.weight(.semibold))
+            }
+            .padding(.vertical, 8)
+        }
+    }
+}
+
+private struct EmptyPatchSectionView: View {
+    let title: String
+    let symbol: String
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.system(size: 34, weight: .light))
+                .foregroundStyle(.secondary)
+            Text(title)
+                .font(.title3.weight(.semibold))
+            Text("Esta sección está preparada para recibir tus archivos.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(28)
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}

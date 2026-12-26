@@ -179,19 +179,6 @@
 		3105A234 /* AppDataBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105A105; };
 		3105A228 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3105A120; };
 		3105A211 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3105A031; };
-		289371E47B36D46BEE7057EC /* PairableHostAdvertiser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFF540843AE3D3EE53652D8A; };
-		19DEB848E161D06A285B36FB /* PairingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB89AC5F4A0E2E29FEDF0BFE; };
-		5EA55BB763C436C991A7E16B /* PairingPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764A7CAE8925A8734B93BA2B; };
-		37346263D8FC7936A2B39021 /* SettingsCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF7C81BB94F0B3E84AC5B1D2; };
-		04C3F1782EE637F6E80E2E3D /* ROJ4MenuCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C3A3AE893725F1AC47C323; };
-		A1B2C3D4E5F60718293A4B5C /* ROJ4Sounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D; };
-		9A8E70B70201FEABE2B513D3 /* ROJ4Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0661A06A7286468371B567B; };
-		5138BE95388665ADCBFF35E8 /* MusicSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F723A88C5E0255E21F8F36; };
-		BB5E9079703CA02FBD060F4D /* MusicSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D806D90159D6903322D021D6; };
-		A3E2043EABBF5B04CF63DC0F /* ROJ4PatchMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106518D3955DB6F4D6F94F8B; };
-		A2755C0977D3A2DFC22BB959 /* PantherBundledPackages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FCBB67450E84D22BAA8C99B; };
-		2CC603CE96657A484C16641C /* MusicWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DC7A98CBA5F0BC7BB86EF77; };
-		F4C4AF14A2BB5F499A4D9009 /* MenuPackages in Resources */ = {isa = PBXBuildFile; fileRef = 38AEDD112C56284E918B657B; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -389,19 +376,6 @@
 		3106S101 /* HexViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HexViewerView.swift; sourceTree = "<group>"; };
 		3106S102 /* PlistEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlistEditorView.swift; sourceTree = "<group>"; };
 		3106S103 /* FileInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileInfoView.swift; sourceTree = "<group>"; };
-		AFF540843AE3D3EE53652D8A /* PairableHostAdvertiser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/PairableHostAdvertiser.swift"; sourceTree = "<group>"; };
-		EB89AC5F4A0E2E29FEDF0BFE /* PairingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/PairingController.swift"; sourceTree = "<group>"; };
-		764A7CAE8925A8734B93BA2B /* PairingPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/PairingPolicy.swift"; sourceTree = "<group>"; };
-		EF7C81BB94F0B3E84AC5B1D2 /* SettingsCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/SettingsCopy.swift"; sourceTree = "<group>"; };
-		92C3A3AE893725F1AC47C323 /* ROJ4MenuCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/ROJ4MenuCatalog.swift"; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B5D /* ROJ4Sounds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/ROJ4Sounds.swift"; sourceTree = "<group>"; };
-		E0661A06A7286468371B567B /* ROJ4Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/ROJ4Theme.swift"; sourceTree = "<group>"; };
-		34F723A88C5E0255E21F8F36 /* MusicSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/MusicSession.swift"; sourceTree = "<group>"; };
-		D806D90159D6903322D021D6 /* MusicSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/MusicSettingsView.swift"; sourceTree = "<group>"; };
-		106518D3955DB6F4D6F94F8B /* ROJ4PatchMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/ROJ4PatchMenu.swift"; sourceTree = "<group>"; };
-		8FCBB67450E84D22BAA8C99B /* PantherBundledPackages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "helpers/PantherBundledPackages.swift"; sourceTree = "<group>"; };
-		1DC7A98CBA5F0BC7BB86EF77 /* MusicWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "views/MusicWorkspaceView.swift"; sourceTree = "<group>"; };
-		38AEDD112C56284E918B657B /* MenuPackages */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "MenuPackages"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -426,19 +400,6 @@
 		3105A401 /* ThreeOneOSSix */ = {
 			isa = PBXGroup;
 			children = (
-				AFF540843AE3D3EE53652D8A /* PairableHostAdvertiser.swift */,
-				EB89AC5F4A0E2E29FEDF0BFE /* PairingController.swift */,
-				764A7CAE8925A8734B93BA2B /* PairingPolicy.swift */,
-				EF7C81BB94F0B3E84AC5B1D2 /* SettingsCopy.swift */,
-				92C3A3AE893725F1AC47C323 /* ROJ4MenuCatalog.swift */,
-				A1B2C3D4E5F60718293A4B5D /* ROJ4Sounds.swift */,
-				E0661A06A7286468371B567B /* ROJ4Theme.swift */,
-				34F723A88C5E0255E21F8F36 /* MusicSession.swift */,
-				D806D90159D6903322D021D6 /* MusicSettingsView.swift */,
-				106518D3955DB6F4D6F94F8B /* ROJ4PatchMenu.swift */,
-				8FCBB67450E84D22BAA8C99B /* PantherBundledPackages.swift */,
-				1DC7A98CBA5F0BC7BB86EF77 /* MusicWorkspaceView.swift */,
-				38AEDD112C56284E918B657B /* MenuPackages */,
 				3105A050 /* ThreeOneOSSix-Bridging-Header.h */,
 				3105A060 /* Info.plist */,
 				3105A020 /* App.swift */,
@@ -680,7 +641,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3105A600;
 			buildPhases = (
-                3105AB00 /* Descargar libidevice */,
 				3105A700 /* Sources */,
 				3105A300 /* Frameworks */,
 				3105A800 /* Resources */,
@@ -730,7 +690,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F4C4AF14A2BB5F499A4D9009 /* MenuPackages in Resources */,
 				3105A211,
 				3105A228,
 			);
@@ -738,42 +697,11 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		3105AB00 /* Descargar libidevice */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(PROJECT_DIR)/scripts/descargar_idevice.sh",
-			);
-			name = "Descargar libidevice";
-			outputPaths = (
-				"$(PROJECT_DIR)/Vendor/idevice/libidevice_ffi.a",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "sh \"$PROJECT_DIR/scripts/descargar_idevice.sh\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		3105A700 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				289371E47B36D46BEE7057EC /* PairableHostAdvertiser.swift in Sources */,
-				19DEB848E161D06A285B36FB /* PairingController.swift in Sources */,
-				5EA55BB763C436C991A7E16B /* PairingPolicy.swift in Sources */,
-				37346263D8FC7936A2B39021 /* SettingsCopy.swift in Sources */,
-				04C3F1782EE637F6E80E2E3D /* ROJ4MenuCatalog.swift in Sources */,
-				A1B2C3D4E5F60718293A4B5C /* ROJ4Sounds.swift in Sources */,
-				9A8E70B70201FEABE2B513D3 /* ROJ4Theme.swift in Sources */,
-				5138BE95388665ADCBFF35E8 /* MusicSession.swift in Sources */,
-				BB5E9079703CA02FBD060F4D /* MusicSettingsView.swift in Sources */,
-				A3E2043EABBF5B04CF63DC0F /* ROJ4PatchMenu.swift in Sources */,
-				A2755C0977D3A2DFC22BB959 /* PantherBundledPackages.swift in Sources */,
-				2CC603CE96657A484C16641C /* MusicWorkspaceView.swift in Sources */,
 				3105A200, 3105A201, 3105A203, 3105A204,
 				3105A205, 3105A206, 3105A207, 3105A209,
 				3106W200,
@@ -964,7 +892,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ThreeOneOSSix/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "SENSI ROJAS";
+				INFOPLIST_KEY_CFBundleDisplayName = WC;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -977,9 +905,6 @@
 				);
 				MARKETING_VERSION = 3.2.8;
 				OTHER_LDFLAGS = "-lz";
-                "OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) -lidevice_ffi -lc++ -lz";
-                LIBRARY_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/Vendor/idevice";
-                SWIFT_INCLUDE_PATHS = "$(PROJECT_DIR)/Vendor/idevice";
 				PRODUCT_BUNDLE_IDENTIFIER = com.qingtang.3106;
 				PRODUCT_NAME = 3106;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1001,7 +926,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ThreeOneOSSix/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "SENSI ROJAS";
+				INFOPLIST_KEY_CFBundleDisplayName = WC;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1014,9 +939,6 @@
 				);
 				MARKETING_VERSION = 3.2.8;
 				OTHER_LDFLAGS = "-lz";
-                "OTHER_LDFLAGS[sdk=iphoneos*]" = "$(inherited) -lidevice_ffi -lc++ -lz";
-                LIBRARY_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/Vendor/idevice";
-                SWIFT_INCLUDE_PATHS = "$(PROJECT_DIR)/Vendor/idevice";
 				PRODUCT_BUNDLE_IDENTIFIER = com.qingtang.3106;
 				PRODUCT_NAME = 3106;
 				SWIFT_EMIT_LOC_STRINGS = YES;

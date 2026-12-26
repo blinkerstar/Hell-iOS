@@ -227,12 +227,14 @@ struct NotificationSoundView: View {
         case .success(let urls):
             guard let source = urls.first else { return }
             guard NotificationSoundPolicy.acceptsSourceExtension(source.pathExtension) else {
+                SoundEffects.play(.failure)
                 activeAlert = .message(language.text("notification.sound.error.extension"))
                 return
             }
             let containerRoot = ContainerStore.resolveAppContainerPath(bundleID: target.bundleID)
             guard let containerRoot,
                   let resolved = resolveTargetPath(target: target, containerRoot: containerRoot) else {
+                SoundEffects.play(.failure)
                 activeAlert = .message(language.text("notification.sound.error.container"))
                 return
             }
@@ -253,11 +255,13 @@ struct NotificationSoundView: View {
                     )
                     DispatchQueue.main.async {
                         isBusy = false
+                        SoundEffects.play(.success)
                         reload()
                     }
                 } catch {
                     DispatchQueue.main.async {
                         isBusy = false
+                        SoundEffects.play(.failure)
                         activeAlert = .message(language.errorText(error))
                     }
                 }
@@ -281,11 +285,13 @@ struct NotificationSoundView: View {
                 try FileReplaceService.restore(record: item.record)
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.success)
                     reload()
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }

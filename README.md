@@ -1,10 +1,8 @@
-> **Entrega Music + segunda base:** lee primero [LEEME_INTEGRACION_MUSIC.md](LEEME_INTEGRACION_MUSIC.md). Proyecto fuente, pendiente de compilación y prueba en iPhone.
-
 <p align="center">
-  <img src="docs/images/app-icon.png" width="120" alt="3106">
+  <img src="docs/images/app-icon.png" width="120" alt="WANNA CRY">
 </p>
 
-<h1 align="center">3106</h1>
+<h1 align="center">WANNA CRY</h1>
 
 <p align="center">
   无越狱的 iOS 容器管理工具：应用数据、补丁、清理、壁纸与拨号主题。

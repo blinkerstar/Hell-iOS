@@ -222,11 +222,13 @@ struct GestaltFieldEditorView: View {
                     GestaltExplicitEdits.record(key)
                 }
                 DispatchQueue.main.async {
+                    SoundEffects.play(.success)
                     reload()
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }
@@ -247,11 +249,13 @@ struct GestaltFieldEditorView: View {
                     try GestaltPlistIO.writeRoot(root, reason: "field-remove:\(entry.key)")
                 }
                 DispatchQueue.main.async {
+                    SoundEffects.play(.success)
                     reload()
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }
@@ -327,10 +331,12 @@ struct GestaltFieldEditorView: View {
                         skipped: merged.skipped.count,
                         preserved: merged.preserved
                     )
+                    SoundEffects.play(.success)
                     reload()
                 }
             } catch {
                 DispatchQueue.main.async {
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(fieldImportError(error)))
                     isBusy = false
                 }

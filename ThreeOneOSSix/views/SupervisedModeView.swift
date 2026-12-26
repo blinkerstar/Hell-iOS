@@ -184,11 +184,13 @@ struct SupervisedModeView: View {
                     isSupervised = state
                     self.audit = audit
                     isBusy = false
+                    SoundEffects.play(.success)
                     activeAlert = .message(language.text("supervised.audit.cleared"))
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }
@@ -203,10 +205,12 @@ struct SupervisedModeView: View {
                 DispatchQueue.main.async {
                     isSupervised = SupervisedModeService.currentState()
                     isBusy = false
+                    SoundEffects.play(.success)
                 }
             } catch {
                 DispatchQueue.main.async {
                     isBusy = false
+                    SoundEffects.play(.failure)
                     activeAlert = .message(language.errorText(error))
                 }
             }

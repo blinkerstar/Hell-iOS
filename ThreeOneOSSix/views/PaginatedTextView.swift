@@ -66,6 +66,7 @@ struct PaginatedTextView: View {
                             options: [.localOnly: true]
                         )
                         copied = true
+                        SoundEffects.play(.success)
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
                             copied = false
                         }

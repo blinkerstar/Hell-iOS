@@ -148,6 +148,7 @@ enum AppSaveBackupService {
         ActivityHistory.log(.backup, feature: "savebackup", app.bundleID)
 
         let size = (try? archiveURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+        SoundEffects.play(.success)
         return BackupEntry(
             id: UUID(),
             fileURL: archiveURL,
@@ -345,6 +346,7 @@ enum AppSaveBackupService {
             try restoreDirectory(source: preferencesSource, targetPath: targetPreferences)
         }
         ActivityHistory.log(.restore, feature: "savebackup", entry.manifest.bundleID)
+        SoundEffects.play(.success)
     }
 
     /// Keep at most `keep` .pre-restore-* sibling dirs (oldest deleted):

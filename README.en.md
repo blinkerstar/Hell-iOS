@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/app-icon.png" width="120" alt="3106">
+  <img src="docs/images/app-icon.png" width="120" alt="WANNA CRY">
 </p>
 
-<h1 align="center">3106</h1>
+<h1 align="center">WANNA CRY</h1>
 
 <p align="center">
   A no-jailbreak iOS container manager: app data, patches, cleaning, wallpapers, and dialer themes.

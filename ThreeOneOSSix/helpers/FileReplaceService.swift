@@ -382,6 +382,7 @@ enum FileReplaceService {
             feature: "filereplace",
             "\(appName) · \(record.operation.rawValue)"
         )
+        SoundEffects.play(.success)
         return record
     }
 
@@ -427,6 +428,7 @@ enum FileReplaceService {
         )
         appendLog(record)
         ActivityHistory.log(.write, feature: "filereplace", "\(appName) · delete")
+        SoundEffects.play(.warning)
         return record
     }
 

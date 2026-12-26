@@ -477,6 +477,7 @@ enum GestaltPresetEngine {
             feature: "gestalt",
             "preset:\(preset.id)"
         )
+        SoundEffects.play(.confirm)
     }
 
     // MARK: - Preserve-only presets (GestaltX #102/#98 semantics)
@@ -532,6 +533,7 @@ enum GestaltPresetEngine {
         }
         ActivityHistory.log(.restore, feature: "gestalt",
                             "preset:\(preset.id) key removed")
+        SoundEffects.play(.confirm)
     }
 
     /// Records baselines for a preserve-only preset's keys on first sight
